@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.milehighnights" name="Mile High Nights Companion" version="1.0.0" provider-name="Mile High Nights contributors">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1" />
+    <import addon="script.module.thecrew" version="3.2.29" optional="true" />
+  </requires>
+  <extension point="xbmc.service" library="service.py" />
+  <extension point="xbmc.python.script" library="default.py" />
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Trakt ratings and scrobbling setup for Mile High Nights.</summary>
+    <description lang="en_GB">Displays genuine Trakt ratings for the selected movie or TV show using existing Kodi metadata or The Crew's installed rating functions. An explicit setup action selects the official Trakt scrobbler and avoids duplicate reporting. Authorization remains a separate user action.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
+    <news>1.0.0: Cached Trakt community ratings and explicit scrobbling configuration.</news>
+  </extension>
+</addon>

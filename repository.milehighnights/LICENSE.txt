@@ -1,0 +1,9 @@
+Mile High Nights repository metadata and local validation code
+Copyright (C) 2026 Mile High Nights contributors
+
+These original repository files are licensed under the GNU General Public
+License, version 2. See COPYING-GPL-2.0.txt for the complete license.
+
+The separately distributed Mile High Nights skin retains its own original
+Estuary notices, modification notices, source code, font licenses and artwork
+licenses within the skin ZIP. Estuary code is GPL v2; its artwork is CC BY-SA 4.0.

@@ -1,0 +1,418 @@
+{
+  "build": "Mile High Nights 0.4.0",
+  "target": "Kodi 21.x / 16:9 / NVIDIA Shield",
+  "validation_type": "Static source, XML, dependency, reference and focus-graph validation",
+  "xml_files_parsed": 128,
+  "custom_screens_checked": 8,
+  "custom_screen_bounds": [
+    {
+      "screen": "Home.xml",
+      "top_level_controls": 31,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1155_Sports.xml",
+      "top_level_controls": 21,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1156_CinemaSettings.xml",
+      "top_level_controls": 13,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "SkinSettings.xml",
+      "top_level_controls": 13,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1157_Trakt.xml",
+      "top_level_controls": 12,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1158_RealDebrid.xml",
+      "top_level_controls": 10,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1159_Movies.xml",
+      "top_level_controls": 21,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "top_level_controls": 29,
+      "within_1920x1080": true,
+      "maximum_right": 1920,
+      "maximum_bottom": 1080
+    }
+  ],
+  "remote_empty_state_graphs": [
+    {
+      "screen": "Home.xml",
+      "provider_installed": false,
+      "feed_items": {
+        "5100": 0,
+        "5200": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Home.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "5100": 0,
+        "5200": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Home.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "5100": 0,
+        "5200": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Home.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "5100": 1,
+        "5200": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Home.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "5100": 1,
+        "5200": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1159_Movies.xml",
+      "provider_installed": false,
+      "feed_items": {
+        "6100": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1159_Movies.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "6100": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1159_Movies.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "6100": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": false,
+      "feed_items": {
+        "7100": 0,
+        "7200": 0,
+        "7300": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 0,
+        "7200": 0,
+        "7300": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 0,
+        "7200": 0,
+        "7300": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 0,
+        "7200": 1,
+        "7300": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 0,
+        "7200": 1,
+        "7300": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 1,
+        "7200": 0,
+        "7300": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 1,
+        "7200": 0,
+        "7300": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 1,
+        "7200": 1,
+        "7300": 0
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    },
+    {
+      "screen": "Custom_1160_TV.xml",
+      "provider_installed": true,
+      "feed_items": {
+        "7100": 1,
+        "7200": 1,
+        "7300": 1
+      },
+      "reachable_settings": true,
+      "all_active_controls_can_reach_settings": true
+    }
+  ],
+  "navigation_comparison_to_0_3_0": {
+    "Home.xml": true,
+    "Custom_1160_TV.xml": true
+  },
+  "inherited_navigation_validation": "Cases were recomputed against generated 0.4.0 XML. Home and TV provider bindings, action handlers and navigation match 0.3.0; their geometry/details intentionally changed. Movies now has only row 6100 and a header Continue watching shortcut.",
+  "byte_unchanged_custom_screens_vs_0_3_0": [
+    "Custom_1155_Sports.xml",
+    "Custom_1158_RealDebrid.xml"
+  ],
+  "required_dependencies": {
+    "xbmc.gui": "5.17.0",
+    "script.trakt": "3.9.0",
+    "service.milehighnights": "1.0.0"
+  },
+  "account_controls": {
+    "trakt_panel_buttons": 6,
+    "official_trakt_authorization": "RunScript(script.trakt,action=auth_info)",
+    "scrobbling_configuration": "RunScript(service.milehighnights,action=configure_scrobbling)",
+    "authorization_and_configuration_only_onclick": true,
+    "custom_screens_have_no_onload_actions": true,
+    "real_debrid_panel_byte_unchanged_vs_0_3_0": true,
+    "back_to_settings_reachable_from_all_six_trakt_buttons": true
+  },
+  "selected_item_details": {
+    "Home.xml": {
+      "rows": [
+        5100,
+        5200
+      ],
+      "row_specific_poster_and_plot": true,
+      "tvshow_poster_fallback": true,
+      "missing_plot_fallback": true,
+      "synopsis_autoscroll": true
+    },
+    "Custom_1159_Movies.xml": {
+      "row": 6100,
+      "explicit_selected_poster_label_plot_year": true,
+      "missing_poster_plot_loading_and_provider_fallbacks": true,
+      "synopsis_autoscroll": true,
+      "continue_watching_control": 103,
+      "obsolete_row_6200_present": false
+    },
+    "Custom_1160_TV.xml": {
+      "row_order": [
+        7100,
+        7200,
+        7300
+      ],
+      "row_specific_selected_poster_title_plot": true,
+      "episode_plot_container": 7200,
+      "missing_episode_plot_does_not_use_show_plot": true,
+      "episode_context": [
+        "TVShowTitle",
+        "Season",
+        "Episode",
+        "Title"
+      ],
+      "synopsis_autoscroll": true
+    }
+  },
+  "trakt_rating_bindings": {
+    "MHNTraktHomeRating": {
+      "property": "Window(Home).Property(MHN.Trakt.HomeRating)",
+      "fallback": "Trakt rating unavailable",
+      "generic_rating_fallback": false
+    },
+    "MHNTraktMovieRating": {
+      "property": "Window(Home).Property(MHN.Trakt.MovieRating)",
+      "fallback": "Trakt rating unavailable",
+      "generic_rating_fallback": false
+    },
+    "MHNTraktTVRating": {
+      "property": "Window(Home).Property(MHN.Trakt.TVRating)",
+      "fallback": "Trakt rating unavailable",
+      "generic_rating_fallback": false
+    }
+  },
+  "reference_checks": {
+    "custom_fonts": [
+      "font10",
+      "font13",
+      "font27",
+      "font32",
+      "font45",
+      "font60"
+    ],
+    "font_files_found": [
+      "NotoMono-Regular.ttf",
+      "NotoSans-Regular.ttf",
+      "Roboto-Thin.ttf"
+    ],
+    "static_textures_found": [
+      "DefaultVideo.png",
+      "colors/white.png"
+    ],
+    "custom_variables_resolved": [
+      "MHNTraktHomeRating",
+      "MHNTraktMovieRating",
+      "MHNTraktTVRating",
+      "WCCardDetail",
+      "WCCardImage",
+      "WCContinueEpisodes",
+      "WCContinueMovies",
+      "WCDiscoveryEpisodeDetail",
+      "WCDiscoveryEpisodeTitle",
+      "WCDiscoveryMovieHeroPlot",
+      "WCDiscoveryMovieHeroTitle",
+      "WCDiscoveryMovieTrending",
+      "WCDiscoveryMyShows",
+      "WCDiscoveryNextEpisodes",
+      "WCDiscoveryShowDetail",
+      "WCDiscoveryTVHeroContext",
+      "WCDiscoveryTVHeroPlot",
+      "WCDiscoveryTVHeroPlotHeading",
+      "WCDiscoveryTVHeroPoster",
+      "WCDiscoveryTVHeroTitle",
+      "WCDiscoveryTVTrending",
+      "WCHeroArt",
+      "WCHeroDescription",
+      "WCHeroPoster",
+      "WCHeroTitle",
+      "WCHomeTitle",
+      "WCNextEpisodes"
+    ],
+    "named_colors_resolved": true,
+    "font_xml_byte_unchanged_vs_0_3_0": true,
+    "platform_font_references": [
+      {
+        "filename": "arial.ttf",
+        "scope": "Inherited optional Arial font set",
+        "resolution": "Kodi searches its media/fonts directory after skin/fonts. Default skin font files are packaged. The target Kodi installation was not inspected.",
+        "source": "https://kodi.wiki/view/Skinning_Manual#Fonts"
+      }
+    ]
+  },
+  "checks": [
+    "Add-on identity/version and required Trakt/companion dependencies",
+    "All 128 .xml and 13 .xsp documents parse",
+    "Main generator and discovery helper Python syntax",
+    "Eight custom screens and list-item layout geometry within declared bounds",
+    "Named fonts, font files, static textures, colors, variables and includes resolve",
+    "Unique custom window/control IDs and valid navigation destinations",
+    "Settings reachable from every active control for absent, empty and populated feed cases",
+    "Home/TV action and navigation compatibility with 0.3.0; revised Movies routing checked",
+    "Home and Movies selected-item poster/plot bindings and fallbacks",
+    "TV row order, episode-specific synopsis, season/episode context and missing-plot handling",
+    "Trakt rating slots use only named companion properties with unavailable fallback",
+    "Official Trakt auth_info and explicit scrobbling action appear only on button click",
+    "Real-Debrid panel unchanged from 0.3.0",
+    "Crew widget refresh parameters and no obsolete Umbrella integration"
+  ],
+  "errors": [],
+  "runtime_tested": false,
+  "runtime_note": "No Kodi instance or Shield was used. Rendering, live D-pad behavior, provider synchronization, authorization, ratings retrieval, scrobbling and playback remain untested here. Navigation results are static evaluations of the authored XML conditions.",
+  "companion_validation": "Companion implementation, Python checks and behavior are delegated separately; this report checks its required dependency, named rating properties and explicit configuration action only.",
+  "xml_inventory_vs_0_3_0": {
+    "previous_count": 128,
+    "current_count": 128,
+    "removed": [],
+    "added": []
+  },
+  "notes": [
+    "TV and Home geometry/details intentionally differ from 0.3.0; only their action/navigation/provider signatures are claimed unchanged.",
+    "Movies has only content row 6100; Continue watching is header control 103.",
+    "The inherited Arial font set uses Kodi system-font fallback; it is not a missing default skin font. The packaged Noto/Roboto font files exist.",
+    "The 141 parsed XML documents comprise 128 .xml files and 13 .xsp smart playlists; the counts are reported separately."
+  ],
+  "smart_playlists_parsed": 13,
+  "xml_documents_parsed_total": 141,
+  "smart_playlist_inventory_vs_0_3_0": {
+    "previous_count": 13,
+    "current_count": 13,
+    "removed": [],
+    "added": []
+  }
+}

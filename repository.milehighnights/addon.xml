@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.milehighnights" name="Mile High Nights Repository" version="1.0.0" provider-name="Mile High Nights">
+  <requires>
+    <import addon="xbmc.addon" version="12.0.0" />
+  </requires>
+  <extension point="xbmc.addon.repository">
+    <dir minversion="21.0.0" maxversion="21.99.99">
+      <info compressed="false">https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/addons.xml</info>
+      <checksum verify="sha256">https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/addons.xml.sha256</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>GPL-2.0-only</license>
+    <summary lang="en_GB">Install and update the Mile High Nights skin for Kodi 21.x.</summary>
+    <description lang="en_GB">Mile High Nights uses Broncos navy, orange and white, with personal TV progress, Movies and Sports menus for NVIDIA Shield. The skin uses the existing The Crew and ResolveURL installations. This repository targets Kodi 21.x.</description>
+    <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
+    <news>1.0.0: Initial repository containing Mile High Nights 0.3.0.</news>
+  </extension>
+</addon>
