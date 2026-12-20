@@ -1,0 +1,9 @@
+Mile High Nights Setup Wizard
+Copyright (C) 2026 Mile High Nights contributors
+
+This program is licensed under the GNU General Public License, version 3 only
+(SPDX-License-Identifier: GPL-3.0-only).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See COPYING-GPL-3.0.txt for the full license terms.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.0.0" provider-name="Mile High Nights">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1" />
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Install and check the add-ons used by Mile High Nights.</summary>
+    <description lang="en_GB">A native-dialog setup and repair wizard for Kodi 21. Installs missing add-ons through Kodi, verifies their minimum versions and enabled state, opens account authorization, and offers the native skin confirmation. Existing accounts and update preferences are preserved. NVIDIA Shield runtime validation is pending.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
+    <news>1.0.0: Native installation, dependency checks, account shortcuts, update guidance, and confirmed skin activation.</news>
+  </extension>
+</addon>

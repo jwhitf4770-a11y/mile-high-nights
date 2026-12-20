@@ -1,0 +1,13 @@
+{
+  "wizard_version": "1.0.0",
+  "skin_version": "0.4.0",
+  "checked_on": "2026-12-20",
+  "unit_tests_passed": 31,
+  "unit_test_scope": "Mocked Kodi backend and native UI dispatch; missing Crew with Trakt present, cancel/failure, disabled addons, outdated addons, catalogue timeout, auth handoff, unsupported Kodi, skin confirmation/reversion and native-modal handoff",
+  "repository_validation": "PASS: five addon manifests, package integrity, SHA256 sidecars, unchanged original skin/helper/repository ZIPs, Kodi href-first directory links",
+  "wizard_sha256": "8772cb365f6752ba406488b91f0f47376c2d0c4a97035d4188dc28730e8aa9a9",
+  "wizard_bytes": 79334,
+  "crew_repository_sha256": "686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0",
+  "runtime_tested": false,
+  "runtime_limit": "No running Kodi or NVIDIA Shield connected; device installation, authorization and playback are unverified."
+}

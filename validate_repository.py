@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parent
 RAW = 'https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/'
 REQUIRED_IDS = {'repository.milehighnights', 'skin.whitfieldcinema'}
 COMPANION_ID = 'service.milehighnights'
+WIZARD_ID = 'script.milehighnights.setup'
+CREW_REPO_ID = 'repository.thecrew'
+CREW_REPO_SHA256 = '686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0'
 REPOSITORY_SHA256 = 'ba73b3eac61c41c69dc98e912c8182dc2d24f7d4bb62b6d7f6b2bbcc3c5dc291'
 
 
@@ -54,7 +57,10 @@ def validate():
     entries = index.findall('addon')
     indexed = {entry.get('id'): entry for entry in entries}
     require(len(entries) == len(indexed), 'Duplicate add-on IDs')
-    require(REQUIRED_IDS <= set(indexed) <= REQUIRED_IDS | {COMPANION_ID}, 'Unexpected add-on IDs')
+    require(REQUIRED_IDS <= set(indexed) <= REQUIRED_IDS | {COMPANION_ID, WIZARD_ID, CREW_REPO_ID},
+            'Unexpected add-on IDs')
+    require((WIZARD_ID in indexed) == (CREW_REPO_ID in indexed),
+            'Setup wizard and its upstream repository must be published together')
     skin_version = indexed['skin.whitfieldcinema'].get('version', '')
     require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9~+.-]*)?', skin_version) is not None,
             'Invalid skin version in index')
@@ -64,6 +70,12 @@ def validate():
         require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9~+.-]*)?', companion_version) is not None,
                 'Invalid companion version in index')
         expected_versions[COMPANION_ID] = companion_version
+    for addon_id in (WIZARD_ID, CREW_REPO_ID):
+        if addon_id in indexed:
+            version = indexed[addon_id].get('version', '')
+            require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', version) is not None,
+                    'Invalid setup package version: ' + addon_id)
+            expected_versions[addon_id] = version
     companion_required = indexed['skin.whitfieldcinema'].find("requires/import[@addon='service.milehighnights']")
     require(companion_required is None or COMPANION_ID in indexed, 'Required companion missing from repository')
     package_hashes = {}
@@ -106,6 +118,22 @@ def validate():
                 for relative in ['LICENSE.txt', 'COPYING-GPL-3.0.txt', 'README.md', 'service.py',
                                  'default.py', 'mhn_ratings.py', 'crew_ratings.py', 'tests/test_companion.py']:
                     require(f'{addon_id}/{relative}' in names, f'Companion source/license missing: {relative}')
+            elif addon_id == WIZARD_ID:
+                require(internal.get('name') == 'Mile High Nights Setup Wizard', 'Unexpected wizard name')
+                extension = internal.find("extension[@point='xbmc.python.script']")
+                require(extension is not None and extension.get('library') == 'default.py',
+                        'Wizard script entry point missing')
+                require(extension.findtext('provides') == 'executable', 'Wizard must appear in Program add-ons')
+                requires = internal.findall('requires/import')
+                require(len(requires) == 1 and requires[0].get('addon') == 'xbmc.python',
+                        'Wizard must install before provider dependencies are available')
+                for relative in ['default.py', 'README.md', 'LICENSE.txt', 'COPYING-GPL-3.0.txt']:
+                    require(f'{addon_id}/{relative}' in names, f'Wizard source/license missing: {relative}')
+                require(any(name.startswith(addon_id + '/tests/test_') for name in names),
+                        'Wizard regression tests missing')
+            elif addon_id == CREW_REPO_ID:
+                require(version == '0.3.8' and package_hashes[addon_id] == CREW_REPO_SHA256,
+                        'Upstream Crew repository ZIP must remain byte-for-byte unchanged')
 
     repo = indexed['repository.milehighnights']
     directory = repo.find("extension[@point='xbmc.addon.repository']/dir")
@@ -125,11 +153,18 @@ def validate():
     require(checksum(bootstrap) == package_hashes['repository.milehighnights'],
             'Bootstrap ZIP differs from the canonical repository package')
     require((ROOT / '.nojekyll').is_file(), 'Missing .nojekyll')
+    if WIZARD_ID in indexed:
+        wizard_bootstrap = ROOT / f'{WIZARD_ID}-{expected_versions[WIZARD_ID]}.zip'
+        require(checksum(wizard_bootstrap) == package_hashes[WIZARD_ID],
+                'Wizard direct download differs from its canonical package')
 
     link_count = 0
     for page in ROOT.rglob('index.html'):
         parser = Links()
-        parser.feed(page.read_text(encoding='utf-8'))
+        html = page.read_text(encoding='utf-8')
+        parser.feed(html)
+        require(not re.search(r'<a\s+(?!href=)[^>]*href=', html, flags=re.IGNORECASE),
+                f'Kodi directory links must put href first: {page.relative_to(ROOT)}')
         for href in parser.hrefs:
             url = urlparse(href)
             if url.scheme or url.netloc or not url.path:

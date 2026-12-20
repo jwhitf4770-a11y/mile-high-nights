@@ -1,0 +1,30 @@
+{
+  "wizard": {
+    "id": "script.milehighnights.setup",
+    "version": "1.0.0"
+  },
+  "archive_timestamp": [2026, 12, 20, 0, 0, 0],
+  "protected_packages": {
+    "repository.milehighnights/repository.milehighnights-1.0.0.zip": "ba73b3eac61c41c69dc98e912c8182dc2d24f7d4bb62b6d7f6b2bbcc3c5dc291",
+    "skin.whitfieldcinema/skin.whitfieldcinema-0.4.0.zip": "c710ab9fb096691432056699c7f13e60bd31fc832e6eb6e12a382dcf521bc6b0",
+    "service.milehighnights/service.milehighnights-1.0.0.zip": "adae8040a44b838a815c8eb36ed9b015711884b3a6e6593e33872625f04cca17"
+  },
+  "upstream": {
+    "id": "repository.thecrew",
+    "version": "0.3.8",
+    "url": "https://raw.githubusercontent.com/thecrewwh/zips/77075d3edf4ed49d57326f86bbb4809dcb34b920/matrix/_zip/repository.thecrew/repository.thecrew-0.3.8.zip",
+    "source_url": "https://github.com/thecrewwh/zips/tree/77075d3edf4ed49d57326f86bbb4809dcb34b920/matrix/_zip/repository.thecrew",
+    "sha256": "686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0",
+    "bytes": 2939529,
+    "manifest_sha256": "85ae6fac7bc8b4dcb9945e798fa4367e73ca169adab852a62045bde4a19917b7",
+    "declared_license": "GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007",
+    "entries": [
+      "repository.thecrew/addon.xml",
+      "repository.thecrew/fanart.jpg",
+      "repository.thecrew/icon.png",
+      "repository.thecrew/resources/art/ss/1.png",
+      "repository.thecrew/resources/art/ss/2.png",
+      "repository.thecrew/resources/art/ss/3.png"
+    ]
+  }
+}
