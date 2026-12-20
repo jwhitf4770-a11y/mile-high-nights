@@ -29,16 +29,16 @@
 </head>
 <body>
   <main>
-    <small>KODI 21 OMEGA · NVIDIA SHIELD</small>
-    <h1>How to Install Mile High Nights on Kodi (Shield Guide)</h1>
-    <p>Mile High Nights is a Kodi skin for the NVIDIA Shield. It puts Movies, TV Shows, Sports and your favorites on one Broncos-colored home screen, using Seren, Trakt and Real-Debrid. This guide takes about ten minutes and ends with a setup wizard that does most of the work.</p>
+    <small>KODI 21 OMEGA · NVIDIA SHIELD · AMAZON FIRE TV STICK</small>
+    <h1>How to Install Mile High Nights on Kodi (Shield and Firestick)</h1>
+    <p>Mile High Nights is a Kodi skin for the NVIDIA Shield and Amazon Fire TV Stick. It puts Movies, TV Shows, Sports and your favorites on one Broncos-colored home screen, using Seren, Trakt and Real-Debrid. This guide takes about ten minutes and ends with a setup wizard that does most of the work.</p>
     <p><span class="label">IMPORTANT:</span> Type the source address exactly as shown, including <b>https://</b> and the final slash.</p>
 
     <h2>Contents</h2>
     <ol class="toc">
       <li><a href="#need">What you need</a></li>
       <li><a href="#accounts">Trakt and Real-Debrid: what they do</a></li>
-      <li><a href="#kodi">Install Kodi from the app store</a></li>
+      <li><a href="#kodi">Install Kodi (Shield or Firestick)</a></li>
       <li><a href="#unknown">Allow unknown sources</a></li>
       <li><a href="#source">Add the source</a></li>
       <li><a href="#repo">Install the repository</a></li>
@@ -50,7 +50,7 @@
     <section id="need">
     <h2>What you need</h2>
     <ul>
-      <li>An NVIDIA Shield (or any Android TV box) connected to the internet</li>
+      <li>An NVIDIA Shield, Android TV box or Amazon Fire TV Stick connected to the internet</li>
       <li>A <b>Real-Debrid</b> account (paid)</li>
       <li>A free <b>Trakt</b> account</li>
       <li>A phone or computer nearby. Kodi shows a code, and you enter it on a website.</li>
@@ -76,7 +76,8 @@
     </section>
 
     <section id="kodi">
-    <h2>Step 1: Install Kodi from the app store</h2>
+    <h2>Step 1: Install Kodi</h2>
+    <h3>NVIDIA Shield or Android TV: from the app store</h3>
     <ol>
       <li>On the Shield home screen, open the <b>Google Play Store</b>.</li>
       <li>Select <b>Search</b> and say or type <b>Kodi</b>.</li>
@@ -85,6 +86,18 @@
       <li>If Android asks for access to photos, media and files, choose <b>Allow</b>.</li>
     </ol>
     <p><span class="label">NOTE:</span> This guide is for <b>Kodi 21 (Omega)</b>. The Play Store version works. If you already have Kodi 21, skip to Step 2.</p>
+    <h3>Amazon Fire TV Stick: with the Downloader app</h3>
+    <p>Kodi is not in the Amazon Appstore, so you load it with a free app called Downloader.</p>
+    <ol>
+      <li>On the Fire TV home screen, select <b>Find</b> then <b>Search</b>, type <b>Downloader</b>, and install it (the orange icon).</li>
+      <li>Go to <b>Settings</b> → <b>My Fire TV</b> → <b>Developer options</b> → <b>Install unknown apps</b> and turn <b>Downloader</b> on.</li>
+      <li>If you do not see Developer options: go to <b>Settings</b> → <b>My Fire TV</b> → <b>About</b>, highlight the Fire TV Stick entry and press <b>OK</b> on your remote 7 times. Press Back and Developer options appears.</li>
+      <li>Open <b>Downloader</b>, type <b>https://kodi.tv/download</b> and select <b>Go</b>.</li>
+      <li>Scroll down, choose <b>Android</b>, then select <b>ARMV7A (32BIT)</b> under Kodi 21 Omega.</li>
+      <li>When the download finishes, select <b>Install</b>, then <b>Done</b>, and delete the installer file if Downloader offers.</li>
+      <li>Open Kodi from <b>Your Apps &amp; Channels</b>.</li>
+    </ol>
+    <p><span class="label">NOTE:</span> ARMV7A (32BIT) is the usual choice for Fire TV sticks. If Kodi will not install, try the other Android build on that page.</p>
     </section>
 
     <section id="unknown">
@@ -167,6 +180,7 @@
     <section id="trouble">
     <h2>Troubleshooting</h2>
     <ul>
+      <li><b>Firestick will not let you install:</b> make sure <b>Install unknown apps</b> is on for Downloader (Step 1).</li>
       <li><b>"Could not connect" when adding the source:</b> check the address starts with <b>https://</b> and ends with a slash.</li>
       <li><b>Seren says no providers:</b> open the wizard and choose <b>Install Seren providers</b>.</li>
       <li><b>Start over:</b> in the wizard choose <b>Reset first-time setup</b>. Your add-ons and accounts are not touched.</li>
