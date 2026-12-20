@@ -53,7 +53,7 @@
       <news>1.2.0: Seren integration replaces Crew-specific ratings and progress code. Reads named Trakt metadata in custom screens and native browsing. Opens Seren's own account and sync actions, preserves one Trakt scrobbler, and refreshes home rows explicitly.</news>
     </extension>
   </addon>
-  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.1.0" provider-name="Mile High Nights">
+  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.2.0" provider-name="Mile High Nights">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -62,11 +62,12 @@
     </extension>
     <extension point="xbmc.addon.metadata">
       <summary lang="en_GB">Install and check the add-ons used by Mile High Nights.</summary>
-      <description lang="en_GB">A native-dialog setup and repair wizard for Kodi 21. Installs Seren, Sport HD and Mile High Nights through Kodi, verifies minimum versions and enabled state, opens account and provider tools, and offers native skin selection. Includes an installed-skin diagnostic. Existing legacy accounts and update preferences are preserved. NVIDIA Shield runtime validation is pending.</description>
+      <description lang="en_GB">A native-dialog setup and repair wizard for Kodi 21. Installs Seren, Sport HD, Cumination and Mile High Nights through Kodi, verifies minimum versions and enabled state, opens account and provider tools, and offers native skin selection. Includes an installed-skin diagnostic. Existing legacy accounts and update preferences are preserved. NVIDIA Shield runtime validation is pending.</description>
       <platform>all</platform>
       <license>GPL-3.0-only</license>
       <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-      <news>1.1.0: Installs Seren and Sport HD from their maintained repositories. Exposes Seren Trakt, Real-Debrid and provider tools, and adds an installed-skin file check. Activation hands off cleanly to Kodi without assuming a missing confirmation timed out.</news>
+      <news>1.2.0: Also installs Cumination (plugin.video.cumination) from the Dobbelina repository for the skin's Adult category.
+1.1.0: Installs Seren and Sport HD from their maintained repositories. Exposes Seren Trakt, Real-Debrid and provider tools, and adds an installed-skin file check. Activation hands off cleanly to Kodi without assuming a missing confirmation timed out.</news>
     </extension>
   </addon>
   <addon id="repository.seren.maintained" name="Seren Maintained Repository" version="1.0.0" provider-name="klass-723">
@@ -125,6 +126,32 @@
         <icon>icon.png</icon>
         <fanart>fanart.jpg</fanart>
       </assets>
+      <platform>all</platform>
+    </extension>
+  </addon>
+  <addon id="repository.dobbelina" name="[COLOR pink]Dobbelina Repository[/COLOR]" version="1.0.4" provider-name="dobbelina">
+    <extension point="xbmc.addon.repository" name="[COLOR pink]Dobbelina Repository[/COLOR]">
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/Gujal00/smrzips/master/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/Gujal00/smrzips/master/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/Gujal00/smrzips/master/zips/</datadir>
+      </dir>
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary>Unofficial Addons for Kodi</summary>
+      <description>For Cumination Updates
+Please visit
+https://github.com/dobbelina/repository.dobbelina/issues
+for support!
+
+Kodi is a registered trademark of the XBMC Foundation. We are not connected to or in any other way affiliated with Kodi, Team Kodi, or the XBMC Foundation.</description>
+      <disclaimer>The owners and submitters to this repository do not host or distribute any of the content displayed by these addons nor do they have any affiliation with the content providers.</disclaimer>
+      <forum>https://github.com/dobbelina/repository.dobbelina/issues</forum>
       <platform>all</platform>
     </extension>
   </addon>

@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from resources.lib.setup_core import (
-    COMPANION, SEREN, SEREN_CONTEXT, SEREN_REPOSITORY, OWN_REPOSITORY, REQUIREMENTS,
+    ADULT_REPOSITORY, COMPANION, CUMINATION, SEREN, SEREN_CONTEXT, SEREN_REPOSITORY, OWN_REPOSITORY, REQUIREMENTS,
     SKIN, SPORTS_REPOSITORY, SPORT_HD, STATUS_REQUIREMENTS, TRAKT, Report, SetupController,
     version_at_least,
 )
@@ -142,7 +142,7 @@ class SetupTests(unittest.TestCase):
         self.backend.installed = {OWN_REPOSITORY.addonid: addon(OWN_REPOSITORY)}
         self.assertTrue(self.controller.run().ok)
         self.assertEqual(self.backend.installs, [r.addonid for r in REQUIREMENTS])
-        self.assertEqual(self.backend.refreshes, 3)
+        self.assertEqual(self.backend.refreshes, 4)
 
     def test_transitive_seren_dependencies_are_verified_not_reinstalled(self):
         for requirement in (SEREN, SEREN_CONTEXT):
@@ -172,6 +172,7 @@ class SetupTests(unittest.TestCase):
         self.assertEqual([requirement.addonid for requirement in REQUIREMENTS], [
             "repository.seren.maintained", "plugin.video.seren", "context.seren",
             "repository.bugatsinho", "plugin.video.sporthdme",
+            "repository.dobbelina", "plugin.video.cumination",
             "script.trakt", "service.milehighnights", "skin.whitfieldcinema",
         ])
 
@@ -495,7 +496,7 @@ class NativeUiTests(unittest.TestCase):
         self.xbmc.executebuiltin.assert_called_once_with("Addon.OpenSettings(plugin.video.sporthdme)", True)
 
     def test_back_from_settings_does_not_open_an_addon(self):
-        self.dialog.select.return_value = 4
+        self.dialog.select.return_value = 5
         self.assertFalse(self.module.open_settings(Backend(), self.dialog))
         self.xbmc.executebuiltin.assert_not_called()
 
@@ -636,6 +637,38 @@ class NativeUiTests(unittest.TestCase):
             self.module.main()
         backend.skin_files_report.assert_not_called()
         self.dialog.select.assert_called_once()
+
+
+
+
+class CuminationTests(unittest.TestCase):
+    def test_cumination_follows_its_repository_and_is_required(self):
+        ids = [r.addonid for r in REQUIREMENTS]
+        self.assertEqual(ADULT_REPOSITORY.addonid, "repository.dobbelina")
+        self.assertEqual(CUMINATION.addonid, "plugin.video.cumination")
+        self.assertLess(ids.index(ADULT_REPOSITORY.addonid), ids.index(CUMINATION.addonid))
+
+    def test_missing_cumination_installs_repository_then_addon(self):
+        backend = Backend()
+        for requirement in (ADULT_REPOSITORY, CUMINATION):
+            del backend.installed[requirement.addonid]
+        del backend.catalog[CUMINATION.addonid]
+
+        def publish(b):
+            if ADULT_REPOSITORY.addonid in b.installed and b.refreshes >= 4:
+                b.catalog[CUMINATION.addonid] = addon(CUMINATION)
+
+        backend.on_catalog = publish
+        report = SetupController(backend, Progress(backend)).run()
+        self.assertTrue(report.ok, report.message)
+        self.assertEqual(backend.installs, [ADULT_REPOSITORY.addonid, CUMINATION.addonid])
+
+    def test_old_cumination_requires_update(self):
+        backend = Backend()
+        backend.installed[CUMINATION.addonid]["version"] = "1.1.200"
+        report = SetupController(backend, Progress(backend)).run()
+        self.assertEqual(report.code, "needs_update")
+        self.assertEqual(report.requirement, CUMINATION)
 
 
 if __name__ == "__main__":

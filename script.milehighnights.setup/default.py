@@ -9,7 +9,7 @@ import xbmc
 import xbmcgui
 
 from resources.lib.setup_core import (
-    COMPANION, SEREN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
+    COMPANION, CUMINATION, SEREN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
 )
 
 TITLE = "Mile High Nights Setup"
@@ -185,13 +185,13 @@ def launch_account_action(backend, dialog, requirements, message, command, confi
 
 
 def open_settings(backend, dialog):
-    choices = ["Kodi add-on settings", "Official Trakt add-on", "Seren", "Sport HD", "Back"]
+    choices = ["Kodi add-on settings", "Official Trakt add-on", "Seren", "Sport HD", "Cumination", "Back"]
     selected = dialog.select(TITLE, choices)
     if selected == 0:
         xbmc.executebuiltin("ActivateWindow(systemsettings,addons)")
         return True
-    if selected in (1, 2, 3):
-        requirement = (TRAKT, SEREN, SPORT_HD)[selected - 1]
+    if selected in (1, 2, 3, 4):
+        requirement = (TRAKT, SEREN, SPORT_HD, CUMINATION)[selected - 1]
         addon = backend.addon(requirement.addonid)
         if not addon or not addon.get("enabled"):
             dialog.ok(TITLE, "%s is not installed and enabled. Run Start / Repair first." % requirement.name)
