@@ -12,7 +12,7 @@ from resources.lib.setup_core import COMPANION, SKIN, TRAKT
 from resources.lib.skin_diagnostics import skin_file_report
 
 
-MANIFEST = '''<addon id="skin.whitfieldcinema" version="0.5.0">
+MANIFEST = '''<addon id="skin.whitfieldcinema" version="0.5.1">
 <requires><import addon="xbmc.gui" version="5.17.0"/>
 <import addon="script.trakt" version="3.9.0"/>
 <import addon="service.milehighnights" version="1.2.0"/></requires>
@@ -63,7 +63,7 @@ class SkinDiagnosticTests(unittest.TestCase):
         self.backend.kodi_major.return_value = 21
         self.backend.active_skin.return_value = "skin.estuary"
         self.addons = {
-            SKIN.addonid: {"version": "0.5.0", "enabled": True},
+            SKIN.addonid: {"version": "0.5.1", "enabled": True},
             TRAKT.addonid: {"version": "3.9.0", "enabled": True},
             COMPANION.addonid: {"version": "1.2.0", "enabled": True},
         }

@@ -11,9 +11,11 @@ The wizard checks and enables the existing Mile High Nights repository, refreshe
 3. Seren Context Menu 2.2.0 or newer, normally installed as a Seren dependency; a missing dependency can also be repaired using Kodi's installer.
 4. Bugatsinho Repository 2.8 or newer.
 5. Sport HD 0.1.92 or newer (`plugin.video.sporthdme`).
-6. Official Trakt 3.9.0 or newer.
-7. Mile High Nights Companion 1.2.0 or newer.
-8. Mile High Nights skin 0.5.0 or newer.
+6. Dobbelina Repository 1.0.4 or newer.
+7. Cumination 1.1.213 or newer (`plugin.video.cumination`), for the skin's Adult category.
+8. Official Trakt 3.9.0 or newer.
+9. Mile High Nights Companion 1.2.0 or newer.
+10. Mile High Nights skin 0.5.1 or newer.
 
 The Seren release and maintained repository are identified by the [maintainer's README](https://github.com/klass-723/plugin.video.seren) and [repository download page](https://klass-723.github.io/packages/). Kodi handles Seren's additional declared dependencies through its native installer. Crew and ResolveURL are not requirements of this setup; existing installations and account configurations are left in place.
 

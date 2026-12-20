@@ -11,6 +11,7 @@ Installing a repository does not install everything it lists.
 - Seren: `plugin.video.seren`, minimum **3.0.81**, from **Seren Maintained Repository**.
 - Seren context menu: `context.seren`, minimum **2.2.0** (the checked catalog contains 3.0.1).
 - Sport HD: **`plugin.video.sporthdme`**, minimum **0.1.92**, from **Bugatsinho**. The current catalog ID differs from older `plugin.video.sporthd` references.
+- Cumination: **`plugin.video.cumination`**, minimum **1.1.213**, from the **Dobbelina Repository**. It backs the skin's Adult category; adults only.
 - Official Trakt service: `script.trakt`, minimum **3.9.0**, from Kodi's official repository.
 
 The source checks were made on 2026-12-20. Version floors describe the contracts
@@ -48,6 +49,21 @@ are preserved. No new license claim is added to that upstream manifest.
 
 The bootstrap is copied byte-for-byte. Its manifest, upstream URLs and any assets
 are preserved. No new license claim is added to that upstream manifest.
+
+## repository.dobbelina
+
+- Version: **1.0.4**
+- Immutable source: https://github.com/dobbelina/repository.dobbelina/tree/03c75dba8010dcb80074b76fc45644606d130de0/repository.dobbelina
+- Original ZIP: https://raw.githubusercontent.com/dobbelina/repository.dobbelina/03c75dba8010dcb80074b76fc45644606d130de0/repository.dobbelina-1.0.4.zip
+- Bytes: 197508
+- SHA-256: `713d32a711905a64de538ba2da3e15950170cbb6bc10960e35d6f544db84238c`
+- Manifest SHA-256: `3a3eef7410c24edffa65fc5d0997ba68b1496a7ae5132d52819a1bb7d75a2a17`
+- Bootstrap manifest license field: not declared upstream
+
+The bootstrap is copied byte-for-byte. Its manifest, upstream URLs and any assets
+are preserved. No new license claim is added to that upstream manifest. The
+repository also lists Gujal00's feed, which supplies Cumination's ResolveURL
+dependencies through Kodi's normal dependency installer.
 
 ## Historical Crew releases
 

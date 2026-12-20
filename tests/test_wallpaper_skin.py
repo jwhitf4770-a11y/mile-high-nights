@@ -106,7 +106,7 @@ class WallpaperSkinTests(unittest.TestCase):
         # actions, row navigation, provider content and onload behavior must
         # still match the working progress-screen baseline.
         header_changes = {
-            'Home.xml': (('107', '108'), range(100, 107), ('onup', 'onleft', 'onright')),
+            'Home.xml': (('107', '108', '109'), range(100, 107), ('onup', 'onleft', 'onright')),
             'Custom_1156_CinemaSettings.xml': (('409', '410'), range(401, 409), ('onup', 'ondown')),
             'Custom_1159_Movies.xml': (('105',), range(100, 105), ('onleft', 'onright')),
             'Custom_1160_TV.xml': (('105',), range(100, 104), ('onleft', 'onright')),

@@ -44,4 +44,6 @@ Changes from the Kodi 21.3-Omega Estuary source:
 
 December 20, 2026 — 0.4.1: explicit progress refresh/sync controls, placeholder-row status and remote navigation repair. Original Estuary and asset/font notices retained.
 
+December 20, 2026 — 0.5.1: Adult category (Home button and window 1161) launching Cumination; Home top row re-spaced to nine buttons. Original Estuary and asset/font notices retained.
+
 December 20, 2026 — 0.5.0: Seren movie/TV discovery, progress, search and account integration; Sport HD native sports launcher; genuine named Trakt rating metadata in custom and native views; watched badges; requested stadium portrait background; native Custom add-on shortcut and normal Exit Kodi. Companion requirement raised to 1.2.0. Kodi source and original Estuary/art/font notices retained. The 0.4.x integration details above are historical and are superseded for runtime behavior by INTEGRATION.md.

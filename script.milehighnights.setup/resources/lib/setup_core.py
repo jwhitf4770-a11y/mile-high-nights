@@ -19,11 +19,14 @@ SEREN = Requirement("plugin.video.seren", "Seren", "3.0.81")
 SEREN_CONTEXT = Requirement("context.seren", "Seren Context Menu", "2.2.0")
 SPORTS_REPOSITORY = Requirement("repository.bugatsinho", "Bugatsinho Repository", "2.8")
 SPORT_HD = Requirement("plugin.video.sporthdme", "Sport HD", "0.1.92")
+ADULT_REPOSITORY = Requirement("repository.dobbelina", "Dobbelina Repository", "1.0.4")
+CUMINATION = Requirement("plugin.video.cumination", "Cumination", "1.1.213")
 TRAKT = Requirement("script.trakt", "Trakt", "3.9.0")
 COMPANION = Requirement("service.milehighnights", "Mile High Nights Companion", "1.2.0")
-SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.0")
+SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.1")
 REQUIREMENTS = (SEREN_REPOSITORY, SEREN, SEREN_CONTEXT,
-                SPORTS_REPOSITORY, SPORT_HD, TRAKT, COMPANION, SKIN)
+                SPORTS_REPOSITORY, SPORT_HD, ADULT_REPOSITORY, CUMINATION,
+                TRAKT, COMPANION, SKIN)
 STATUS_REQUIREMENTS = (OWN_REPOSITORY,) + REQUIREMENTS
 UPDATE_MODES = {0: "Install updates automatically", 1: "Notify, but do not install", 2: "Never check for updates"}
 
@@ -178,7 +181,7 @@ class SetupController:
                 self._pause_for_native_dialog()
                 addon = self._ensure(requirement)
                 checked.append((requirement.name, str(addon.get("version", ""))))
-                if requirement in (SEREN_REPOSITORY, SPORTS_REPOSITORY):
+                if requirement in (SEREN_REPOSITORY, SPORTS_REPOSITORY, ADULT_REPOSITORY):
                     # Repository updates are asynchronous, even with builtin wait.
                     self.backend.refresh_repositories()
             self._pause_for_native_dialog()
@@ -236,5 +239,6 @@ class SetupController:
                   "Account authorization: not verified. Open each add-on to check its connection.",
                   "Seren source/provider setup and playback: not verified. Provider packages are not installed by this wizard.",
                   "Sport HD event listings and playback: not verified.",
+                  "Cumination site listings and playback: not verified.",
                   "The wizard does not read, copy, or log account credentials."]
         return "\n".join(lines)

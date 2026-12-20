@@ -33,8 +33,8 @@ class CustomShortcutSkinTests(unittest.TestCase):
         self.assertEqual([(node.get('condition'), node.text) for node in button.findall('ondown')],
                          [(node.get('condition'), node.text) for node in self.control(self.home, 100).findall('ondown')])
 
-    def test_home_eight_button_ring_keeps_existing_controls_reachable(self):
-        order = (100, 101, 102, 103, 104, 108, 105, 106)
+    def test_home_nine_button_ring_keeps_existing_controls_reachable(self):
+        order = (100, 101, 102, 103, 109, 104, 108, 105, 106)
         right = 0
         for index, ident in enumerate(order):
             node = self.control(self.home, ident)

@@ -1,7 +1,7 @@
 {
   "wizard": {
     "id": "script.milehighnights.setup",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "archive_timestamp": [
     2026,
@@ -18,7 +18,8 @@
     "skin.whitfieldcinema/skin.whitfieldcinema-0.4.1.zip": "ec7ebd679f23aadccc8272a07ff26d08a5d7faf20daec9abf4fe247fe8c93514",
     "service.milehighnights/service.milehighnights-1.1.0.zip": "ec28390b333fdca3bc839223f462a303e24635f0b51f43dd208ce66c73e07788",
     "script.milehighnights.setup/script.milehighnights.setup-1.0.0.zip": "8772cb365f6752ba406488b91f0f47376c2d0c4a97035d4188dc28730e8aa9a9",
-    "repository.thecrew/repository.thecrew-0.3.8.zip": "686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0"
+    "repository.thecrew/repository.thecrew-0.3.8.zip": "686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0",
+    "script.milehighnights.setup/script.milehighnights.setup-1.1.0.zip": "0b0a940fbc52e85868d76b6e9c89d1230c702be8511a70c298df781afef02121"
   },
   "upstreams": [
     {
@@ -49,6 +50,23 @@
         "repository.bugatsinho/addon.xml",
         "repository.bugatsinho/fanart.jpg",
         "repository.bugatsinho/icon.png"
+      ],
+      "provenance_file": "UPSTREAM_SETUP.md"
+    },
+    {
+      "id": "repository.dobbelina",
+      "version": "1.0.4",
+      "url": "https://raw.githubusercontent.com/dobbelina/repository.dobbelina/03c75dba8010dcb80074b76fc45644606d130de0/repository.dobbelina-1.0.4.zip",
+      "source_url": "https://github.com/dobbelina/repository.dobbelina/tree/03c75dba8010dcb80074b76fc45644606d130de0/repository.dobbelina",
+      "sha256": "713d32a711905a64de538ba2da3e15950170cbb6bc10960e35d6f544db84238c",
+      "bytes": 197508,
+      "manifest_sha256": "3a3eef7410c24edffa65fc5d0997ba68b1496a7ae5132d52819a1bb7d75a2a17",
+      "declared_license": null,
+      "entries": [
+        "repository.dobbelina/",
+        "repository.dobbelina/addon.xml",
+        "repository.dobbelina/changelog.txt",
+        "repository.dobbelina/icon.png"
       ],
       "provenance_file": "UPSTREAM_SETUP.md"
     }

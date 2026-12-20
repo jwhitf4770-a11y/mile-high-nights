@@ -1,12 +1,12 @@
 # Mile High Nights — Seren edition setup
 
-Release: skin **0.5.0**, companion **1.2.0**, setup wizard **1.1.0**.
+Release: skin **0.5.1**, companion **1.2.0**, setup wizard **1.2.0**.
 Target: **Kodi 21.x / NVIDIA Shield / 16:9 TV**.
 
 ## Update an existing Shield
 
 1. Open Kodi's **Add-ons** screen, open its left sidebar, and choose **Check for updates**.
-2. Install the available **Mile High Nights Setup Wizard 1.1.0**, **Mile High Nights Companion 1.2.0**, and **Mile High Nights 0.5.0** updates. The repository bootstrap remains 1.0.0.
+2. Install the available **Mile High Nights Setup Wizard 1.2.0**, **Mile High Nights Companion 1.2.0**, and **Mile High Nights 0.5.1** updates. The repository bootstrap remains 1.0.0.
 3. Open **Program add-ons → Mile High Nights Setup Wizard → Run → Start / Repair setup**. Finish Kodi's installation confirmations. Reopen the wizard if an add-on opens its own first-run dialog.
 4. Connect **Seren to Trakt**, then connect **Real-Debrid** through the wizard. These are Seren's own account connections; Crew's accounts are not copied across.
 5. Use **Seren Provider tools** to inspect or configure your provider packages in Seren. Provider packages are a separate Seren step; this skin does not bundle a provider pack or verify source availability.
@@ -51,6 +51,7 @@ wizard. If Program add-ons is missing, refresh Kodi's repository catalog first.
 - **Movies:** Trakt trending, selected poster/plot/rating, Search, watchlist and unfinished movies.
 - **TV Shows:** My Shows, My Progress / Next Up, then Trakt trending. Episode selections use episode descriptions.
 - **Home:** Next episodes and unfinished episodes/movies. Refresh progress reloads these rows.
+- **Adult:** Opens Cumination (installed by the wizard from the Dobbelina repository). Adults only; site listings and playback come from the add-on.
 - **Sports:** Sport HD's native categories. Available leagues and events come from Sport HD; the skin does not guarantee a particular NFL, UFC or MLB broadcast.
 - **Watched:** An orange checkmark is shown only when the provider supplies a positive play count. Resume progress alone does not mark an item watched.
 - **Background:** The supplied Broncos stadium portrait is bundled on Home and the main custom screens, with a dark overlay for readable controls.
