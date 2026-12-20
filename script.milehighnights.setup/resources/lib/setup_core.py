@@ -23,7 +23,7 @@ ADULT_REPOSITORY = Requirement("repository.dobbelina", "Dobbelina Repository", "
 CUMINATION = Requirement("plugin.video.cumination", "Cumination", "1.1.213")
 TRAKT = Requirement("script.trakt", "Trakt", "3.9.0")
 COMPANION = Requirement("service.milehighnights", "Mile High Nights Companion", "1.2.0")
-SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.0")
+SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.1")
 REQUIREMENTS = (SEREN_REPOSITORY, SEREN, SEREN_CONTEXT,
                 SPORTS_REPOSITORY, SPORT_HD, ADULT_REPOSITORY, CUMINATION,
                 TRAKT, COMPANION, SKIN)
