@@ -22,6 +22,7 @@ SPORT_HD = Requirement("plugin.video.sporthdme", "Sport HD", "0.1.92")
 ADULT_REPOSITORY = Requirement("repository.dobbelina", "Dobbelina Repository", "1.0.4")
 CUMINATION = Requirement("plugin.video.cumination", "Cumination", "1.1.213")
 TRAKT = Requirement("script.trakt", "Trakt", "3.9.0")
+NATIVE_DIALOG_WAIT = 120  # seconds to wait for Kodi's own windows to close
 COMPANION = Requirement("service.milehighnights", "Mile High Nights Companion", "1.2.0")
 SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.1")
 REQUIREMENTS = (SEREN_REPOSITORY, SEREN, SEREN_CONTEXT,
@@ -105,9 +106,19 @@ class SetupController:
             raise SetupStopped("cancelled", "Setup was canceled. Completed installations remain installed; run Start / Repair to continue.")
 
     def _pause_for_native_dialog(self):
+        """Wait for Kodi's own install/dependency windows instead of giving up.
+
+        Kodi often leaves an "installed" or dependency window open for a moment
+        after InstallAddon returns. Stopping there made the wizard exit silently
+        after one add-on, so it needed several runs. Wait for the window to
+        close; only stop if it is still open after NATIVE_DIALOG_WAIT seconds
+        (for example an account sign-in that needs the person).
+        """
         self.progress.close()
-        if self.backend.native_dialog_open():
-            raise SetupStopped("native_dialog_active", "Setup paused for an add-on's native dialog. Finish or close that dialog, then reopen the wizard and run Start / Repair to continue.")
+        deadline = self.backend.monotonic() + NATIVE_DIALOG_WAIT
+        while self.backend.native_dialog_open():
+            if self.backend.monotonic() >= deadline or self.backend.wait_for_abort(0.5):
+                raise SetupStopped("native_dialog_active", "Setup paused for an add-on's native dialog. Finish or close that dialog, then reopen the wizard and run Start / Repair to continue.")
 
     def _check_installed(self, requirement, addon):
         version = str(addon.get("version", ""))

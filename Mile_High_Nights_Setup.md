@@ -1,12 +1,12 @@
 # Mile High Nights — Seren edition setup
 
-Release: skin **0.5.2**, companion **1.3.0**, setup wizard **1.2.0**.
+Release: skin **0.5.2**, companion **1.3.0**, setup wizard **1.2.1**.
 Target: **Kodi 21.x / NVIDIA Shield / 16:9 TV**.
 
 ## Update an existing Shield
 
 1. Open Kodi's **Add-ons** screen, open its left sidebar, and choose **Check for updates**.
-2. Install the available **Mile High Nights Setup Wizard 1.2.0**, **Mile High Nights Companion 1.3.0**, and **Mile High Nights 0.5.2** updates. The repository bootstrap remains 1.0.0.
+2. Install the available **Mile High Nights Setup Wizard 1.2.1**, **Mile High Nights Companion 1.3.0**, and **Mile High Nights 0.5.2** updates. The repository bootstrap remains 1.0.0.
 3. Open **Program add-ons → Mile High Nights Setup Wizard → Run → Start / Repair setup**. Finish Kodi's installation confirmations. Reopen the wizard if an add-on opens its own first-run dialog.
 4. Connect **Seren to Trakt**, then connect **Real-Debrid** through the wizard. These are Seren's own account connections; Crew's accounts are not copied across.
 5. Use **Seren Provider tools** to inspect or configure your provider packages in Seren. Provider packages are a separate Seren step; this skin does not bundle a provider pack or verify source availability.

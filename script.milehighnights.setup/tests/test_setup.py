@@ -325,6 +325,25 @@ class SetupTests(unittest.TestCase):
         self.assertIn("Repository first", report.message)
         self.assertEqual(self.backend.installs, [])
 
+    def test_native_install_window_that_closes_does_not_stop_setup(self):
+        """Kodi's own window lingers after an install; setup must wait, not quit."""
+        del self.backend.installed[TRAKT.addonid]
+        del self.backend.installed[COMPANION.addonid]
+        def window_opens(backend, addonid):
+            backend.modal = True
+            backend.modal_closes_at = backend.clock + 5
+        self.backend.on_install = window_opens
+        original_wait = self.backend.wait_for_abort
+        def wait(seconds):
+            result = original_wait(seconds)
+            if self.backend.modal and self.backend.clock >= getattr(self.backend, "modal_closes_at", 1e9):
+                self.backend.modal = False
+            return result
+        self.backend.wait_for_abort = wait
+        report = self.controller.run()
+        self.assertEqual(report.code, "ready")
+        self.assertEqual(self.backend.installs, [TRAKT.addonid, COMPANION.addonid])
+
     def test_first_run_auth_dialog_pauses_setup(self):
         del self.backend.installed[TRAKT.addonid]
         del self.backend.installed[COMPANION.addonid]

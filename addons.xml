@@ -56,7 +56,7 @@
 1.2.0: Seren integration replaces Crew-specific ratings and progress code. Reads named Trakt metadata in custom screens and native browsing. Opens Seren's own account and sync actions, preserves one Trakt scrobbler, and refreshes home rows explicitly.</news>
     </extension>
   </addon>
-  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.2.0" provider-name="Mile High Nights">
+  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.2.1" provider-name="Mile High Nights">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -69,7 +69,8 @@
       <platform>all</platform>
       <license>GPL-3.0-only</license>
       <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-      <news>1.2.0: Also installs Cumination (plugin.video.cumination) from the Dobbelina repository for the skin's Adult category.
+      <news>1.2.1: Waits for Kodi's own install windows to close and continues, so one Start / Repair run installs everything instead of stopping after each add-on.
+1.2.0: Also installs Cumination (plugin.video.cumination) from the Dobbelina repository for the skin's Adult category.
 1.1.0: Installs Seren and Sport HD from their maintained repositories. Exposes Seren Trakt, Real-Debrid and provider tools, and adds an installed-skin file check. Activation hands off cleanly to Kodi without assuming a missing confirmation timed out.</news>
     </extension>
   </addon>
