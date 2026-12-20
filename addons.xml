@@ -21,11 +21,11 @@
       <news>1.0.0: Initial repository containing Mile High Nights 0.3.0.</news>
     </extension>
   </addon>
-  <addon id="skin.whitfieldcinema" version="0.4.0" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
+  <addon id="skin.whitfieldcinema" version="0.4.1" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
     <requires>
       <import addon="xbmc.gui" version="5.17.0" />
       <import addon="script.trakt" version="3.9.0" />
-      <import addon="service.milehighnights" version="1.0.0" />
+      <import addon="service.milehighnights" version="1.1.0" />
     </requires>
     <extension point="xbmc.gui.skin" debugging="false">
       <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -35,10 +35,10 @@
       <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
       <summary lang="en_GB">Mile High Nights: Broncos colors, Trakt discovery, personal TV progress, and sports.</summary>
       <description lang="en_GB">An Estuary-derived test skin for Kodi 21.x. Movies, TV progress and sports use the existing The Crew add-on. Selected titles show posters, descriptions and Trakt community ratings. The official Trakt add-on and Mile High Nights Companion are dependencies; the Trakt panel exposes authorization and an explicit scrobbling setup action. Real-Debrid uses ResolveURL. No content providers or account credentials are bundled. Shield runtime validation is pending.</description>
-      <news>0.4.0: Posters and descriptions follow the highlighted movie, show or episode. Trakt community ratings are displayed through the companion. Includes the official Trakt add-on with a setup button for scrobbling. Trending movies, personal TV progress, NFL/UFC/MLB and exposed Real-Debrid settings retain the Broncos palette.</news>
+      <news>0.4.1: Adds Refresh progress on Home and separate Trakt progress sync controls. Provider placeholder cards show useful status instead of dead artwork. Remote navigation skips wholly empty progress rows while their providers remain active. Requires Companion 1.1.0. Personal accounts remain unchanged.</news>
     </extension>
   </addon>
-  <addon id="service.milehighnights" name="Mile High Nights Companion" version="1.0.0" provider-name="Mile High Nights contributors">
+  <addon id="service.milehighnights" name="Mile High Nights Companion" version="1.1.0" provider-name="Mile High Nights contributors">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
       <import addon="script.module.thecrew" version="3.2.29" optional="true" />
@@ -46,12 +46,12 @@
     <extension point="xbmc.service" library="service.py" />
     <extension point="xbmc.python.script" library="default.py" />
     <extension point="xbmc.addon.metadata">
-      <summary lang="en_GB">Trakt ratings and scrobbling setup for Mile High Nights.</summary>
-      <description lang="en_GB">Displays genuine Trakt ratings for the selected movie or TV show using existing Kodi metadata or The Crew's installed rating functions. An explicit setup action selects the official Trakt scrobbler and avoids duplicate reporting. Authorization remains a separate user action.</description>
+      <summary lang="en_GB">Trakt ratings, progress refresh and scrobbling setup for Mile High Nights.</summary>
+      <description lang="en_GB">Displays genuine Trakt ratings for the selected movie or TV show using existing Kodi metadata or The Crew's installed rating functions. Explicit controls refresh Home rows and request fresh TV progress through The Crew's existing connection. A separate setup action selects the official Trakt scrobbler. Authorization remains a separate user action.</description>
       <platform>all</platform>
       <license>GPL-3.0-only</license>
       <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-      <news>1.0.0: Cached Trakt community ratings and explicit scrobbling configuration.</news>
+      <news>1.1.0: Explicit Home refresh and separate Trakt progress sync with clear results. Uses The Crew's existing connection and preserves account settings. Cached Trakt ratings and official scrobbling setup remain available.</news>
     </extension>
   </addon>
   <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.0.0" provider-name="Mile High Nights">

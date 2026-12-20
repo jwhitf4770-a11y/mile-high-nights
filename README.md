@@ -1,6 +1,6 @@
 # Mile High Nights
 
-Kodi repository for **Mile High Nights 0.4.0**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
+Kodi repository for **Mile High Nights 0.4.1**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
 
 **Mile High Nights Setup Wizard 1.0.0** installs missing add-ons in the correct order and checks their actual installed/enabled status. It supplies the missing Crew installation step that the skin alone did not perform. Package integrity, repository structure and mocked installer behavior are checked; installation, account authorization and playback on an NVIDIA Shield still need runtime validation.
 
@@ -59,8 +59,8 @@ Install the repository once on each Shield. Later releases are delivered through
 | Add-on ID | Version | Canonical package |
 | --- | --- | --- |
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
-| `skin.whitfieldcinema` | `0.4.0` | `skin.whitfieldcinema/skin.whitfieldcinema-0.4.0.zip` |
-| `service.milehighnights` | `1.0.0` | `service.milehighnights/service.milehighnights-1.0.0.zip` |
+| `skin.whitfieldcinema` | `0.4.1` | `skin.whitfieldcinema/skin.whitfieldcinema-0.4.1.zip` |
+| `service.milehighnights` | `1.1.0` | `service.milehighnights/service.milehighnights-1.1.0.zip` |
 | `script.milehighnights.setup` | `1.0.0` | `script.milehighnights.setup/script.milehighnights.setup-1.0.0.zip` |
 | `repository.thecrew` | `0.3.8` | `repository.thecrew/repository.thecrew-0.3.8.zip` (unmodified upstream bootstrap) |
 
@@ -82,7 +82,7 @@ This verifies the index and package hashes, ZIP integrity, add-on IDs and versio
 The current skin ZIP SHA-256 is:
 
 ```text
-c710ab9fb096691432056699c7f13e60bd31fc832e6eb6e12a382dcf521bc6b0
+ec7ebd679f23aadccc8272a07ff26d08a5d7faf20daec9abf4fe247fe8c93514
 ```
 
 ## Source and licenses
