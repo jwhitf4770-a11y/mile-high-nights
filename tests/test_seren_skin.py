@@ -74,6 +74,24 @@ class SerenSkinTests(unittest.TestCase):
                 self.assertEqual(actions[1].get('condition'), '![' + PROVIDER + ']')
                 self.assertTrue(actions[1].text.startswith('Notification('))
 
+    def test_end_of_every_discovery_row_opens_its_full_seren_list(self):
+        routes = {
+            ('Custom_1159_Movies.xml', 6100): 'genericEndpoint&mediatype=movies&endpoint=trending',
+            ('Custom_1159_Movies.xml', 6200): 'onDeckMovies',
+            ('Custom_1159_Movies.xml', 6300): 'moviesMyWatchlist',
+            ('Custom_1160_TV.xml', 7100): 'myShows',
+            ('Custom_1160_TV.xml', 7200): 'showsNextUp',
+            ('Custom_1160_TV.xml', 7400): 'showsMyWatchlist',
+            ('Custom_1160_TV.xml', 7300): 'genericEndpoint&mediatype=shows&endpoint=trending',
+        }
+        for (filename, ident), route in routes.items():
+            with self.subTest(screen=filename, row=ident):
+                rights = self.control(filename, ident).findall('onright')
+                self.assertEqual([(n.get('condition'), n.text) for n in rights], [
+                    (PROVIDER, 'ActivateWindow(videos,"plugin://plugin.video.seren/?action=' + route + '",return)'),
+                    ('!' + PROVIDER, str(ident)),
+                ])
+
     def test_account_controls_use_seren_and_explicit_companion_helpers(self):
         for filename, ident in (('SkinSettings.xml', 404),
                                 ('Custom_1156_CinemaSettings.xml', 404),

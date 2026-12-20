@@ -14,7 +14,7 @@ from test_progress_skin import ScreenState, skin_documents
 
 SCREENS = (
     ('Custom_1159_Movies.xml', 'moviesSearch', ('100', '105'),
-     (6200, 6300, 6100)),
+     (6100, 6200, 6300)),
     ('Custom_1160_TV.xml', 'showsSearch', ('100', '105'),
      (7100, 7200, 7400, 7300)),
 )

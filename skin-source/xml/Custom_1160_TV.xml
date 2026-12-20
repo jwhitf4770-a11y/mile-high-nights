@@ -183,7 +183,7 @@
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>My shows</label>
+      <label>My shows · end of row opens the full list</label>
     </control>
     <control type="list" id="7100">
       <left>600</left>
@@ -192,8 +192,6 @@
       <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <onleft>7100</onleft>
-      <onright>7100</onright>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
       <itemlayout width="252" height="168">
@@ -353,6 +351,9 @@
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">7300</ondown>
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">100</ondown>
       <onup>100</onup>
+      <onleft>7100</onleft>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=myShows",return)</onright>
+      <onright condition="!System.HasAddon(plugin.video.seren)">7100</onright>
     </control>
     <control type="label">
       <left>604</left>
@@ -387,7 +388,7 @@
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>My Progress · Next Episode</label>
+      <label>My Progress · Next Episode · end of row opens the full list</label>
     </control>
     <control type="list" id="7200">
       <left>600</left>
@@ -396,8 +397,6 @@
       <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <onleft>7200</onleft>
-      <onright>7200</onright>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
       <itemlayout width="252" height="168">
@@ -557,6 +556,9 @@
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">100</ondown>
       <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">7100</onup>
       <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">100</onup>
+      <onleft>7200</onleft>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=showsNextUp",return)</onright>
+      <onright condition="!System.HasAddon(plugin.video.seren)">7200</onright>
     </control>
     <control type="label">
       <left>604</left>
@@ -591,7 +593,7 @@
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>TV watchlist</label>
+      <label>TV watchlist · end of row opens the full list</label>
     </control>
     <control type="list" id="7400">
       <left>600</left>
@@ -600,8 +602,6 @@
       <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <onleft>7400</onleft>
-      <onright>7400</onright>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
       <itemlayout width="252" height="168">
@@ -760,7 +760,10 @@
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">100</ondown>
       <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">7200</onup>
       <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">7100</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">100</onup>
+      <onleft>7400</onleft>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=showsMyWatchlist",return)</onright>
+      <onright condition="!System.HasAddon(plugin.video.seren)">7400</onright>
     </control>
     <control type="label">
       <left>604</left>
@@ -795,7 +798,7 @@
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Trending on Trakt</label>
+      <label>Trending on Trakt · end of row opens the full list</label>
     </control>
     <control type="list" id="7300">
       <left>600</left>
@@ -804,8 +807,6 @@
       <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <onleft>7300</onleft>
-      <onright>7300</onright>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
       <itemlayout width="252" height="168">
@@ -963,8 +964,11 @@
       <ondown>100</ondown>
       <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]">7400</onup>
       <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">7200</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">7100</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]">100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">7100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">100</onup>
+      <onleft>7300</onleft>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=genericEndpoint&amp;mediatype=shows&amp;endpoint=trending",return)</onright>
+      <onright condition="!System.HasAddon(plugin.video.seren)">7300</onright>
     </control>
     <control type="label">
       <left>604</left>

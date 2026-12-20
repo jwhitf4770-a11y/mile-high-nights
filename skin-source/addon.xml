@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="skin.whitfieldcinema" version="0.5.7" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
+<addon id="skin.whitfieldcinema" version="0.5.8" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
   <requires>
     <import addon="xbmc.gui" version="5.17.0" />
     <import addon="script.trakt" version="3.9.0" />
@@ -13,7 +13,8 @@
     <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
     <summary lang="en_GB">Mile High Nights: Broncos colors, Trakt discovery, personal TV progress, and sports.</summary>
     <description lang="en_GB">An Estuary-derived skin for Kodi 21.x. Seren supplies Movies, TV shows, Trakt discovery and personal progress. Selected titles show posters, descriptions and genuine Trakt metadata. Real-Debrid authorization opens inside Seren. Includes movie and TV search, watched badges, a custom add-on shortcut and Exit Kodi. The official Trakt add-on and Mile High Nights Companion provide explicit scrobbling setup. Account authorization and Shield runtime validation remain per-device steps.</description>
-    <news>0.5.7: Settings has a Setup wizard button that opens the wizard for updates, accounts and providers.
+    <news>0.5.8: Movies shows Trending on Trakt first. At the end of any Movies or TV row, pressing right opens that full list in Seren.
+0.5.7: Settings has a Setup wizard button that opens the wizard for updates, accounts and providers.
 0.5.6: Home no longer has a My progress button; the progress rows are already on Home.
 0.5.5: Movies shows Continue watching, Movie watchlist and Trending as rows, and TV Shows shows My shows, My Progress, TV watchlist and Trending as rows, instead of opening Seren lists. Movies and TV keep just Home and Search. The Home bottom row is gone; its tools live in Settings.
 0.5.4: Home keeps seven main buttons. Open custom add-on and Reload skin move to Settings, which is regrouped.
