@@ -44,6 +44,7 @@ Changes from the Kodi 21.3-Omega Estuary source:
 
 December 20, 2026 — 0.4.1: explicit progress refresh/sync controls, placeholder-row status and remote navigation repair. Original Estuary and asset/font notices retained.
 
+December 20, 2026 — 0.5.5: Movies and TV windows rebuilt around on-screen rows (watchlists included) instead of launcher buttons; Home bottom row removed. Requires Companion 1.4.1. Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.4: Home reduced to seven buttons; Custom shortcut and Reload skin moved to Settings. Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.3: Sports window shows per-sport cards (NFL, UFC, MLB, Auto racing) opening filtered event lists from the Companion; Adult window adds a Favourites button; Settings adds Update add-ons. Requires Companion 1.4.0. Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.2: No visual changes; requires Companion 1.3.0 (background list warm-up and post-playback row refresh).

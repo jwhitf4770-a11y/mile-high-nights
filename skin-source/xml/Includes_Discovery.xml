@@ -16,28 +16,60 @@
     <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=showsNextUp&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
     <value />
   </variable>
+  <variable name="WCDiscoveryTVWatchlist">
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=showsMyWatchlist&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
+    <value />
+  </variable>
   <variable name="WCDiscoveryTVTrending">
     <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=genericEndpoint&amp;mediatype=shows&amp;endpoint=trending&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
     <value />
   </variable>
-  <variable name="WCDiscoveryMovieHeroTitle">
-    <value condition="!System.HasAddon(plugin.video.seren)">Movies</value>
-    <value condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Label)">$INFO[Container(6100).ListItem.Label]</value>
-    <value condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">Selected movie</value>
-    <value condition="Container(6100).IsUpdating">Loading movies…</value>
-    <value>Trending on Trakt</value>
+  <variable name="WCDiscoveryMovieWatchlist">
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=moviesMyWatchlist&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
+    <value />
   </variable>
-  <variable name="WCDiscoveryMovieHeroPlot">
+  <variable name="WCDiscoveryMoviesHeroPoster">
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + !String.IsEmpty(Container(6200).ListItem.Art(poster))">$INFO[Container(6200).ListItem.Art(poster)]</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)] + !String.IsEmpty(Container(6300).ListItem.Art(poster))">$INFO[Container(6300).ListItem.Art(poster)]</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Art(poster))">$INFO[Container(6100).ListItem.Art(poster)]</value>
+    <value>DefaultVideo.png</value>
+  </variable>
+  <variable name="WCDiscoveryMoviesHeroTitle">
+    <value condition="!System.HasAddon(plugin.video.seren)">Movies</value>
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + !String.IsEmpty(Container(6200).ListItem.Label)">$INFO[Container(6200).ListItem.Label]</value>
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">Selected movie</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)] + !String.IsEmpty(Container(6300).ListItem.Label)">$INFO[Container(6300).ListItem.Label]</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">Selected movie</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Label)">$INFO[Container(6100).ListItem.Label]</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">Selected movie</value>
+    <value condition="[Container(6200).IsUpdating | Container(6300).IsUpdating | Container(6100).IsUpdating] + Integer.IsEqual(Container(6200).NumItems,0) + Integer.IsEqual(Container(6300).NumItems,0) + Integer.IsEqual(Container(6100).NumItems,0)">Loading movies…</value>
+    <value>Highlight a movie</value>
+  </variable>
+  <variable name="WCDiscoveryMoviesHeroContext">
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">$INFO[Container(6200).ListItem.Year]</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">$INFO[Container(6300).ListItem.Year]</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">$INFO[Container(6100).ListItem.Year]</value>
+    <value />
+  </variable>
+  <variable name="WCDiscoveryMoviesHeroPlotHeading">
+    <value>Description</value>
+  </variable>
+  <variable name="WCDiscoveryMoviesHeroPlot">
     <value condition="!System.HasAddon(plugin.video.seren)">Enable Seren in Kodi to load movies here.</value>
-    <value condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Plot)">$INFO[Container(6100).ListItem.Plot]</value>
-    <value condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">No description is available for this movie.</value>
-    <value condition="Container(6100).IsUpdating">Loading the movie list from Seren.</value>
-    <value>No movies to display. Open All trending to try the full list.</value>
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + !String.IsEmpty(Container(6200).ListItem.Plot)">$INFO[Container(6200).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">No description is available for this movie.</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)] + !String.IsEmpty(Container(6300).ListItem.Plot)">$INFO[Container(6300).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">No description is available for this movie.</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Plot)">$INFO[Container(6100).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">No description is available for this movie.</value>
+    <value condition="[Container(6200).IsUpdating | Container(6300).IsUpdating | Container(6100).IsUpdating] + Integer.IsEqual(Container(6200).NumItems,0) + Integer.IsEqual(Container(6300).NumItems,0) + Integer.IsEqual(Container(6100).NumItems,0)">Loading your movies from Seren.</value>
+    <value>Move to Continue watching, Movie watchlist or Trending to see the highlighted movie’s description.</value>
   </variable>
   <variable name="WCDiscoveryTVHeroPoster">
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + !String.IsEmpty(Container(7200).ListItem.Art(tvshow.poster))">$INFO[Container(7200).ListItem.Art(tvshow.poster)]</value>
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + !String.IsEmpty(Container(7200).ListItem.Art(poster))">$INFO[Container(7200).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)] + !String.IsEmpty(Container(7100).ListItem.Art(poster))">$INFO[Container(7100).ListItem.Art(poster)]</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + !String.IsEmpty(Container(7400).ListItem.Art(poster))">$INFO[Container(7400).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)] + !String.IsEmpty(Container(7300).ListItem.Art(poster))">$INFO[Container(7300).ListItem.Art(poster)]</value>
     <value>DefaultVideo.png</value>
   </variable>
@@ -47,21 +79,25 @@
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + !String.IsEmpty(Container(7200).ListItem.Label)">$INFO[Container(7200).ListItem.Label]</value>
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">Selected episode</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)] + !String.IsEmpty(Container(7100).ListItem.Label)">$INFO[Container(7100).ListItem.Label]</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + !String.IsEmpty(Container(7400).ListItem.Label)">$INFO[Container(7400).ListItem.Label]</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">Selected show</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]">Selected show</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)] + !String.IsEmpty(Container(7300).ListItem.Label)">$INFO[Container(7300).ListItem.Label]</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">Selected show</value>
-    <value condition="[Container(7100).IsUpdating | Container(7200).IsUpdating | Container(7300).IsUpdating] + Integer.IsEqual(Container(7100).NumItems,0) + Integer.IsEqual(Container(7200).NumItems,0) + Integer.IsEqual(Container(7300).NumItems,0)">Loading TV shows…</value>
+    <value condition="[Container(7100).IsUpdating | Container(7400).IsUpdating | Container(7200).IsUpdating | Container(7300).IsUpdating] + Integer.IsEqual(Container(7100).NumItems,0) + Integer.IsEqual(Container(7400).NumItems,0) + Integer.IsEqual(Container(7200).NumItems,0) + Integer.IsEqual(Container(7300).NumItems,0)">Loading TV shows…</value>
     <value>Highlight a show or episode</value>
   </variable>
   <variable name="WCDiscoveryTVHeroContext">
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">$INFO[Container(7200).ListItem.Season,Season ,]$INFO[Container(7200).ListItem.Episode, · Episode ,]$INFO[Container(7200).ListItem.Title,[CR],]</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">$INFO[Container(7100).ListItem.Year]</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]">$INFO[Container(7400).ListItem.Year]</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">$INFO[Container(7300).ListItem.Year]</value>
     <value />
   </variable>
   <variable name="WCDiscoveryTVHeroPlotHeading">
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">Episode description</value>
     <value condition="[Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]] | [Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]]">Show description</value>
+    <value condition="[Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]] | [Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]]">Show description</value>
     <value>Description</value>
   </variable>
   <variable name="WCDiscoveryTVHeroPlot">
@@ -69,11 +105,13 @@
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)] + !String.IsEmpty(Container(7200).ListItem.Plot)">$INFO[Container(7200).ListItem.Plot]</value>
     <value condition="Control.HasFocus(7200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7200).NumItems,0)]">No episode description is available for this episode.</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)] + !String.IsEmpty(Container(7100).ListItem.Plot)">$INFO[Container(7100).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)] + !String.IsEmpty(Container(7400).ListItem.Plot)">$INFO[Container(7400).ListItem.Plot]</value>
     <value condition="Control.HasFocus(7100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7100).NumItems,0)]">No show description is available for this title.</value>
+    <value condition="Control.HasFocus(7400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7400).NumItems,0)]">No show description is available for this title.</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)] + !String.IsEmpty(Container(7300).ListItem.Plot)">$INFO[Container(7300).ListItem.Plot]</value>
     <value condition="Control.HasFocus(7300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(7300).NumItems,0)]">No show description is available for this title.</value>
-    <value condition="[Container(7100).IsUpdating | Container(7200).IsUpdating | Container(7300).IsUpdating] + Integer.IsEqual(Container(7100).NumItems,0) + Integer.IsEqual(Container(7200).NumItems,0) + Integer.IsEqual(Container(7300).NumItems,0)">Loading your shows and episodes from Seren.</value>
-    <value>Move to My Shows, My Progress or Trending to see the highlighted title’s description.</value>
+    <value condition="[Container(7100).IsUpdating | Container(7400).IsUpdating | Container(7200).IsUpdating | Container(7300).IsUpdating] + Integer.IsEqual(Container(7100).NumItems,0) + Integer.IsEqual(Container(7400).NumItems,0) + Integer.IsEqual(Container(7200).NumItems,0) + Integer.IsEqual(Container(7300).NumItems,0)">Loading your shows and episodes from Seren.</value>
+    <value>Move to My shows, My Progress, TV watchlist or Trending to see the highlighted title’s description.</value>
   </variable>
   <variable name="WCDiscoveryEpisodeTitle">
     <value condition="!String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>

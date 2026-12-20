@@ -75,7 +75,7 @@
       <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">100</ondown>
     </control>
     <control type="button" id="101">
       <left>319</left>
@@ -96,7 +96,7 @@
       <onclick>ActivateWindow(1159)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">101</ondown>
     </control>
     <control type="button" id="102">
       <left>578</left>
@@ -117,7 +117,7 @@
       <onclick>ActivateWindow(1160)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">102</ondown>
     </control>
     <control type="button" id="103">
       <left>837</left>
@@ -138,7 +138,7 @@
       <onclick>ActivateWindow(1155)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">103</ondown>
     </control>
     <control type="button" id="109">
       <left>1096</left>
@@ -159,7 +159,7 @@
       <onclick>ActivateWindow(1161)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">109</ondown>
     </control>
     <control type="button" id="104">
       <left>1355</left>
@@ -180,7 +180,7 @@
       <onclick>ActivateWindow(favouritesbrowser)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">104</ondown>
     </control>
     <control type="button" id="105">
       <left>1614</left>
@@ -201,7 +201,7 @@
       <onclick>ActivateWindow(1156)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">105</ondown>
     </control>
     <control type="image">
       <left>60</left>
@@ -450,7 +450,7 @@
       </focusedlayout>
       <content target="videos" limit="18" browse="never">$VAR[WCNextEpisodes]</content>
       <ondown condition="$EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNContinueHasItems]">201</ondown>
+      <ondown condition="!$EXP[MHNContinueHasItems]">100</ondown>
     </control>
     <control type="textbox">
       <left>60</left>
@@ -492,7 +492,7 @@
       <height>248</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <ondown>201</ondown>
+      <ondown>100</ondown>
       <onleft>5200</onleft>
       <onright>5200</onright>
       <onback>SetFocus(100)</onback>
@@ -678,114 +678,6 @@
       <shadowcolor>FF000000</shadowcolor>
       <label>$VAR[MHNContinueProgressStatus]</label>
       <visible>!$EXP[MHNContinueHasItems]</visible>
-    </control>
-    <control type="button" id="201">
-      <left>60</left>
-      <top>1020</top>
-      <width>290</width>
-      <height>46</height>
-      <label>All my shows</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>205</onleft>
-      <onright>202</onright>
-      <ondown>100</ondown>
-      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=myShows",return)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
-      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
-    </control>
-    <control type="button" id="202">
-      <left>370</left>
-      <top>1020</top>
-      <width>280</width>
-      <height>46</height>
-      <label>Trakt settings</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>201</onleft>
-      <onright>203</onright>
-      <ondown>100</ondown>
-      <onclick>ActivateWindow(1157)</onclick>
-      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
-    </control>
-    <control type="button" id="203">
-      <left>670</left>
-      <top>1020</top>
-      <width>280</width>
-      <height>46</height>
-      <label>Real-Debrid</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>202</onleft>
-      <onright>204</onright>
-      <ondown>100</ondown>
-      <onclick>ActivateWindow(1158)</onclick>
-      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
-    </control>
-    <control type="button" id="204">
-      <left>970</left>
-      <top>1020</top>
-      <width>330</width>
-      <height>46</height>
-      <label>Seren settings</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>203</onleft>
-      <onright>205</onright>
-      <ondown>100</ondown>
-      <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
-      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
-    </control>
-    <control type="button" id="205">
-      <left>1325</left>
-      <top>1020</top>
-      <width>535</width>
-      <height>46</height>
-      <label>Refresh progress</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>204</onleft>
-      <onright>201</onright>
-      <ondown>100</ondown>
-      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
-      <onclick condition="System.HasAddon(service.milehighnights)">RunScript(service.milehighnights,action=refresh_progress)</onclick>
-      <onclick condition="!System.HasAddon(service.milehighnights)">Notification(Mile High Nights,Update Mile High Nights Companion,5000)</onclick>
     </control>
   </controls>
 </window>

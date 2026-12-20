@@ -19,8 +19,8 @@ from mhn_warmup import (DEFAULT_INTERVAL_MIN, WarmupScheduler, get_directory_req
 
 SKIN_ID = 'skin.whitfieldcinema'
 CONTEXTS = (
-    ('1159', 'MHN.Trakt.MovieRating', ((6100, 'movie'),)),
-    ('1160', 'MHN.Trakt.TVRating', ((7100, 'tvshow'), (7200, 'episode'), (7300, 'tvshow'))),
+    ('1159', 'MHN.Trakt.MovieRating', ((6100, 'movie'), (6200, 'movie'), (6300, 'movie'))),
+    ('1160', 'MHN.Trakt.TVRating', ((7100, 'tvshow'), (7200, 'episode'), (7300, 'tvshow'), (7400, 'tvshow'))),
     ('home', 'MHN.Trakt.HomeRating', ((5100, 'episode'), (5200, ''))),
 )
 # Search and full lists open in Kodi's native video browser. These are the

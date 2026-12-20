@@ -14,8 +14,33 @@ from test_progress_skin import ScreenState
 from test_wallpaper_skin import REPOSITORY, SKIN_ID, current_files
 
 
-ROWS = (('Home.xml', (5100, 5200)), ('Custom_1159_Movies.xml', (6100,)),
-        ('Custom_1160_TV.xml', (7100, 7200, 7300)))
+ROWS = (('Home.xml', (5100, 5200)), ('Custom_1159_Movies.xml', (6200, 6300, 6100)),
+        ('Custom_1160_TV.xml', (7100, 7200, 7400, 7300)))
+
+# 0.5.5 builds the Movies rows from the original TV card layouts and the four TV rows
+# from the same layouts scaled to 80% so they fit. Each new row and its original row:
+ORIGINAL_ROW = {('Custom_1159_Movies.xml', 6200): ('Custom_1160_TV.xml', 7100),
+                ('Custom_1159_Movies.xml', 6300): ('Custom_1160_TV.xml', 7200),
+                ('Custom_1159_Movies.xml', 6100): ('Custom_1160_TV.xml', 7300),
+                ('Custom_1160_TV.xml', 7100): ('Custom_1160_TV.xml', 7100),
+                ('Custom_1160_TV.xml', 7200): ('Custom_1160_TV.xml', 7200),
+                ('Custom_1160_TV.xml', 7400): ('Custom_1160_TV.xml', 7100),
+                ('Custom_1160_TV.xml', 7300): ('Custom_1160_TV.xml', 7300)}
+
+
+def compact(layout):
+    """The same 80% scaling used to build the compact rows."""
+    layout = deepcopy(layout)
+    layout.set('width', str(round(int(layout.get('width')) * 0.8)))
+    layout.set('height', str(round(int(layout.get('height')) * 0.8)))
+    for node in layout.iter():
+        if node.tag in ('left', 'top', 'width', 'height') and (node.text or '').strip().lstrip('-').isdigit():
+            node.text = str(round(int(node.text) * 0.8))
+        if node.tag == 'font' and node.text == 'font27':
+            node.text = 'font10'
+        if node.tag == 'param' and node.get('name') == 'left':
+            node.set('value', '190')
+    return layout
 
 
 class ItemState(ScreenState):
@@ -104,12 +129,24 @@ class WatchedSkinTests(unittest.TestCase):
     def test_existing_card_art_labels_details_and_progress_controls_are_unchanged(self):
         with ZipFile(REPOSITORY / SKIN_ID / (SKIN_ID + '-0.4.1.zip')) as archive:
             for filename, row_ids in ROWS:
-                original = ET.fromstring(archive.read(SKIN_ID + '/xml/' + filename))
                 current = self.documents['xml/' + filename]
                 for ident in row_ids:
                     for kind in ('itemlayout', 'focusedlayout'):
                         with self.subTest(screen=filename, row=ident, layout=kind):
                             path = ".//control[@id='%s']/%s" % (ident, kind)
+                            if (filename, ident) in ORIGINAL_ROW:
+                                source, source_id = ORIGINAL_ROW[(filename, ident)]
+                                original = ET.fromstring(archive.read(SKIN_ID + '/xml/' + source))
+                                expected = original.find(".//control[@id='%s']/%s" % (source_id, kind))
+                                expected = deepcopy(expected)
+                                for node in expected.iter():
+                                    if node.text:
+                                        node.text = node.text.replace('(%d)' % source_id, '(%d)' % ident)
+                                if filename == 'Custom_1160_TV.xml':
+                                    expected = compact(expected)
+                            else:
+                                original = ET.fromstring(archive.read(SKIN_ID + '/xml/' + filename))
+                                expected = original.find(path)
                             layout = deepcopy(current.find(path))
                             for parent in layout.iter():
                                 for node in list(parent):
@@ -120,7 +157,7 @@ class WatchedSkinTests(unittest.TestCase):
                                         # fallback does not replace this older
                                         # native resume bar or card details.
                                         parent.remove(node)
-                            self.assertEqual(contract(layout), contract(original.find(path)))
+                            self.assertEqual(contract(layout), contract(expected))
 
 
 if __name__ == '__main__':

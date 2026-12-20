@@ -13,10 +13,10 @@ from test_progress_skin import ScreenState, skin_documents
 
 
 SCREENS = (
-    ('Custom_1159_Movies.xml', 'moviesSearch', ('100', '105', '101', '102', '103', '104'),
-     (6100,)),
-    ('Custom_1160_TV.xml', 'showsSearch', ('100', '105', '101', '102', '103'),
-     (7100, 7200, 7300)),
+    ('Custom_1159_Movies.xml', 'moviesSearch', ('100', '105'),
+     (6200, 6300, 6100)),
+    ('Custom_1160_TV.xml', 'showsSearch', ('100', '105'),
+     (7100, 7200, 7400, 7300)),
 )
 
 
@@ -77,7 +77,7 @@ class SearchExitSkinTests(unittest.TestCase):
             search = self.control(root, 105)
             scenarios = [({ident: 0 for ident in row_ids}, True, 105)]
             for first in row_ids:
-                counts = {ident: int(ident >= first) for ident in row_ids}
+                counts = {ident: int(row_ids.index(ident) >= row_ids.index(first)) for ident in row_ids}
                 scenarios.append((counts, True, first))
             scenarios.append(({ident: 1 for ident in row_ids}, False, 105))
             for counts, installed, expected in scenarios:

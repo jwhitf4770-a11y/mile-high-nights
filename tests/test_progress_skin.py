@@ -154,9 +154,8 @@ class ProgressSkinTests(unittest.TestCase):
                 self.assertEqual(groups[0].get("type"), "group")
                 self.assertFalse(state.evaluate(groups[0].findtext("visible")))
         for ident in (100, 101, 102, 103, 104, 105, 109):
-            self.assertEqual(self.destination(ident, "ondown", state), 201)
-        for ident in range(201, 206):
-            self.assertEqual(self.destination(ident, "onup", state), 100)
+            self.assertEqual(self.destination(ident, "ondown", state), ident)
+        self.assertIsNone(self.home.find(".//control[@id='201']"), 'The Home bottom row moved to Settings')
 
     def test_placeholder_signatures_require_missing_media_type(self):
         for label in ("Loading...", "Loading…", "No results found", EMPTY_LABEL):
@@ -173,9 +172,7 @@ class ProgressSkinTests(unittest.TestCase):
         for state, expected in ((next_only, 5100), (continue_only, 5200)):
             for ident in (100, 101, 102, 103, 104, 105, 109):
                 self.assertEqual(self.destination(ident, "ondown", state), expected)
-            for ident in range(201, 206):
-                self.assertEqual(self.destination(ident, "onup", state), expected)
-        self.assertEqual(self.destination(5100, "ondown", next_only), 201)
+        self.assertEqual(self.destination(5100, "ondown", next_only), 100)
         self.assertEqual(self.destination(5200, "onup", continue_only), 100)
 
     def test_empty_rows_and_unknown_longer_rows_are_conservative(self):
@@ -185,8 +182,7 @@ class ProgressSkinTests(unittest.TestCase):
         self.assertFalse(unexpected.evaluate("$EXP[MHNContinueAllPlaceholders]"))
 
     def test_refresh_actions_are_explicit_and_distinct_from_skin_reload(self):
-        for root, ident, action in ((self.home, 205, "refresh_progress"),
-                                    (self.panel, 507, "refresh_progress"),
+        for root, ident, action in ((self.panel, 507, "refresh_progress"),
                                     (self.panel, 508, "sync_progress")):
             actions = [node.text for node in self.control(root, ident).findall("onclick")]
             self.assertIn("RunScript(service.milehighnights,action=" + action + ")", actions)

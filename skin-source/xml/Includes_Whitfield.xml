@@ -71,14 +71,14 @@
   <expression name="MHNNextHasItems">System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(5100).NumItems,0) + !$EXP[MHNNextAllPlaceholders]</expression>
   <expression name="MHNContinueHasItems">System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(5200).NumItems,0) + !$EXP[MHNContinueAllPlaceholders]</expression>
   <variable name="MHNNextProgressStatus">
-    <value condition="!String.IsEmpty(Window(Home).Property(MHN.Progress.Status))">$INFO[Window(Home).Property(MHN.Progress.Status)][CR]Open All my shows or choose Refresh progress below.</value>
+    <value condition="!String.IsEmpty(Window(Home).Property(MHN.Progress.Status))">$INFO[Window(Home).Property(MHN.Progress.Status)][CR]Open Settings, then Trakt, to refresh or sync progress.</value>
     <value condition="Container(5100).IsUpdating">Loading your next episodes…</value>
-    <value condition="$EXP[MHNNextLoadingPlaceholder]">Seren has not returned next episodes yet. Choose Refresh progress or open All my shows.</value>
-    <value>No next episodes were returned. Choose Refresh progress or open All my shows.</value>
+    <value condition="$EXP[MHNNextLoadingPlaceholder]">Seren has not returned next episodes yet. Open Settings, then Trakt, to refresh or sync progress.</value>
+    <value>No next episodes were returned. Open Settings, then Trakt, to refresh or sync progress.</value>
   </variable>
   <variable name="MHNContinueProgressStatus">
     <value condition="Container(5200).IsUpdating">Loading unfinished titles…</value>
-    <value condition="$EXP[MHNContinueLoadingPlaceholder]">Seren has not returned paused titles yet. Choose Refresh progress below.</value>
+    <value condition="$EXP[MHNContinueLoadingPlaceholder]">Seren has not returned paused titles yet. Open Settings, then Trakt, to refresh progress.</value>
     <value>No paused movies or episodes were returned.</value>
   </variable>
   <variable name="MHNProgressPanelStatus">

@@ -59,14 +59,9 @@ class SerenSkinTests(unittest.TestCase):
 
     def test_media_buttons_use_verified_seren_routes_with_missing_addon_guards(self):
         routes = (
-            ('Home.xml', 100, 'showsNextUp'), ('Home.xml', 201, 'myShows'),
+            ('Home.xml', 100, 'showsNextUp'),
             ('Custom_1159_Movies.xml', 105, 'moviesSearch'),
-            ('Custom_1159_Movies.xml', 101, 'genericEndpoint&mediatype=movies&endpoint=trending'),
-            ('Custom_1159_Movies.xml', 102, 'moviesMyWatchlist'),
-            ('Custom_1159_Movies.xml', 103, 'onDeckMovies'),
             ('Custom_1160_TV.xml', 105, 'showsSearch'),
-            ('Custom_1160_TV.xml', 101, 'myShows'),
-            ('Custom_1160_TV.xml', 102, 'showsMyWatchlist'),
             ('Custom_1158_RealDebrid.xml', 603, 'realdebridTransfers'),
         )
         for filename, ident, route in routes:
@@ -80,7 +75,7 @@ class SerenSkinTests(unittest.TestCase):
                 self.assertTrue(actions[1].text.startswith('Notification('))
 
     def test_account_controls_use_seren_and_explicit_companion_helpers(self):
-        for filename, ident in (('Home.xml', 204), ('SkinSettings.xml', 404),
+        for filename, ident in (('SkinSettings.xml', 404),
                                 ('Custom_1156_CinemaSettings.xml', 404),
                                 ('Custom_1157_Trakt.xml', 505), ('Custom_1158_RealDebrid.xml', 602)):
             with self.subTest(screen=filename, control=ident):
@@ -112,7 +107,7 @@ class SerenSkinTests(unittest.TestCase):
                                          'SetProperty(MHN.Progress.EmptyLabel,[COLOR gray]No results found[/COLOR],home)')
 
     def test_paused_progress_fallback_uses_property_only_when_native_resume_is_missing(self):
-        for filename, rows in (('Home.xml', (5100, 5200)), ('Custom_1160_TV.xml', (7100, 7200, 7300))):
+        for filename, rows in (('Home.xml', (5100, 5200)), ('Custom_1160_TV.xml', (7100, 7200, 7400, 7300))):
             for ident in rows:
                 for kind in ('itemlayout', 'focusedlayout'):
                     with self.subTest(screen=filename, row=ident, layout=kind):

@@ -19,6 +19,8 @@ WARM_ROUTES = (
     SEREN_BASE + 'genericEndpoint&mediatype=movies&endpoint=trending',
     SEREN_BASE + 'genericEndpoint&mediatype=shows&endpoint=trending',
     SEREN_BASE + 'showsRecentlyWatched',
+    SEREN_BASE + 'moviesMyWatchlist',
+    SEREN_BASE + 'showsMyWatchlist',
 )
 
 DEFAULT_INTERVAL_MIN = 30
