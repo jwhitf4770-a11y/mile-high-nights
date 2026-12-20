@@ -687,89 +687,127 @@ class FirstTimeTests(unittest.TestCase):
         self.backend.active_skin = lambda: "skin.estuary"
         self.controller = Mock()
         self.controller.run.return_value = Report("ready", "Ready")
+        self.controller.activate_skin.return_value = Report("skin_active", "Active")
 
-    def run_flow(self, store):
-        return self.module.first_time(self.backend, self.controller, self.dialog, store)
+    def run_flow(self, store, auto=False):
+        return self.module.first_time(self.backend, self.controller, self.dialog, store, auto=auto)
 
-    def test_new_user_installs_then_stops_at_trakt_with_a_pending_marker(self):
+    def commands(self):
+        return [call.args[0] for call in self.xbmc.executebuiltin.call_args_list]
+
+    def test_new_user_says_yes_once_then_install_runs_and_trakt_login_opens(self):
         store = MemoryStore()
-        self.dialog.select.side_effect = [0, 0]  # install, then start Trakt
-        self.assertTrue(self.run_flow(store))
-        self.controller.run.assert_called_once()
-        self.xbmc.executebuiltin.assert_called_once_with("RunScript(script.trakt,action=auth_info)", True)
-        self.assertEqual(store.data["done"], ["install"])
-        self.assertEqual(store.data["pending"], "trakt")
-        header = self.dialog.select.call_args_list[1].args[0]
-        self.assertIn("Step 2 of 6", header)
-        self.assertIn("trakt.tv", header)
-
-    def test_returning_user_confirms_the_pending_step_and_moves_on(self):
-        store = MemoryStore({"done": ["install"], "pending": "trakt"})
-        self.dialog.select.side_effect = [0]
-        self.assertTrue(self.run_flow(store))
-        self.assertIn("Did Trakt say it is connected?", self.dialog.yesno.call_args.args[1])
-        self.assertEqual(store.data["done"], ["install", "trakt"])
-        self.xbmc.executebuiltin.assert_called_once_with("RunPlugin(plugin://plugin.video.seren/?action=authTrakt)", True)
-        self.assertEqual(store.data["pending"], "trakt_seren")
-
-    def test_declining_confirmation_offers_the_same_step_again(self):
-        store = MemoryStore({"done": ["install"], "pending": "trakt"})
-        self.dialog.yesno.return_value = False
         self.dialog.select.side_effect = [-1]
         self.assertFalse(self.run_flow(store))
-        self.assertEqual(store.data["done"], ["install"])
-        self.assertIsNone(store.data["pending"])
-        self.assertIn("Step 2 of 6", self.dialog.select.call_args.args[0])
+        self.assertIn("Start now?", self.dialog.yesno.call_args.args[1])
+        self.controller.run.assert_called_once()
+        self.assertEqual(self.commands(), ["RunScript(script.trakt,action=auth_info)"])
+        self.assertIn("Step 2 of 6", self.dialog.ok.call_args.args[1])
+        self.assertIn("trakt.tv", self.dialog.ok.call_args.args[1])
 
-    def test_optional_account_steps_can_be_skipped_but_install_and_skin_cannot(self):
+    def test_each_login_step_waits_then_asks_once_and_moves_straight_to_the_next(self):
         store = MemoryStore({"done": ["install"]})
-        labels = []
-        def pick(header, choices):
-            labels.append(choices)
-            return choices.index("Skip this step") if "Skip this step" in choices else len(choices) - 1
-        self.dialog.select.side_effect = pick
-        self.assertFalse(self.run_flow(store))
-        self.assertEqual(store.data["skipped"], ["trakt", "trakt_seren", "realdebrid", "scrobbling"])
-        self.assertEqual(labels[-1], ["Start this step", "Exit"])  # skin step
-        self.xbmc.executebuiltin.assert_not_called()
+        self.dialog.select.side_effect = [0, 0, 0, -1]  # trakt ok, seren ok, real-debrid ok, exit at skin? (skin is automatic)
+        self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
+        self.assertTrue(self.run_flow(store))
+        self.assertEqual(self.commands(), [
+            "RunScript(script.trakt,action=auth_info)",
+            "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)",
+            "RunScript(service.milehighnights,action=authorize_realdebrid)",
+            "RunScript(service.milehighnights,action=configure_scrobbling)",
+        ])
+        self.assertEqual(store.data["done"], ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling"])
+        self.assertEqual(self.dialog.select.call_count, 3)
 
-    def test_finished_setup_lists_skipped_steps(self):
-        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "scrobbling", "skin"], "skipped": ["realdebrid"]})
+    def test_scrobbling_is_applied_without_any_prompt(self):
+        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid"]})
+        self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
+        self.assertTrue(self.run_flow(store))
+        self.assertEqual(self.commands(), ["RunScript(service.milehighnights,action=configure_scrobbling)"])
+        self.dialog.select.assert_not_called()
+        self.assertIn("scrobbling", store.data["done"])
+
+    def test_failed_login_can_retry_skip_or_exit(self):
+        store = MemoryStore({"done": ["install"]})
+        self.dialog.select.side_effect = [1, -1]  # try again, then close the prompt
+        self.run_flow(store)
+        self.assertEqual(self.commands().count("RunScript(script.trakt,action=auth_info)"), 2)
+        self.assertNotIn("trakt", store.data["done"])
+        self.assertEqual(store.data.get("skipped", []), [])
+        store = MemoryStore({"done": ["install"]})
+        self.xbmc.executebuiltin.reset_mock()
+        self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
+        self.dialog.select.side_effect = [2, 0, 0]  # skip Trakt, then Seren and Real-Debrid work
+        self.assertTrue(self.run_flow(store))
+        self.assertEqual(store.data["skipped"], ["trakt"])
+        self.assertIn("realdebrid", store.data["done"])
+        store = MemoryStore({"done": ["install"]})
+        self.dialog.select.side_effect = [3]
         self.assertFalse(self.run_flow(store))
-        message = self.dialog.ok.call_args.args[1]
-        self.assertIn("finished", message)
-        self.assertIn("Connect Real-Debrid", message)
+        self.assertIsNone(store.data["pending"])
+
+    def test_waits_for_the_login_window_to_close_before_asking(self):
+        store = MemoryStore({"done": ["install"]})
+        opened = {"count": 0}
+        def modal_open():
+            opened["count"] += 1
+            return opened["count"] <= 3
+        self.backend.native_dialog_open = modal_open
+        self.dialog.select.side_effect = [-1]
+        self.run_flow(store)
+        self.assertGreater(opened["count"], 3)
+        self.assertGreaterEqual(self.backend.clock, 3)
+
+    def test_a_login_window_left_open_too_long_leaves_progress_marked_pending(self):
+        store = MemoryStore({"done": ["install"]})
+        self.backend.native_dialog_open = lambda: True
+        self.assertTrue(self.run_flow(store))
+        self.assertEqual(store.data["pending"], "trakt")
         self.dialog.select.assert_not_called()
 
-    def test_failed_install_does_not_mark_done_or_start_accounts(self):
-        store = MemoryStore()
-        self.controller.run.return_value = Report("install_incomplete", "Something did not install.")
-        self.dialog.yesno.return_value = False
-        self.dialog.select.side_effect = [0]
-        self.assertFalse(self.run_flow(store))
-        self.assertEqual(store.data.get("done", []), [])
-        self.dialog.yesno.assert_called_once()
-        self.xbmc.executebuiltin.assert_not_called()
+    def test_returning_after_the_wizard_was_closed_confirms_the_pending_step(self):
+        store = MemoryStore({"done": ["install"], "pending": "trakt"})
+        self.dialog.select.side_effect = [-1]
+        self.run_flow(store)
+        self.assertIn("Did Trakt say it is connected?", self.dialog.yesno.call_args_list[0].args[1])
+        self.assertIn("trakt", store.data["done"])
 
-    def test_missing_addon_clears_the_pending_marker(self):
+    def test_auto_launch_respects_decline_and_completion(self):
+        store = MemoryStore()
+        self.dialog.yesno.return_value = False
+        self.assertFalse(self.run_flow(store, auto=True))
+        self.assertTrue(store.data["declined"])
+        self.dialog.yesno.reset_mock()
+        self.assertFalse(self.run_flow(store, auto=True))
+        self.dialog.yesno.assert_not_called()
+        finished = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling", "skin"]})
+        self.assertFalse(self.run_flow(finished, auto=True))
+        self.dialog.ok.assert_not_called()
+
+    def test_declining_from_the_menu_does_not_hide_the_flow_next_time(self):
+        store = MemoryStore()
+        self.dialog.yesno.return_value = False
+        self.assertFalse(self.run_flow(store, auto=False))
+        self.assertFalse(store.data.get("declined", False))
+
+    def test_failed_install_stops_without_starting_accounts(self):
+        store = MemoryStore({"declined": False})
+        self.controller.run.return_value = Report("install_incomplete", "Something did not install.")
+        self.dialog.yesno.side_effect = [True, False]
+        self.assertFalse(self.run_flow(store))
+        self.assertNotIn("install", store.data.get("done", []))
+        self.assertEqual(self.commands(), [])
+
+    def test_missing_addon_clears_pending_and_stops(self):
         store = MemoryStore({"done": ["install"]})
         del self.backend.installed[TRAKT.addonid]
-        self.dialog.select.side_effect = [0, -1]
         self.assertFalse(self.run_flow(store))
         self.assertIsNone(store.data["pending"])
-        self.xbmc.executebuiltin.assert_not_called()
-
-    def test_exit_keeps_progress_and_runs_nothing(self):
-        store = MemoryStore()
-        self.dialog.select.side_effect = [1]
-        self.assertFalse(self.run_flow(store))
-        self.controller.run.assert_not_called()
+        self.assertEqual(self.commands(), [])
 
     def test_skin_step_completes_only_when_the_skin_is_really_active(self):
         store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling"]})
-        self.controller.activate_skin.return_value = Report("skin_active", "Active")
         self.backend.active_skin = lambda: "skin.whitfieldcinema"
-        self.dialog.select.side_effect = [0]
         self.assertTrue(self.run_flow(store))
         self.assertIn("skin", store.data["done"])
         self.assertIsNone(store.data["pending"])
@@ -781,16 +819,29 @@ class FirstTimeTests(unittest.TestCase):
         self.assertIsNone(state.pending)
         self.assertEqual(JsonFileStore("/nonexistent/first_time.json").load(), {})
 
-    def test_menu_lists_first_time_setup_first(self):
+    def test_menu_lists_first_time_setup_first_and_launches_it_automatically(self):
         backend = Backend()
         dialog = Mock()
         dialog.select.return_value = 12
         with patch.object(self.module, "KodiBackend", return_value=backend), \
+                patch.object(self.module, "auto_first_time", return_value=False) as auto, \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
             self.module.main()
+        auto.assert_called_once()
         self.assertIn("First-time setup", dialog.select.call_args.args[1][0])
         self.assertEqual(dialog.select.call_args.args[1][12], "Exit")
 
+    def test_main_exits_when_the_automatic_flow_hands_off_to_kodi(self):
+        dialog = Mock()
+        with patch.object(self.module, "KodiBackend", return_value=Backend()), \
+                patch.object(self.module, "auto_first_time", return_value=True), \
+                patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
+            self.module.main()
+        dialog.select.assert_not_called()
+
+    def test_store_failure_never_blocks_the_menu(self):
+        with patch.object(self.module, "first_time_store", side_effect=RuntimeError("no profile")):
+            self.assertFalse(self.module.auto_first_time(Backend(), Mock(), Mock()))
 
 
 class CuminationTests(unittest.TestCase):

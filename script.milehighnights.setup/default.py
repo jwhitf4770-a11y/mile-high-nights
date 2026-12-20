@@ -8,7 +8,7 @@ import time
 import xbmc
 import xbmcgui
 
-from resources.lib.first_time import BY_KEY, SKIPPABLE, STEPS, FirstTimeState, JsonFileStore
+from resources.lib.first_time import AUTOMATIC, BY_KEY, SKIPPABLE, STEPS, FirstTimeState, JsonFileStore
 from resources.lib.setup_core import (
     COMPANION, CUMINATION, SEREN, SKIN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
 )
@@ -165,7 +165,7 @@ def show_setup_result(report, controller, backend, dialog):
     return False
 
 
-def launch_account_action(backend, dialog, requirements, message, command, confirm=False):
+def launch_account_action(backend, dialog, requirements, message, command, confirm=False, quiet=False):
     for requirement in requirements:
         addon = backend.addon(requirement.addonid)
         if not addon or not addon.get("enabled"):
@@ -178,7 +178,7 @@ def launch_account_action(backend, dialog, requirements, message, command, confi
     if confirm:
         if not dialog.yesno(TITLE, message):
             return False
-    else:
+    elif not quiet:
         dialog.ok(TITLE, message)
     # RunScript is asynchronous. Exit instead of covering the add-on's dialogs.
     xbmc.executebuiltin(command, True)
@@ -218,35 +218,57 @@ def first_time_store():
     return JsonFileStore(folder + "first_time.json")
 
 
-def first_time(backend, controller, dialog, store):
-    """Guided setup for a new user. Returns True when the wizard must exit."""
+ACCOUNT_WAIT = 900  # seconds a login screen may stay open
+
+
+def wait_for_native_windows(backend, appear=4, limit=ACCOUNT_WAIT):
+    """Wait for an add-on's own login or progress window to appear and then close."""
+    start = backend.monotonic()
+    seen = False
+    while not backend.abort_requested():
+        if backend.native_dialog_open():
+            seen = True
+        elif seen or backend.monotonic() - start >= appear:
+            return True
+        if backend.monotonic() - start >= limit:
+            return False
+        backend.wait_for_abort(1)
+    return False
+
+
+def first_time(backend, controller, dialog, store, auto=False):
+    """Guided setup that moves a new user from step to step. True means the wizard must exit.
+
+    Installing, choosing the single scrobbler and switching skin happen automatically.
+    Trakt and Real-Debrid need the user's own login, so each opens the add-on's own
+    screen, waits for it to close, then asks one question before moving on.
+    """
     state = FirstTimeState(store)
+    if auto and (state.declined or state.next_step() is None):
+        return False
     if state.pending:
         step = BY_KEY[state.pending]
-        if dialog.yesno(TITLE, step.confirm + "\n\nChoose No if it did not finish. You can try that step again."):
+        if step.confirm and dialog.yesno(TITLE, step.confirm + "\n\nChoose No if it did not finish. You can try that step again."):
             state.complete(step.key)
         else:
             state.clear_pending()
+    elif state.untouched():
+        if not dialog.yesno(TITLE, "Welcome. This will set up Mile High Nights for you: install the add-ons, then connect "
+                                   "Trakt and Real-Debrid, which need you to sign in on your phone or computer. "
+                                   "Start now?"):
+            if auto:
+                state.decline()
+            return False
     while not backend.abort_requested():
         step = state.next_step()
         if step is None:
             skipped = [BY_KEY[k].title for k in state.skipped]
-            message = "First-time setup is finished. Enjoy Mile High Nights."
+            message = "Setup is finished. Enjoy Mile High Nights."
             if skipped:
-                message += "\n\nSkipped: " + "; ".join(skipped) + ". Run First-time setup again to finish them."
+                message += "\n\nSkipped: " + "; ".join(skipped) + ". Choose First-time setup again to finish them."
             dialog.ok(TITLE, message)
             return False
         header = "Step %d of %d: %s\n\n%s" % (state.number(step), len(STEPS), step.title, step.intro)
-        choices = ["Start this step"]
-        if step.key in SKIPPABLE:
-            choices.append("Skip this step")
-        choices.append("Exit")
-        picked = dialog.select(header, choices)
-        if picked in (-1, len(choices) - 1):
-            return False
-        if choices[picked] == "Skip this step":
-            state.skip(step.key)
-            continue
         if step.key == "install":
             report = controller.run()
             if report.code == "ready":
@@ -260,14 +282,44 @@ def first_time(backend, controller, dialog, store):
                 else:
                     state.start_pending("skin")
                 return True
-            continue
+            return False
         requirements, command = FIRST_TIME_ACCOUNT_ACTIONS[step.key]
+        automatic = step.key in AUTOMATIC
+        if not automatic:
+            dialog.ok(TITLE, header)
         state.start_pending(step.key)
-        if launch_account_action(backend, dialog, requirements,
-                                 step.intro + "\n\nWhen you finish, reopen Mile High Nights Setup and choose First-time setup.", command, confirm=step.key == "scrobbling"):
+        if not launch_account_action(backend, dialog, requirements, header, command, quiet=True):
+            state.clear_pending()
+            return False
+        if not wait_for_native_windows(backend):
             return True
-        state.clear_pending()
+        if automatic:
+            state.complete(step.key)
+            continue
+        choices = ["Yes, it worked", "No, try this step again"]
+        if step.key in SKIPPABLE:
+            choices.append("Skip this step")
+        choices.append("Exit for now")
+        picked = dialog.select(step.confirm, choices)
+        if picked == 0:
+            state.complete(step.key)
+        elif picked == 1:
+            state.clear_pending()
+        elif picked != -1 and choices[picked] == "Skip this step":
+            state.skip(step.key)
+        else:
+            state.clear_pending()
+            return False
     return False
+
+
+def auto_first_time(backend, controller, dialog):
+    """Offer guided setup on launch until the user finishes or declines it."""
+    try:
+        store = first_time_store()
+    except Exception:
+        return False
+    return first_time(backend, controller, dialog, store, auto=True)
 
 
 def main():
@@ -280,6 +332,8 @@ def main():
                "Activate Mile High Nights skin", "Check for add-on updates",
                "Open add-on settings", "Check skin files", "Seren Provider tools", "Exit"]
     resume = "Finish the add-on's prompts, then reopen Mile High Nights Setup. Account authorization is not verified by this wizard."
+    if not backend.native_dialog_open() and auto_first_time(backend, controller, dialog):
+        return
     while not backend.abort_requested():
         if backend.native_dialog_open():
             return

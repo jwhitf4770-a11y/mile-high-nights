@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.3.0" provider-name="Mile High Nights">
+<addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.3.1" provider-name="Mile High Nights">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
   </requires>
@@ -12,7 +12,8 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-    <news>1.3.0: Adds First-time setup, a guided walk-through for new users: install, connect Trakt (official and Seren), connect Real-Debrid, choose one scrobbler and switch to the skin. It remembers where you stopped and resumes.
+    <news>1.3.1: Setup now starts by itself the first time the wizard opens and carries a new user from step to step. It installs, applies the single Trakt scrobbler and switches skin automatically, and opens Trakt and Real-Debrid sign-in one after another, waiting for each to close.
+1.3.0: Adds First-time setup, a guided walk-through for new users: install, connect Trakt (official and Seren), connect Real-Debrid, choose one scrobbler and switch to the skin. It remembers where you stopped and resumes.
 1.2.1: Waits for Kodi's own install windows to close and continues, so one Start / Repair run installs everything instead of stopping after each add-on.
 1.2.0: Also installs Cumination (plugin.video.cumination) from the Dobbelina repository for the skin's Adult category.
 1.1.0: Installs Seren and Sport HD from their maintained repositories. Exposes Seren Trakt, Real-Debrid and provider tools, and adds an installed-skin file check. Activation hands off cleanly to Kodi without assuming a missing confirmation timed out.</news>

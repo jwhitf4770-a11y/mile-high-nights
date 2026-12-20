@@ -36,8 +36,8 @@ STEPS = (
          "Did Real-Debrid say it is authorized?"),
     Step("scrobbling", "Choose one Trakt scrobbler",
          "This sets the official Trakt add-on to record what you watch and turns off Seren's duplicate, "
-         "so nothing is counted twice.",
-         "Did the companion confirm the scrobbling choice?"),
+         "so nothing is counted twice. It is applied for you.",
+         ""),
     Step("skin", "Switch to Mile High Nights",
          "Kodi will load the skin and ask whether to keep it. Choose Yes.",
          "Is Mile High Nights now your skin?"),
@@ -46,6 +46,7 @@ BY_KEY = {step.key: step for step in STEPS}
 
 # Steps the user may skip, for example if they only want Trakt for now.
 SKIPPABLE = {"trakt", "trakt_seren", "realdebrid", "scrobbling"}
+AUTOMATIC = {"install", "scrobbling", "skin"}
 
 
 class FirstTimeState:
@@ -58,9 +59,11 @@ class FirstTimeState:
         self.skipped = [k for k in data.get("skipped", []) if k in BY_KEY]
         pending = data.get("pending")
         self.pending = pending if pending in BY_KEY else None
+        self.declined = bool(data.get("declined", False))
 
     def save(self):
-        self.store.save({"done": self.done, "skipped": self.skipped, "pending": self.pending})
+        self.store.save({"done": self.done, "skipped": self.skipped, "pending": self.pending,
+                         "declined": self.declined})
 
     def complete(self, key):
         if key not in self.done:
@@ -95,8 +98,15 @@ class FirstTimeState:
     def number(self, step):
         return STEPS.index(step) + 1
 
+    def decline(self):
+        self.declined = True
+        self.save()
+
+    def untouched(self):
+        return not (self.done or self.skipped or self.pending)
+
     def reset(self):
-        self.done, self.skipped, self.pending = [], [], None
+        self.done, self.skipped, self.pending, self.declined = [], [], None, False
         self.save()
 
 
