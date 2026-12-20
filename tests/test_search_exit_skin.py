@@ -113,12 +113,11 @@ class SearchExitSkinTests(unittest.TestCase):
 
     def test_exit_is_remote_reachable_and_fits_beside_the_clock(self):
         button = self.control(self.home, 107)
-        for ident in range(100, 107):
+        for ident in (100, 101, 102, 103, 104, 105, 109):
             self.assertEqual(self.control(self.home, ident).findtext('onup'), '107')
-        self.assertEqual(button.findtext('ondown'), '106')
+        self.assertEqual(button.findtext('ondown'), '105')
         for direction in ('onleft', 'onright', 'onup'):
             self.assertEqual(button.findtext(direction), '107')
-        self.assertEqual(self.control(self.home, 106).findtext('onclick'), 'ReloadSkin()')
         self.assertEqual(self.control(self.home, 105).findtext('onclick'), 'ActivateWindow(1156)')
         labels = {node.findtext('label'): node for node in self.home.findall('controls/control')}
         title = labels['$VAR[WCHomeTitle]']

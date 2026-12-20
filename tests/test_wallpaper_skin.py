@@ -106,8 +106,8 @@ class WallpaperSkinTests(unittest.TestCase):
         # actions, row navigation, provider content and onload behavior must
         # still match the working progress-screen baseline.
         header_changes = {
-            'Home.xml': (('107', '108', '109'), range(100, 107), ('onup', 'onleft', 'onright')),
-            'Custom_1156_CinemaSettings.xml': (('409', '410', '411'), range(401, 409), ('onup', 'ondown')),
+            'Home.xml': (('107', '109'), (100, 101, 102, 103, 104, 105), ('onup', 'onleft', 'onright')),
+            'Custom_1156_CinemaSettings.xml': (('409', '410', '411', '412'), range(401, 409), ('onup', 'ondown')),
             'Custom_1159_Movies.xml': (('105',), range(100, 105), ('onleft', 'onright')),
             'Custom_1160_TV.xml': (('105',), range(100, 104), ('onleft', 'onright')),
         }
@@ -171,6 +171,9 @@ class WallpaperSkinTests(unittest.TestCase):
                             for old_action, new_action in zip(old_actions, new_actions):
                                 old_action.text = new_action.text
                                 old_action.attrib = dict(new_action.attrib)
+                    if name == 'Home.xml':
+                        # 0.5.4 moves Reload skin to Settings; its Home button is gone.
+                        old.find('controls').remove(old.find(".//control[@id='106']"))
                     if name in header_changes:
                         added, controls, directions = header_changes[name]
                         parent = current.find('controls')

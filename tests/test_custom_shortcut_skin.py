@@ -17,24 +17,18 @@ class CustomShortcutSkinTests(unittest.TestCase):
     def control(self, root, ident):
         return root.find(".//control[@id='%s']" % ident)
 
-    def test_custom_slot_launches_a_selected_addon_or_opens_native_picker(self):
-        button = self.control(self.home, 108)
-        self.assertEqual(button.findtext('label'), '$VAR[MHNCustomShortcutLabel]')
+    def test_custom_shortcut_lives_in_settings_not_on_home(self):
+        self.assertIsNone(self.home.find(".//control[@id='108']"))
+        settings = self.documents['xml/Custom_1156_CinemaSettings.xml']
+        button = self.control(settings, 412)
+        self.assertEqual(button.findtext('label'), 'Open custom add-on')
         self.assertEqual([(node.get('condition'), node.text) for node in button.findall('onclick')], [
             ('!String.IsEmpty(' + TITLE + ')', 'RunAddon($INFO[Skin.String(mhn.customaddon)])'),
             ('String.IsEmpty(' + TITLE + ')', PICK),
         ])
-        variable = self.documents['xml/Includes_Whitfield.xml'].find("variable[@name='MHNCustomShortcutLabel']")
-        values = variable.findall('value')
-        self.assertEqual(values[0].text, '$INFO[' + TITLE + ']')
-        self.assertEqual(values[0].get('condition'), '!String.IsEmpty(' + TITLE + ')')
-        self.assertEqual(values[1].text, 'Custom')
-        self.assertEqual(button.findtext('onup'), '107')
-        self.assertEqual([(node.get('condition'), node.text) for node in button.findall('ondown')],
-                         [(node.get('condition'), node.text) for node in self.control(self.home, 100).findall('ondown')])
 
-    def test_home_nine_button_ring_keeps_existing_controls_reachable(self):
-        order = (100, 101, 102, 103, 109, 104, 108, 105, 106)
+    def test_home_seven_button_ring_keeps_existing_controls_reachable(self):
+        order = (100, 101, 102, 103, 109, 104, 105)
         right = 0
         for index, ident in enumerate(order):
             node = self.control(self.home, ident)
@@ -53,7 +47,7 @@ class CustomShortcutSkinTests(unittest.TestCase):
                 root = self.documents['xml/' + filename]
                 order = (401, 402, 403, 404, 409, 410, 405, 406, 407, 408)
                 if filename == 'Custom_1156_CinemaSettings.xml':
-                    order = (401, 402, 403, 404, 409, 410, 405, 406, 407, 411, 408)
+                    order = (401, 402, 403, 404, 412, 409, 410, 405, 406, 407, 411, 408)
                 self.assertEqual(self.control(root, 409).findtext('onclick'), PICK)
                 self.assertEqual(self.control(root, 410).findtext('onclick'), 'Skin.Reset(mhn.customaddon)')
                 bottom = 180

@@ -153,7 +153,7 @@ class ProgressSkinTests(unittest.TestCase):
                 self.assertEqual(len(groups), 1)
                 self.assertEqual(groups[0].get("type"), "group")
                 self.assertFalse(state.evaluate(groups[0].findtext("visible")))
-        for ident in range(100, 107):
+        for ident in (100, 101, 102, 103, 104, 105, 109):
             self.assertEqual(self.destination(ident, "ondown", state), 201)
         for ident in range(201, 206):
             self.assertEqual(self.destination(ident, "onup", state), 100)
@@ -171,7 +171,7 @@ class ProgressSkinTests(unittest.TestCase):
         next_only = self.state([item("Next episode", "episode")], [item(EMPTY_LABEL), item(EMPTY_LABEL)])
         continue_only = self.state([item("Loading...")], [item(EMPTY_LABEL), item("Paused movie", "movie")])
         for state, expected in ((next_only, 5100), (continue_only, 5200)):
-            for ident in range(100, 107):
+            for ident in (100, 101, 102, 103, 104, 105, 109):
                 self.assertEqual(self.destination(ident, "ondown", state), expected)
             for ident in range(201, 206):
                 self.assertEqual(self.destination(ident, "onup", state), expected)
@@ -190,8 +190,7 @@ class ProgressSkinTests(unittest.TestCase):
                                     (self.panel, 508, "sync_progress")):
             actions = [node.text for node in self.control(root, ident).findall("onclick")]
             self.assertIn("RunScript(service.milehighnights,action=" + action + ")", actions)
-        self.assertEqual(self.control(self.home, 106).findtext("label"), "Reload skin")
-        self.assertEqual(self.control(self.home, 106).findtext("onclick"), "ReloadSkin()")
+        self.assertIsNone(self.home.find(".//control[@id='106']"))
         settings = self.documents["xml/Custom_1156_CinemaSettings.xml"]
         for control in settings.iter("control"):
             if control.findtext("onclick") == "ReloadSkin()":

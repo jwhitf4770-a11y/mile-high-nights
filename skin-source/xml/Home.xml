@@ -53,12 +53,12 @@
       <onright>107</onright>
       <onup>107</onup>
       <onclick>Quit()</onclick>
-      <ondown>106</ondown>
+      <ondown>105</ondown>
     </control>
     <control type="button" id="100">
       <left>60</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>My progress</label>
       <font>font13</font>
@@ -68,7 +68,7 @@
       <aligny>center</aligny>
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>106</onleft>
+      <onleft>105</onleft>
       <onright>101</onright>
       <onup>107</onup>
       <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=showsNextUp",return)</onclick>
@@ -78,9 +78,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="101">
-      <left>261</left>
+      <left>319</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>Movies</label>
       <font>font13</font>
@@ -99,9 +99,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="102">
-      <left>462</left>
+      <left>578</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>TV Shows</label>
       <font>font13</font>
@@ -120,9 +120,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="103">
-      <left>663</left>
+      <left>837</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>Sports</label>
       <font>font13</font>
@@ -141,9 +141,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="109">
-      <left>864</left>
+      <left>1096</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>Adult</label>
       <font>font13</font>
@@ -162,9 +162,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="104">
-      <left>1065</left>
+      <left>1355</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>Favorites</label>
       <font>font13</font>
@@ -175,40 +175,17 @@
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>109</onleft>
-      <onright>108</onright>
+      <onright>105</onright>
       <onup>107</onup>
       <onclick>ActivateWindow(favouritesbrowser)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
-    <control type="button" id="108">
-      <left>1266</left>
-      <top>127</top>
-      <width>188</width>
-      <height>64</height>
-      <label>$VAR[MHNCustomShortcutLabel]</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>104</onleft>
-      <onright>105</onright>
-      <onup>107</onup>
-      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
-      <onclick condition="!String.IsEmpty(System.AddonTitle(Skin.String(mhn.customaddon)))">RunAddon($INFO[Skin.String(mhn.customaddon)])</onclick>
-      <onclick condition="String.IsEmpty(System.AddonTitle(Skin.String(mhn.customaddon)))">Skin.SetAddon(mhn.customaddon,xbmc.addon.video)</onclick>
-      <scroll>true</scroll>
-    </control>
     <control type="button" id="105">
-      <left>1467</left>
+      <left>1614</left>
       <top>127</top>
-      <width>188</width>
+      <width>246</width>
       <height>64</height>
       <label>Settings</label>
       <font>font13</font>
@@ -218,31 +195,10 @@
       <aligny>center</aligny>
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>108</onleft>
-      <onright>106</onright>
-      <onup>107</onup>
-      <onclick>ActivateWindow(1156)</onclick>
-      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
-    </control>
-    <control type="button" id="106">
-      <left>1668</left>
-      <top>127</top>
-      <width>188</width>
-      <height>64</height>
-      <label>Reload skin</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>105</onleft>
+      <onleft>104</onleft>
       <onright>100</onright>
       <onup>107</onup>
-      <onclick>ReloadSkin()</onclick>
+      <onclick>ActivateWindow(1156)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>

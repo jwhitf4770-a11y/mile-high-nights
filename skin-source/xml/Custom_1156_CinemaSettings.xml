@@ -32,13 +32,13 @@
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Personalize your home screen and open your existing account settings.</label>
+      <label>Accounts, add-ons and skin tools.</label>
     </control>
     <control type="button" id="401">
       <left>60</left>
       <top>215</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Trakt settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -55,9 +55,9 @@
     </control>
     <control type="button" id="402">
       <left>60</left>
-      <top>281</top>
+      <top>275</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Real-Debrid settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -74,9 +74,9 @@
     </control>
     <control type="button" id="403">
       <left>60</left>
-      <top>347</top>
+      <top>335</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Change home-screen name</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -93,9 +93,9 @@
     </control>
     <control type="button" id="404">
       <left>60</left>
-      <top>413</top>
+      <top>395</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Seren settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -107,15 +107,35 @@
       <onleft>404</onleft>
       <onright>404</onright>
       <onup>403</onup>
-      <ondown>409</ondown>
+      <ondown>412</ondown>
       <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
+    <control type="button" id="412">
+      <left>60</left>
+      <top>455</top>
+      <width>1800</width>
+      <height>54</height>
+      <label>Open custom add-on</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>412</onleft>
+      <onright>412</onright>
+      <onup>404</onup>
+      <ondown>409</ondown>
+      <onclick condition="!String.IsEmpty(System.AddonTitle(Skin.String(mhn.customaddon)))">RunAddon($INFO[Skin.String(mhn.customaddon)])</onclick>
+      <onclick condition="String.IsEmpty(System.AddonTitle(Skin.String(mhn.customaddon)))">Skin.SetAddon(mhn.customaddon,xbmc.addon.video)</onclick>
+    </control>
     <control type="button" id="409">
       <left>60</left>
-      <top>479</top>
+      <top>515</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Choose custom add-on</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -126,15 +146,15 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>409</onleft>
       <onright>409</onright>
-      <onup>404</onup>
+      <onup>412</onup>
       <ondown>410</ondown>
       <onclick>Skin.SetAddon(mhn.customaddon,xbmc.addon.video)</onclick>
     </control>
     <control type="button" id="410">
       <left>60</left>
-      <top>545</top>
+      <top>575</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Clear custom shortcut</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -151,9 +171,9 @@
     </control>
     <control type="button" id="405">
       <left>60</left>
-      <top>611</top>
+      <top>635</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Kodi settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -170,9 +190,9 @@
     </control>
     <control type="button" id="406">
       <left>60</left>
-      <top>677</top>
+      <top>695</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Interface · choose a skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -189,9 +209,9 @@
     </control>
     <control type="button" id="407">
       <left>60</left>
-      <top>743</top>
+      <top>755</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Reload skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -208,9 +228,9 @@
     </control>
     <control type="button" id="411">
       <left>60</left>
-      <top>809</top>
+      <top>815</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Update add-ons</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -230,7 +250,7 @@
       <left>60</left>
       <top>875</top>
       <width>1800</width>
-      <height>58</height>
+      <height>54</height>
       <label>Back to home</label>
       <font>font13</font>
       <textcolor>white</textcolor>

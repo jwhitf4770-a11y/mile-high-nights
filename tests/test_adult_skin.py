@@ -19,7 +19,7 @@ class AdultSkinTests(unittest.TestCase):
         self.assertEqual(node.findtext('onclick'), 'ActivateWindow(1161)')
 
     def test_home_top_row_navigation_is_a_closed_loop(self):
-        row = [100, 101, 102, 103, 109, 104, 108, 105, 106]
+        row = [100, 101, 102, 103, 109, 104, 105]
         for i, ident in enumerate(row):
             node = self.home.find(".//control[@id='%d']" % ident)
             self.assertEqual(int(node.findtext('onleft')), row[i - 1], ident)

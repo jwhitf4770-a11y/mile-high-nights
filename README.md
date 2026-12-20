@@ -1,6 +1,6 @@
 # Mile High Nights
 
-**Mile High Nights 0.5.3** is a custom Kodi 21.x skin for NVIDIA Shield, using
+**Mile High Nights 0.5.4** is a custom Kodi 21.x skin for NVIDIA Shield, using
 Broncos navy, orange and white. **Seren supplies Movies and TV; Sport HD supplies
 the sports entry.** This release includes the requested stadium portrait,
 selected posters/descriptions, Trakt ratings, watched checkmarks, movie and TV
@@ -84,7 +84,7 @@ claim a completed sync or a connected account just because an action was launche
 | Add-on ID | Version | Canonical package |
 | --- | --- | --- |
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
-| `skin.whitfieldcinema` | `0.5.3` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.3.zip` |
+| `skin.whitfieldcinema` | `0.5.4` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.4.zip` |
 | `service.milehighnights` | `1.4.0` | `service.milehighnights/service.milehighnights-1.4.0.zip` |
 | `script.milehighnights.setup` | `1.2.1` | `script.milehighnights.setup/script.milehighnights.setup-1.2.1.zip` |
 | `repository.seren.maintained` | `1.0.0` | `repository.seren.maintained/repository.seren.maintained-1.0.0.zip` |
@@ -127,7 +127,7 @@ and licenses are included in its archive.
 The current skin ZIP SHA-256 is:
 
 ```text
-0bdfea9705887a69d69d0e8b985572ec36b345990304e9af6422b46fbb99e1a5
+d290f7f951b52799e5ecb6e548c85a4137b7206c550d9f465d58f72803e158a3
 ```
 
 Estuary remains credited to **phil65 and Ichabod Fletchman**. Original GPL v2,
