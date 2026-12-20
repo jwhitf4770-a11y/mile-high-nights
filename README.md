@@ -1,6 +1,6 @@
 # Mile High Nights
 
-Kodi repository for **Mile High Nights 0.4.1**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
+Kodi repository for **Mile High Nights 0.5.0**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
 
 **Mile High Nights Setup Wizard 1.0.0** installs missing add-ons in the correct order and checks their actual installed/enabled status. It supplies the missing Crew installation step that the skin alone did not perform. Package integrity, repository structure and mocked installer behavior are checked; installation, account authorization and playback on an NVIDIA Shield still need runtime validation.
 
@@ -60,7 +60,7 @@ For stale progress that remains after a row refresh, open **Trakt settings → S
 
 Whole rows of Crew placeholder cards are replaced by useful status text. Empty rows remain active so they can recover after a refresh, and the remote skips their placeholder items. Mixed rows containing real media remain usable.
 
-To update an existing Shield, open Kodi's **Add-ons**, use the sidebar's **Check for updates**, then select **Mile High Nights 0.4.1** and **Mile High Nights Companion 1.1.0** from available updates. Keep the existing repository and account connections. Home should then show the new **Refresh progress** button.
+To update an existing Shield, open Kodi's **Add-ons**, use the sidebar's **Check for updates**, then select **Mile High Nights 0.5.0** and **Mile High Nights Companion 1.1.0** from available updates. Keep the existing repository and account connections. Home should then show the new **Refresh progress** button.
 
 ### Updates
 
@@ -71,8 +71,8 @@ Install the repository once on each Shield. Later releases are delivered through
 | Add-on ID | Version | Canonical package |
 | --- | --- | --- |
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
-| `skin.whitfieldcinema` | `0.4.1` | `skin.whitfieldcinema/skin.whitfieldcinema-0.4.1.zip` |
-| `service.milehighnights` | `1.1.0` | `service.milehighnights/service.milehighnights-1.1.0.zip` |
+| `skin.whitfieldcinema` | `0.5.0` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.0.zip` |
+| `service.milehighnights` | `1.2.0` | `service.milehighnights/service.milehighnights-1.2.0.zip` |
 | `script.milehighnights.setup` | `1.0.0` | `script.milehighnights.setup/script.milehighnights.setup-1.0.0.zip` |
 | `repository.thecrew` | `0.3.8` | `repository.thecrew/repository.thecrew-0.3.8.zip` (unmodified upstream bootstrap) |
 
@@ -100,7 +100,7 @@ The progress repair passed **68 checks**: 30 companion tests, 31 wizard tests an
 The current skin ZIP SHA-256 is:
 
 ```text
-ec7ebd679f23aadccc8272a07ff26d08a5d7faf20daec9abf4fe247fe8c93514
+a502a9fec48bf2f6e27129730ec83f8802ad5915c33365edff666744093c1a1a
 ```
 
 ## Source and licenses

@@ -21,11 +21,11 @@
       <news>1.0.0: Initial repository containing Mile High Nights 0.3.0.</news>
     </extension>
   </addon>
-  <addon id="skin.whitfieldcinema" version="0.4.1" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
+  <addon id="skin.whitfieldcinema" version="0.5.0" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
     <requires>
       <import addon="xbmc.gui" version="5.17.0" />
       <import addon="script.trakt" version="3.9.0" />
-      <import addon="service.milehighnights" version="1.1.0" />
+      <import addon="service.milehighnights" version="1.2.0" />
     </requires>
     <extension point="xbmc.gui.skin" debugging="false">
       <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -34,27 +34,26 @@
       <platform>all</platform>
       <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
       <summary lang="en_GB">Mile High Nights: Broncos colors, Trakt discovery, personal TV progress, and sports.</summary>
-      <description lang="en_GB">An Estuary-derived test skin for Kodi 21.x. Movies, TV progress and sports use the existing The Crew add-on. Selected titles show posters, descriptions and Trakt community ratings. The official Trakt add-on and Mile High Nights Companion are dependencies; the Trakt panel exposes authorization and an explicit scrobbling setup action. Real-Debrid uses ResolveURL. No content providers or account credentials are bundled. Shield runtime validation is pending.</description>
-      <news>0.4.1: Adds Refresh progress on Home and separate Trakt progress sync controls. Provider placeholder cards show useful status instead of dead artwork. Remote navigation skips wholly empty progress rows while their providers remain active. Requires Companion 1.1.0. Personal accounts remain unchanged.</news>
+      <description lang="en_GB">An Estuary-derived skin for Kodi 21.x. Seren supplies Movies, TV shows, Trakt discovery and personal progress. Selected titles show posters, descriptions and genuine Trakt metadata. Real-Debrid authorization opens inside Seren. Includes movie and TV search, watched badges, a custom add-on shortcut and Exit Kodi. The official Trakt add-on and Mile High Nights Companion provide explicit scrobbling setup. Account authorization and Shield runtime validation remain per-device steps.</description>
+      <news>0.5.0: Rebuilds Movies and TV around Seren. Adds the requested stadium portrait, movie and TV search, watched checkmarks, custom add-on shortcut and Exit Kodi. Trakt labels use genuine named ratings supplied by the selected item. Setup includes installed-skin diagnostics.</news>
     </extension>
   </addon>
-  <addon id="service.milehighnights" name="Mile High Nights Companion" version="1.1.0" provider-name="Mile High Nights contributors">
+  <addon id="service.milehighnights" name="Mile High Nights Companion" version="1.2.0" provider-name="Mile High Nights contributors">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
-      <import addon="script.module.thecrew" version="3.2.29" optional="true" />
     </requires>
     <extension point="xbmc.service" library="service.py" />
     <extension point="xbmc.python.script" library="default.py" />
     <extension point="xbmc.addon.metadata">
       <summary lang="en_GB">Trakt ratings, progress refresh and scrobbling setup for Mile High Nights.</summary>
-      <description lang="en_GB">Displays genuine Trakt ratings for the selected movie or TV show using existing Kodi metadata or The Crew's installed rating functions. Explicit controls refresh Home rows and request fresh TV progress through The Crew's existing connection. A separate setup action selects the official Trakt scrobbler. Authorization remains a separate user action.</description>
+      <description lang="en_GB">Displays genuine named Trakt ratings from the selected item's Kodi metadata, including Seren browsing and search results. Explicit controls refresh home rows, open Seren's Trakt sync, authorize Real-Debrid in Seren and select the official Trakt scrobbler. Does not import provider code, copy credentials or rewrite provider databases.</description>
       <platform>all</platform>
       <license>GPL-3.0-only</license>
       <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-      <news>1.1.0: Explicit Home refresh and separate Trakt progress sync with clear results. Uses The Crew's existing connection and preserves account settings. Cached Trakt ratings and official scrobbling setup remain available.</news>
+      <news>1.2.0: Seren integration replaces Crew-specific ratings and progress code. Reads named Trakt metadata in custom screens and native browsing. Opens Seren's own account and sync actions, preserves one Trakt scrobbler, and refreshes home rows explicitly.</news>
     </extension>
   </addon>
-  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.0.0" provider-name="Mile High Nights">
+  <addon id="script.milehighnights.setup" name="Mile High Nights Setup Wizard" version="1.1.0" provider-name="Mile High Nights">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -63,19 +62,50 @@
     </extension>
     <extension point="xbmc.addon.metadata">
       <summary lang="en_GB">Install and check the add-ons used by Mile High Nights.</summary>
-      <description lang="en_GB">A native-dialog setup and repair wizard for Kodi 21. Installs missing add-ons through Kodi, verifies their minimum versions and enabled state, opens account authorization, and offers the native skin confirmation. Existing accounts and update preferences are preserved. NVIDIA Shield runtime validation is pending.</description>
+      <description lang="en_GB">A native-dialog setup and repair wizard for Kodi 21. Installs Seren, Sport HD and Mile High Nights through Kodi, verifies minimum versions and enabled state, opens account and provider tools, and offers native skin selection. Includes an installed-skin diagnostic. Existing legacy accounts and update preferences are preserved. NVIDIA Shield runtime validation is pending.</description>
       <platform>all</platform>
       <license>GPL-3.0-only</license>
       <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-      <news>1.0.0: Native installation, dependency checks, account shortcuts, update guidance, and confirmed skin activation.</news>
+      <news>1.1.0: Installs Seren and Sport HD from their maintained repositories. Exposes Seren Trakt, Real-Debrid and provider tools, and adds an installed-skin file check. Activation hands off cleanly to Kodi without assuming a missing confirmation timed out.</news>
     </extension>
   </addon>
-  <addon id="repository.thecrew" name="[COLOR orchid]THE CREW REPO[/COLOR]" provider-name="The Crew" version="0.3.8">
-    <extension point="xbmc.addon.repository" name="The Crew">
-      <dir minversion="18.9.9">
-        <info compressed="false">https://raw.githubusercontent.com/thecrewwh/zips/master/matrix/_zip/addons.xml</info>
-        <checksum>https://raw.githubusercontent.com/thecrewwh/zips/master/matrix/_zip/addons.xml.md5</checksum>
-        <datadir zip="true">https://raw.githubusercontent.com/thecrewwh/zips/master/matrix/_zip</datadir>
+  <addon id="repository.seren.maintained" name="Seren Maintained Repository" version="1.0.0" provider-name="klass-723">
+    <requires>
+      <import addon="xbmc.addon" version="17.9.910" />
+    </requires>
+    <extension point="xbmc.addon.repository" name="Seren Maintained Repository">
+      <dir>
+        <info compressed="false">https://klass-723.github.io/packages/addons.xml</info>
+        <checksum>https://klass-723.github.io/packages/addons.xml.md5</checksum>
+        <datadir zip="true">https://klass-723.github.io/packages/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Maintained Seren repository</summary>
+      <description lang="en_GB">Installs and auto-updates the maintained Seren fork and its dependencies.</description>
+      <platform>all</platform>
+    </extension>
+  </addon>
+  <addon id="repository.bugatsinho" name=" Bugatsinho repository" version="2.8" provider-name="Bugatsinho">
+    <extension point="xbmc.addon.repository" name="Bugatsinho repository">
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/bugatsinho/bugatsinho.github.io/master/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/bugatsinho/bugatsinho.github.io/master/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/bugatsinho/bugatsinho.github.io/master/_zips</datadir>
+        <hashes>false</hashes>
+      </dir>
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/teamuniversal/scrapers/master/_modules4all/zips/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/teamuniversal/scrapers/master/_modules4all/zips/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/teamuniversal/scrapers/master/_modules4all/zips/</datadir>
+        <hashes>false</hashes>
+      </dir>
+      <dir>
+        <info>https://raw.githubusercontent.com/jsergio123/zips/master/addons.xml.gz</info>
+        <checksum verify="sha256">https://raw.githubusercontent.com/jsergio123/zips/master/addons.xml.gz.sha256</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/jsergio123/zips/master/</datadir>
+        <artdir>https://raw.githubusercontent.com/jsergio123/zips/master/</artdir>
+        <hashes>sha256</hashes>
       </dir>
       <dir>
         <info compressed="false">https://raw.githubusercontent.com/Gujal00/smrzips/master/addons.xml</info>
@@ -83,34 +113,19 @@
         <datadir zip="true">https://raw.githubusercontent.com/Gujal00/smrzips/master/zips/</datadir>
       </dir>
       <dir>
-        <info compressed="false">https://raw.githubusercontent.com/unhingedthemes/zips/main/_zips/addons.xml</info>
-        <checksum>https://raw.githubusercontent.com/unhingedthemes/zips/main/_zips/addons.xml.md5</checksum>
-        <datadir zip="true">https://raw.githubusercontent.com/unhingedthemes/zips/main/_zips/</datadir>
-      </dir>
-      <dir>
-        <info compressed="false">https://github.com/OldManJax/repository.animaniac/raw/master/addons.xml</info>
-        <checksum>https://github.com/OldManJax/repository.animaniac/raw/master/addons.xml.md5</checksum>
-        <datadir zip="true">https://github.com/OldManJax/repository.animaniac/raw/master/</datadir>
-      </dir>
-      <dir>
-        <info compressed="false">https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/addons.xml</info>
-        <checksum>https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/addons.xml.md5</checksum>
-        <datadir zip="true">https://raw.githubusercontent.com/dobbelina/repository.dobbelina/master/</datadir>
+        <info compressed="false">https://raw.githubusercontent.com/bugatsinho/python-koding/master/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/bugatsinho/python-koding/master/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/bugatsinho/python-koding/master/zips/</datadir>
       </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
-      <summary lang="en">The Crew is a team of individuals that does what it can to provide others, you the best in entertainment.</summary>
-      <description lang="en">Many come, Many go. The true and dedicated are here. We here</description>
-      <platform>all</platform>
-      <license>GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007</license>
-      <disclaimer lang="en">The author of this addon do not host any of the content which is found and have no affiliation with any of the content providers. This addon simply searches websites for content. Use at your own risk!</disclaimer>
+      <summary>Bugatsinho repository</summary>
+      <description>This repository contains Greek, Spanish and other addons!Read first each addon's description!</description>
       <assets>
         <icon>icon.png</icon>
         <fanart>fanart.jpg</fanart>
-        <screenshot>resources/art/ss/1.png</screenshot>
-        <screenshot>resources/art/ss/2.png</screenshot>
-        <screenshot>resources/art/ss/3.png</screenshot>
       </assets>
+      <platform>all</platform>
     </extension>
   </addon>
 </addons>
