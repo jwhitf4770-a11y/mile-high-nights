@@ -1,101 +1,128 @@
 # Mile High Nights
 
-Kodi repository for **Mile High Nights 0.5.0**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
+**Mile High Nights 0.5.0** is a custom Kodi 21.x skin for NVIDIA Shield, using
+Broncos navy, orange and white. **Seren supplies Movies and TV; Sport HD supplies
+the sports entry.** This release includes the requested stadium portrait,
+selected posters/descriptions, Trakt ratings, watched checkmarks, movie and TV
+search, a configurable Custom shortcut and Exit Kodi.
 
-**Mile High Nights Setup Wizard 1.0.0** installs missing add-ons in the correct order and checks their actual installed/enabled status. It supplies the missing Crew installation step that the skin alone did not perform. Package integrity, repository structure and mocked installer behavior are checked; installation, account authorization and playback on an NVIDIA Shield still need runtime validation.
+| Package | Version |
+| --- | --- |
+| Mile High Nights skin | 0.5.0 |
+| Mile High Nights Companion | 1.2.0 |
+| Mile High Nights Setup Wizard | 1.1.0 |
 
-## Downloads
+The source, packages and installation source are public. The repository bootstrap
+stays at 1.0.0; its version does not represent the current skin version.
 
-- GitHub repository: [jwhitf4770-a11y/mile-high-nights](https://github.com/jwhitf4770-a11y/mile-high-nights), branch `main`.
-- Repository files: `https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/`.
-- Bootstrap download: [repository.milehighnights-1.0.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/repository.milehighnights-1.0.0.zip).
-- Kodi installation source: **https://jwhitf4770-a11y.github.io/mile-high-nights/**.
+## Install or update
 
-Kodi reads the update feed from the public raw URLs without requiring a GitHub login. The GitHub Pages directory provides the source URL for initial installation; the update feed itself uses raw GitHub files.
+**Existing installation:** use Kodi's **Add-ons → sidebar → Check for updates**,
+then update the three Mile High Nights packages above. Run **Program add-ons →
+Mile High Nights Setup Wizard → Start / Repair setup**.
+
+**First installation:** add this address in Kodi's File manager:
+
+`https://jwhitf4770-a11y.github.io/mile-high-nights/`
+
+Install [repository.milehighnights-1.0.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/repository.milehighnights-1.0.0.zip)
+through **Install from zip file**, then open **Install from repository → Mile High
+Nights Repository → Program add-ons → Mile High Nights Setup Wizard**.
+
+The wizard installs missing Seren/Sport HD repositories and add-ons, their needed
+context/dependency packages, official Trakt, the companion and the skin through
+Kodi. It verifies installed versions and enabled state, preserves existing
+accounts/update preferences, and hands off to native add-on prompts.
+
+Use the wizard to connect **Seren to Trakt** and **Real-Debrid in Seren**. Connect
+the **official Trakt add-on** separately, then choose **Configure official Trakt
+scrobbling** to keep one remote scrobbler. Seren provider packages are a separate
+step inside **Seren Provider tools**; the skin does not bundle one or verify
+playback sources. Existing Crew/ResolveURL installations are not removed and
+their account tokens are not copied into Seren.
+
+If the wizard needs a direct update, install
+[script.milehighnights.setup-1.1.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/script.milehighnights.setup-1.1.0.zip)
+with **Install from zip file**, after installing the repository.
+
+See [Mile_High_Nights_Setup.md](Mile_High_Nights_Setup.md) for the complete sequence.
+
+## Skin selection still switching back
+
+The reported on-device failure is **not yet proven fixed**. A missing Keep this
+skin prompt can mean Kodi did not load the skin; it does not prove the user missed
+a countdown. The packaged XML and required resolution files pass static checks.
+
+Run **Mile High Nights Setup Wizard → Check skin files** and photograph the report
+if the skin switches back. It reports the configured skin, installed manifest,
+required Home/Font/Includes files and dependency versions. It reads no account
+settings or Kodi logs and uploads nothing. Configured skin is not independent
+proof of successful rendering.
 
 ## Your screens
 
-- **Movies:** Trending on Trakt, with the highlighted movie's poster, title, year, description and Trakt community rating above the row. Continue watching and watchlist have direct shortcuts.
-- **TV Shows:** My Shows, My Progress / Next Episode, then Trending on Trakt. A selected-item panel displays the poster, show and episode information, and the episode description when an episode is highlighted.
-- **Home:** Next episodes and unfinished movies/episodes, with details for the highlighted title.
-- **Sports:** NFL, UFC and MLB menus in The Crew.
-- **Accounts:** Dedicated Trakt and Real-Debrid panels, plus exposed Kodi and Crew settings.
+- **Movies:** Trakt trending first; highlight a title for its poster, synopsis and Trakt score. Search, unfinished movies and watchlist have direct buttons.
+- **TV Shows:** My Shows, My Progress / Next Up, then Trakt trending. Highlighting an episode shows its episode description.
+- **Home:** Next episodes and unfinished movies/episodes, plus explicit refresh and account buttons.
+- **Sports:** Open Sport HD and choose its native Live Events menu. NFL, UFC and MLB remain the requested focus; actual coverage comes from Sport HD. Unsupported league routes are not invented.
+- **Watched checkmarks:** An orange badge appears for positive provider play count. Partly watched titles remain unfinished. Seren's percentage property supplies progress bars when native percentage metadata is absent.
+- **Custom:** Choose an installed video add-on from Home or **Settings → Choose custom add-on**. Clear it through **Clear custom shortcut**. Kodi's regular add-on manager remains available.
+- **Exit Kodi:** A normal app quit from Home. It does not power off the Shield.
+- **Background:** The requested Broncos stadium portrait is bundled in the skin, with shading for readable menus.
 
-Rating labels use actual Trakt community scores and vote counts. The companion caches lookups; unavailable ratings are labeled honestly. An episode's parent-show score is labeled **Trakt show**, and is separate from an episode score.
+The companion reads explicitly named Trakt metadata, including Seren's dedicated
+Trakt properties. No IMDb/TMDB/default rating is relabeled. There is no independent
+ratings HTTP lookup, missing-ID requirement or failed-lookup cache. Missing scores
+stay unavailable. A genuine episode score is labeled **Trakt episode**.
 
-## Install on each Shield
+**Sync progress from Trakt** requests Seren's native sync chooser. After it
+finishes, choose **Refresh progress** to reload the home rows. The helper does not
+claim a completed sync or a connected account just because an action was launched.
 
-1. In Kodi, open **Settings → File manager → Add source**. Enter `https://jwhitf4770-a11y.github.io/mile-high-nights/` and name it **Mile High Nights**.
-2. Open **Settings → Add-ons → Install from zip file → Mile High Nights**, and select **repository.milehighnights-1.0.0.zip**. If Kodi prompts for the setting, allow installation from unknown sources for this installation.
-3. Open **Install from repository → Mile High Nights Repository → Program add-ons → Mile High Nights Setup Wizard → Install**.
-4. Choose **Run**, then **Start / Repair setup**. Accept Kodi's native installation confirmations. The wizard installs The Crew repository, refreshes its catalogue, installs The Crew and checks its module and ResolveURL. It also installs the official Trakt add-on, Mile High Nights Companion and the skin if missing.
-5. Use the wizard's account buttons to open Trakt, The Crew's separate Trakt connection, and Real-Debrid authorization as needed. Each account action closes the wizard so the sign-in screen stays visible; reopen the wizard afterward.
-6. Choose the scrobbling setup action, then **Activate Mile High Nights**. When Kodi asks whether to keep the skin, choose **Yes** before the countdown ends.
-
-If this repository is already installed, start at step 3. If Program add-ons is missing, use Kodi's add-on browser sidebar **Check for updates**, allow the refresh to finish, then reopen this repository. The repository's own **Run** button is not the setup wizard.
-
-**Start / Repair setup** preserves account settings and skips add-ons that already meet the minimum version and are enabled. It enables required disabled add-ons, verifies every installation, and stops with a specific message if a repository has not loaded or an install did not complete. An installed add-on that is below the required version is directed to Kodi's update screen; the wizard does not mistake an install command for an update. Global and per-add-on update preferences are preserved.
-
-The status screen reports package versions, enabled state and the active skin. It does not treat opening an authorization screen as proof that an account is connected. The official Trakt service may independently show its own sign-in prompt when first installed.
-
-If you prefer local files, install the repository bootstrap first, then install [script.milehighnights.setup-1.0.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/script.milehighnights.setup-1.0.0.zip) through Kodi's **Install from zip file**. Keep the ZIP intact. The repository must be installed and enabled so the wizard can find its packages.
-
-### Connect Trakt and enable scrobbling
-
-From Home, choose **Trakt settings**:
-
-1. Select **Connect / reconnect Trakt add-on** and finish Trakt's device-code login. It may also prompt when first installed.
-2. Select **Use Trakt add-on for scrobbling**. This enables movie/episode tracking for streamed playback in the Trakt add-on, keeps Trakt selected as The Crew's tracking service, and disables The Crew's separate scrobbler.
-3. If needed, select **Connect / reconnect The Crew to Trakt** using the same account. This connection supplies your lists and progress.
-
-Open **Real-Debrid** on Home to connect ResolveURL if it is not already configured. Account authorization happens on each Shield; no credentials are included in these downloads.
-
-### Progress rows that stay on Loading or No results found
-
-Skin **0.4.1** with Companion **1.1.0** adds a **Refresh progress** button on Home. It immediately changes the refresh signals bound to the episode and movie rows. It does not reconnect accounts or run a Kodi library scan.
-
-If The Crew's **All my shows** already displays your series, choose **Refresh progress** after installing this update. The native show list and the Next episode widget have different work to do: next episodes also require episode filtering and metadata. An available series list does not prove that the next-episode request finished.
-
-For stale progress that remains after a row refresh, open **Trakt settings → Sync progress from Trakt**. This is a separate, explicit request through The Crew's existing connection. Its status distinguishes returned data, empty responses, unavailable data and cancellation. It does not change your account settings or remote watched history. A successful data response still needs The Crew to render the episode metadata.
-
-Whole rows of Crew placeholder cards are replaced by useful status text. Empty rows remain active so they can recover after a refresh, and the remote skips their placeholder items. Mixed rows containing real media remain usable.
-
-To update an existing Shield, open Kodi's **Add-ons**, use the sidebar's **Check for updates**, then select **Mile High Nights 0.5.0** and **Mile High Nights Companion 1.1.0** from available updates. Keep the existing repository and account connections. Home should then show the new **Refresh progress** button.
-
-### Updates
-
-Install the repository once on each Shield. Later releases are delivered through Kodi's normal add-on update process, according to your update preferences. Trakt supplies shared account progress; other per-device settings are not automatically copied between Shields.
-
-## Repository contents
+## Current repository packages
 
 | Add-on ID | Version | Canonical package |
 | --- | --- | --- |
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
 | `skin.whitfieldcinema` | `0.5.0` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.0.zip` |
 | `service.milehighnights` | `1.2.0` | `service.milehighnights/service.milehighnights-1.2.0.zip` |
-| `script.milehighnights.setup` | `1.0.0` | `script.milehighnights.setup/script.milehighnights.setup-1.0.0.zip` |
-| `repository.thecrew` | `0.3.8` | `repository.thecrew/repository.thecrew-0.3.8.zip` (unmodified upstream bootstrap) |
+| `script.milehighnights.setup` | `1.1.0` | `script.milehighnights.setup/script.milehighnights.setup-1.1.0.zip` |
+| `repository.seren.maintained` | `1.0.0` | `repository.seren.maintained/repository.seren.maintained-1.0.0.zip` |
+| `repository.bugatsinho` | `2.8` | `repository.bugatsinho/repository.bugatsinho-2.8.zip` |
 
-The skin retains its add-on ID so updates install over earlier custom builds. `addons.xml` advertises the current packages. Its `.sha256` checksum and each ZIP's `.sha256` sidecar contain a plain SHA-256 digest. The root bootstrap ZIP is byte-for-byte identical to the canonical repository package.
+Seren's checked version is **3.0.81** from the maintained klass-723 fork. The
+current Sport HD catalog ID is **plugin.video.sporthdme 0.1.92**. These add-ons
+are installed from their upstream repositories, not repackaged in this project.
+Repository bootstrap bytes and provenance are recorded in [UPSTREAM_SETUP.md](UPSTREAM_SETUP.md).
 
-## Local validation
+## Verification and source
 
-Run from this directory:
+The local release passed **130 automated checks**: 61 wizard tests, 34 companion
+tests and 35 packaged-skin contracts. The repository validator checks six current
+add-ons, ZIP integrity, matching manifests/versions, checksums, original package
+preservation and Kodi-compatible local directory links. Publication/download
+results are recorded in [SEREN_VALIDATION.json](SEREN_VALIDATION.json).
+
+These are source, package and mocked-Kodi checks. No connected NVIDIA Shield or
+running Kodi instance was available to verify native activation, account access,
+playback or resume behavior. See [INTEGRATION.md](INTEGRATION.md) for contracts and
+remaining device checks.
+
+Run locally:
 
 ```bash
-python3 validate_repository.py
-python3 -m unittest discover -s script.milehighnights.setup/tests -v
-python3 -m unittest discover -s service.milehighnights/tests -v
-python3 -m unittest discover -s tests -v
+python3 -B -m unittest discover -s script.milehighnights.setup/tests -v
+python3 -B -m unittest discover -s service.milehighnights/tests -v
+python3 -B build_setup_release.py
+python3 -B build_progress_release.py
+python3 -B -m unittest discover -s tests -v
+python3 -B validate_repository.py
 ```
 
-This verifies the index and package hashes, ZIP integrity, add-on IDs and versions, repository URLs and Kodi version range, matching metadata, preserved source/license files, and Kodi-compatible local download links. The wizard tests exercise missing and disabled add-ons, incomplete installs, catalogue timeouts, unsupported Kodi versions, update handling and skin confirmation/reversion using mocked Kodi calls. These checks do not install or authorize add-ons.
-
-`build_setup_release.py` creates deterministic setup ZIPs, verifies the pinned original Crew repository download and updates the feed. The **Publish Mile High Nights packages** GitHub Actions workflow tests, builds and validates a release before committing generated packages. Source changes need a new wizard version once that version has been published. `--rebuild-development` is for local pre-publication work only.
-
-`build_progress_release.py` applies the text overrides in `skin-source/` to the immutable, checksum-pinned baseline package named in `progress-release.json`. It builds the complete skin and companion deterministically, updates the repository feed and preserves earlier releases. The complete XML, source, assets and license notices remain in each skin ZIP. For an unpublished draft, use `--stage-dir /path/to/empty-directory`; this does not change repository metadata. Published versions cannot be overwritten with different bytes.
-
-The progress repair passed **68 checks**: 30 companion tests, 31 wizard tests and seven packaged-skin contracts. The release workflow succeeded, and the live raw feed, both new ZIPs and their checksum sidecars match the locally validated bytes. These are build and download checks; the 0.4.1 repair still needs an on-Shield confirmation. See [PROGRESS_VALIDATION.json](PROGRESS_VALIDATION.json).
+The skin builder applies reviewed text and a checksum-pinned PNG to the retained,
+immutable 0.4.0 Estuary base. It does not regenerate older releases. Each published
+version has immutable bytes; the complete skin XML, assets, modification notices
+and licenses are included in its archive.
 
 The current skin ZIP SHA-256 is:
 
@@ -103,8 +130,9 @@ The current skin ZIP SHA-256 is:
 a502a9fec48bf2f6e27129730ec83f8802ad5915c33365edff666744093c1a1a
 ```
 
-## Source and licenses
-
-The skin ZIP contains its XML source and development scripts. Estuary is credited to **phil65 and Ichabod Fletchman**. Original GPL v2 code notices, CC BY-SA 4.0 artwork notices, font licenses and modification notices are preserved inside the ZIP. The companion and setup wizard include their Python source, tests and GPL v3 license. The companion calls the installed Crew module for rating lookups. The original Crew repository bootstrap is redistributed byte-for-byte with its upstream attribution; Crew and ResolveURL packages are installed by Kodi from the upstream feeds. See [UPSTREAM_SETUP.md](UPSTREAM_SETUP.md) for provenance. No account credentials are bundled or uploaded by the wizard. Repository metadata and the validator use GPL v2; see `repository.milehighnights/LICENSE.txt` and `COPYING-GPL-2.0.txt` in that directory.
-
-The repository format follows [Kodi 21.3's repository extension](https://github.com/xbmc/xbmc/blob/21.3-Omega/addons/repository.xbmc.org/addon.xml). The validator checks the local distribution files. Shield rendering, playback and account sync require a separate on-device check.
+Estuary remains credited to **phil65 and Ichabod Fletchman**. Original GPL v2,
+CC BY-SA 4.0 and font notices are retained. The companion and wizard include their
+GPL v3 source and tests. [Seren source](https://github.com/klass-723/plugin.video.seren/tree/d546acd9ebb323981b5c3170a289db1cc589889c)
+and [Sport HD repository](https://github.com/bugatsinho/bugatsinho.github.io/tree/b10548439ace7929573e33a9ff3b3217d15acd0a)
+provide the integration references. Historical Crew packages and validation
+reports remain archived as historical releases, not current setup instructions.

@@ -1,0 +1,164 @@
+{
+  "release_date": "2026-12-20",
+  "skin_version": "0.5.0",
+  "companion_version": "1.2.0",
+  "wizard_version": "1.1.0",
+  "source_commit": "0ec333458fff3acef8276841002ac6d916d1b3d6",
+  "package_commit": "086e70769ed376f832e2a3bc6d63b534ecf9fd63",
+  "github_actions_run_id": 50660068921,
+  "github_actions_conclusion": "success",
+  "tests": {
+    "wizard": 61,
+    "companion": 34,
+    "packaged_skin_contracts": 35,
+    "total": 130,
+    "result": "passed",
+    "scope": "Injected Kodi calls and metadata, packaged XML/routes/assets/navigation; no live account access or player runtime."
+  },
+  "live_raw_downloads": [
+    {
+      "path": "addons.xml",
+      "status": 200,
+      "bytes": 9184,
+      "sha256": "29b53dfb1e8253414191094f5cf464aebec16c55e647dd86b72d419c7a504515",
+      "exact_match": true,
+      "versions": {
+        "repository.milehighnights": "1.0.0",
+        "skin.whitfieldcinema": "0.5.0",
+        "service.milehighnights": "1.2.0",
+        "script.milehighnights.setup": "1.1.0",
+        "repository.seren.maintained": "1.0.0",
+        "repository.bugatsinho": "2.8"
+      }
+    },
+    {
+      "path": "addons.xml.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "94332cb5967607ddd72c2f75c79299ec2de565ec1b7884a160759aec7ef0a1b6",
+      "exact_match": true
+    },
+    {
+      "path": "skin.whitfieldcinema/skin.whitfieldcinema-0.5.0.zip",
+      "status": 200,
+      "bytes": 9999207,
+      "sha256": "a502a9fec48bf2f6e27129730ec83f8802ad5915c33365edff666744093c1a1a",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "skin.whitfieldcinema/skin.whitfieldcinema-0.5.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "dca56ff3336a821fc75e9bc9fdfcde40f0365dd742370415e6a363aeec0e6faa",
+      "exact_match": true
+    },
+    {
+      "path": "service.milehighnights/service.milehighnights-1.2.0.zip",
+      "status": 200,
+      "bytes": 78966,
+      "sha256": "15d8c5a52c7fde487245ac7db86a7a40eaaa66c89f76d265f5e494ca92af9d05",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "service.milehighnights/service.milehighnights-1.2.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "a329863cf07126b3e6b9e5f1efc2fd9941c731f7d12bf71164ec42e527c5bf26",
+      "exact_match": true
+    },
+    {
+      "path": "script.milehighnights.setup/script.milehighnights.setup-1.1.0.zip",
+      "status": 200,
+      "bytes": 114768,
+      "sha256": "0b0a940fbc52e85868d76b6e9c89d1230c702be8511a70c298df781afef02121",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "script.milehighnights.setup/script.milehighnights.setup-1.1.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "38cf30c70fdc5fc1e04947302439597fa2f317ebfa4cd0dd36395ccffe92e434",
+      "exact_match": true
+    },
+    {
+      "path": "repository.seren.maintained/repository.seren.maintained-1.0.0.zip",
+      "status": 200,
+      "bytes": 573,
+      "sha256": "5c27b1c6215282ac8674d6640d855802b4023e2a378760ff240792cdb2219130",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "repository.seren.maintained/repository.seren.maintained-1.0.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "2e4d38f589bc2109c98faeb716da52721e0b3fe6c5da4fbd8c9edeaa8af78dca",
+      "exact_match": true
+    },
+    {
+      "path": "repository.bugatsinho/repository.bugatsinho-2.8.zip",
+      "status": 200,
+      "bytes": 425444,
+      "sha256": "879c916ca78f708fc5328d64d13b0fca5dbe0ca86041b69ddec60ddd9e90dcd4",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "repository.bugatsinho/repository.bugatsinho-2.8.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "fe25fb4b117f99d4899f2f0c7e4bf7a14d882b52659432e5ff25f36457d79d5d",
+      "exact_match": true
+    },
+    {
+      "path": "script.milehighnights.setup-1.1.0.zip",
+      "status": 200,
+      "bytes": 114768,
+      "sha256": "0b0a940fbc52e85868d76b6e9c89d1230c702be8511a70c298df781afef02121",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "script.milehighnights.setup-1.1.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "38cf30c70fdc5fc1e04947302439597fa2f317ebfa4cd0dd36395ccffe92e434",
+      "exact_match": true
+    }
+  ],
+  "upstream_contracts": {
+    "seren": {
+      "id": "plugin.video.seren",
+      "minimum": "3.0.81",
+      "source_commit": "d546acd9ebb323981b5c3170a289db1cc589889c",
+      "repository": "repository.seren.maintained"
+    },
+    "sports": {
+      "id": "plugin.video.sporthdme",
+      "minimum": "0.1.92",
+      "repository": "repository.bugatsinho",
+      "source_commit": "b10548439ace7929573e33a9ff3b3217d15acd0a",
+      "entry": "plugin://plugin.video.sporthdme/",
+      "individual_league_routes_verified": false
+    }
+  },
+  "portrait": {
+    "path": "skin-assets/mile-high-nights-stadium.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2123212,
+    "sha256": "b76d96e36cff6480196abd379c77a2d7edc5ec1e759b93d42d40eaac567ce3ff",
+    "included_in_skin_archive": true
+  },
+  "shield_runtime_verified": false,
+  "skin_reversion_root_cause_confirmed": false,
+  "remaining_device_checks": [
+    "Run Setup Wizard 1.1.0 > Check skin files if native selection reverts.",
+    "Authorize Seren Trakt and Real-Debrid and configure Seren provider packages.",
+    "Confirm actual Trakt scores, watched badges, next episodes and resume on Shield.",
+    "Confirm Sport HD event availability and playback separately."
+  ]
+}

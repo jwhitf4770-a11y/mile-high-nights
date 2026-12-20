@@ -36,7 +36,7 @@ A named episode rating is labeled Trakt episode. Missing scores remain missing.
 Watched checkmarks depend on positive provider play count, not resume percentage.
 
 Explicit sync opens Seren's native `forceTraktSync` chooser. The companion says
-that the chooser opened; Seren owns synchronization and reports its own result.
+that sync was requested; Seren owns synchronization and reports its own result.
 The separate home refresh action changes the four widget reload properties.
 The skin never sends watch history to Trakt just because an item was highlighted.
 
