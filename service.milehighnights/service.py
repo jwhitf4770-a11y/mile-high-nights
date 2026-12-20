@@ -13,6 +13,7 @@ import time
 from uuid import uuid4
 
 from mhn_ratings import Rating, RatingController, Selection
+from mhn_updates import run_launch_update
 from mhn_warmup import (DEFAULT_INTERVAL_MIN, WarmupScheduler, get_directory_request,
                         playback_refresh_properties)
 
@@ -124,6 +125,18 @@ def run():
             bump_at.append((time.monotonic() + BUMP_DELAY, names))
 
     monitor = PlaybackMonitor()
+
+    def notify_update(message):
+        xbmcgui.Dialog().notification('Mile High Nights', message, xbmcgui.NOTIFICATION_INFO, 4000, False)
+
+    def updates_enabled():
+        try:
+            return xbmcaddon.Addon().getSetting('updates.onlaunch').lower() != 'false'
+        except Exception:
+            return True
+
+    threading.Thread(target=run_launch_update, args=(xbmc, monitor, notify_update),
+                     kwargs={'enabled': updates_enabled}, daemon=True).start()
     threading.Thread(target=run_warmup, args=(xbmc, xbmcaddon, monitor), daemon=True).start()
 
     def publish(prop, value):

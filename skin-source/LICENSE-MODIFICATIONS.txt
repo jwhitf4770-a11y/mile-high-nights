@@ -44,6 +44,7 @@ Changes from the Kodi 21.3-Omega Estuary source:
 
 December 20, 2026 — 0.4.1: explicit progress refresh/sync controls, placeholder-row status and remote navigation repair. Original Estuary and asset/font notices retained.
 
+December 20, 2026 — 0.5.9: Requires Companion 1.4.2 (launch-time add-on update check). Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.8: Movies row order changed and end-of-row full-list shortcut added. Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.7: Settings Setup wizard button added. Original Estuary and asset/font notices retained.
 December 20, 2026 — 0.5.6: Home My progress button removed (progress rows remain). Original Estuary and asset/font notices retained.
