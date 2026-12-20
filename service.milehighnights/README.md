@@ -1,7 +1,8 @@
-# Mile High Nights Companion 1.0.0
+# Mile High Nights Companion 1.1.0
 
 This Kodi 21.x companion supplies real Trakt community ratings to the Mile High
-Nights skin and provides an explicit scrobbling setup action. It is licensed
+Nights skin and provides explicit progress refresh, TV progress sync and
+scrobbling setup actions. It is licensed
 under GPL-3.0-only; all source is included. Mile High Nights uses Trakt but is not
 endorsed or certified by Trakt.
 
@@ -41,6 +42,40 @@ refresh. The companion does not copy, read, store or log account tokens or API
 keys. A slow Crew request can delay a later rating lookup but not navigation.
 No account authorization is initiated by the ratings service.
 
+## Explicit progress controls
+
+```text
+RunScript(service.milehighnights,action=refresh_progress)
+RunScript(service.milehighnights,action=sync_progress)
+```
+
+`refresh_progress` changes all four Home widget reload properties to one unique
+value, then publishes `MHN.Progress.Status`. It does not import Crew, request
+Trakt data, modify a database, run a Kodi library scan, or reload the skin. The
+skin's existing content URLs react to the changed episode/movie properties.
+
+`sync_progress` is a separate, explicit request for fresh TV data. It validates
+the installed Crew module, active tracker, credentials and backoff state, then
+uses Crew's authenticated `get_trakt` function. It stages watched shows with
+episode details and paused episodes, validating HTTP status, schema and complete
+pagination before writing either of the two current Crew cache records. Fresh
+empty results are distinguished from unavailable or incomplete results. A cache
+readback verifies the values written. A local storage failure after a write is
+reported as incomplete rather than claiming the previous state was preserved.
+
+The user can cancel the dialog while an in-flight Crew request completes. No
+subsequent request starts after cancellation. An SQLite lock in this companion's
+own profile prevents concurrent explicit sync jobs and remains held until the
+worker finishes. Crew owns HTTP retry and timeout behavior; the action does not
+promise a fixed total network deadline.
+
+Only the two TV cache records are updated. Movie resume storage remains managed
+by Crew; the movie widget still gets its normal content refresh. No remote watch
+state, history, collection, account settings or scrobbling configuration is
+changed. Counts describe the response received, not the number of next episodes
+that Crew will render after metadata lookup. The action never runs on startup,
+focus, or a timer.
+
 ## Explicit scrobbling setup
 
 The skin's button runs:
@@ -70,6 +105,8 @@ requires the official Trakt add-on; this companion handles its absence cleanly.
 
 Run `python3 -m unittest discover -s tests -v` for isolated mocked checks of
 selection changes, stale results, caching, identifier validation, missing data,
-and the explicit configuration action. These checks make no network calls or
+the explicit configuration action, refresh isolation, pagination, cancellation,
+auth/backoff handling, local-cache readback and cross-interpreter locking.
+These checks make no network calls or
 account changes. NVIDIA Shield playback and live account behavior require
 runtime validation on the device.

@@ -122,7 +122,11 @@ def update(source, companion_source=None):
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     if old_hash not in readme and new_hash not in readme:
         raise ValueError('Could not locate the current skin checksum in README.md')
-    readme = readme.replace(old_version, version).replace(old_hash, new_hash)
+    readme = readme.replace('**Mile High Nights ' + old_version + '**',
+                            '**Mile High Nights ' + version + '**')
+    skin_row = f'| `{SKIN_ID}` | `{version}` | `{SKIN_ID}/{destination.name}` |'
+    readme = re.sub(r'^\| `skin\.whitfieldcinema` \|.*$', skin_row, readme, flags=re.M)
+    readme = readme.replace(old_hash, new_hash)
     readme = readme.replace('The exact original skin ZIP SHA-256 is:',
                             'The current skin ZIP SHA-256 is:')
     display = (ROOT / 'index.html').read_text(encoding='utf-8').replace(

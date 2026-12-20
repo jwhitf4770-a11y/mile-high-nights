@@ -116,11 +116,16 @@ def build(rebuild_development=False):
     ids = [e.get('id') for e in index]
     if index.tag != 'addons' or len(ids) != len(set(ids)):
         raise ValueError('Invalid or duplicate add-on entries in repository feed')
-    for addon_id, version in [('repository.milehighnights', '1.0.0'),
-                              ('skin.whitfieldcinema', '0.4.0'), ('service.milehighnights', '1.0.0')]:
+    for addon_id in ('repository.milehighnights', 'skin.whitfieldcinema',
+                     'service.milehighnights'):
         node = index.find("addon[@id='" + addon_id + "']")
-        if node is None or node.get('version') != version:
-            raise ValueError('Expected original published feed entry: ' + addon_id)
+        if node is None or not node.get('version'):
+            raise ValueError('Expected existing feed entry: ' + addon_id)
+        if addon_id == 'repository.milehighnights' and node.get('version') != '1.0.0':
+            raise ValueError('The original repository bootstrap must stay at 1.0.0')
+        package = ROOT / addon_id / (addon_id + '-' + node.get('version') + '.zip')
+        if not package.is_file():
+            raise ValueError('Existing feed entry has no package: ' + addon_id)
     packages = [(wizard, wizard_archive(wizard, config['archive_timestamp'])),
                 (upstream, upstream_archive(upstream))]
     writes = {}

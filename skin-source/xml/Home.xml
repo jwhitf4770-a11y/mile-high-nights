@@ -1,0 +1,708 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+  <onload>SetProperty(MHN.Progress.CrewEmptyLabel,[COLOR gray]No results found[/COLOR],home)</onload>
+  <defaultcontrol>100</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>home</previouswindow>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="background">colors/white.png</texture>
+    </control>
+    <control type="image">
+      <left>750</left>
+      <top>0</top>
+      <width>1170</width>
+      <height>380</height>
+      <texture colordiffuse="26FFFFFF">$VAR[WCHeroArt]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>220</fadetime>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>52</top>
+      <width>7</width>
+      <height>40</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>42</top>
+      <width>1450</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>$VAR[WCHomeTitle]</label>
+    </control>
+    <control type="label">
+      <left>1550</left>
+      <top>48</top>
+      <width>310</width>
+      <height>50</height>
+      <font>font32</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>$INFO[System.Time]</label>
+      <align>right</align>
+    </control>
+    <control type="button" id="100">
+      <left>60</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>My progress</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>106</onleft>
+      <onright>101</onright>
+      <onup>100</onup>
+      <onclick condition="System.HasAddon(plugin.video.thecrew)">ActivateWindow(videos,"plugin://plugin.video.thecrew/?action=progress_next_episodes",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="101">
+      <left>318</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>Movies</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>100</onleft>
+      <onright>102</onright>
+      <onup>101</onup>
+      <onclick>ActivateWindow(1159)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="102">
+      <left>576</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>TV Shows</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>101</onleft>
+      <onright>103</onright>
+      <onup>102</onup>
+      <onclick>ActivateWindow(1160)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="103">
+      <left>834</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>Sports</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>102</onleft>
+      <onright>104</onright>
+      <onup>103</onup>
+      <onclick>ActivateWindow(1155)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="104">
+      <left>1092</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>Favorites</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>103</onleft>
+      <onright>105</onright>
+      <onup>104</onup>
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="105">
+      <left>1350</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>Settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>104</onleft>
+      <onright>106</onright>
+      <onup>105</onup>
+      <onclick>ActivateWindow(1156)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="106">
+      <left>1608</left>
+      <top>127</top>
+      <width>240</width>
+      <height>64</height>
+      <label>Reload skin</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>105</onleft>
+      <onright>100</onright>
+      <onup>106</onup>
+      <onclick>ReloadSkin()</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>219</top>
+      <width>110</width>
+      <height>165</height>
+      <texture background="true" fallback="DefaultVideo.png">$VAR[WCHeroPoster]</texture>
+      <aspectratio>keep</aspectratio>
+      <visible>[Control.HasFocus(5100) + $EXP[MHNNextHasItems]] | [Control.HasFocus(5200) + $EXP[MHNContinueHasItems]]</visible>
+    </control>
+    <control type="label">
+      <left>200</left>
+      <top>217</top>
+      <width>1070</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>$VAR[WCHeroTitle]</label>
+      <scroll>true</scroll>
+    </control>
+    <control type="label">
+      <left>1300</left>
+      <top>233</top>
+      <width>540</width>
+      <height>42</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>$VAR[MHNTraktHomeRating]</label>
+      <visible>[Control.HasFocus(5100) + $EXP[MHNNextHasItems]] | [Control.HasFocus(5200) + $EXP[MHNContinueHasItems]]</visible>
+      <align>right</align>
+    </control>
+    <control type="textbox">
+      <left>202</left>
+      <top>289</top>
+      <width>1638</width>
+      <height>95</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <label>$VAR[WCHeroDescription]</label>
+      <autoscroll delay="5000" time="1800" repeat="10000">true</autoscroll>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>391</top>
+      <width>1200</width>
+      <height>45</height>
+      <font>font32</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>Next episode</label>
+    </control>
+    <control type="label">
+      <left>1270</left>
+      <top>394</top>
+      <width>590</width>
+      <height>42</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Shows you are watching</label>
+    </control>
+    <control type="list" id="5100">
+      <left>60</left>
+      <top>445</top>
+      <width>1800</width>
+      <height>248</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>180</scrolltime>
+      <onup>100</onup>
+      <onleft>5100</onleft>
+      <onright>5100</onright>
+      <onback>SetFocus(100)</onback>
+      <visible>System.HasAddon(plugin.video.thecrew)</visible>
+      <enable>$EXP[MHNNextHasItems]</enable>
+      <itemlayout width="300" height="248">
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>300</width>
+          <height>248</height>
+          <visible>!$EXP[MHNNextAllPlaceholders]</visible>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>158</height>
+            <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>170</top>
+            <width>264</width>
+            <height>33</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <scroll>false</scroll>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>202</top>
+            <width>264</width>
+            <height>27</height>
+            <font>font10</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$VAR[WCCardDetail]</label>
+          </control>
+          <control type="progress">
+            <left>4</left>
+            <top>156</top>
+            <width>280</width>
+            <height>6</height>
+            <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+            <lefttexture />
+            <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+            <righttexture />
+            <overlaytexture />
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+          </control>
+        </control>
+      </itemlayout>
+      <focusedlayout width="300" height="248">
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>300</width>
+          <height>248</height>
+          <visible>!$EXP[MHNNextAllPlaceholders]</visible>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="button_focus">colors/white.png</texture>
+            <visible>Control.HasFocus(5100)</visible>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>230</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>158</height>
+            <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>170</top>
+            <width>264</width>
+            <height>33</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <scroll>true</scroll>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>202</top>
+            <width>264</width>
+            <height>27</height>
+            <font>font10</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$VAR[WCCardDetail]</label>
+          </control>
+          <control type="progress">
+            <left>4</left>
+            <top>156</top>
+            <width>280</width>
+            <height>6</height>
+            <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+            <lefttexture />
+            <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+            <righttexture />
+            <overlaytexture />
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+          </control>
+        </control>
+      </focusedlayout>
+      <content target="videos" limit="18" browse="never">$VAR[WCNextEpisodes]</content>
+      <ondown condition="$EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="textbox">
+      <left>60</left>
+      <top>488</top>
+      <width>1770</width>
+      <height>140</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <label>$VAR[MHNNextProgressStatus]</label>
+      <visible>!$EXP[MHNNextHasItems]</visible>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>706</top>
+      <width>1200</width>
+      <height>45</height>
+      <font>font32</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>Continue watching</label>
+    </control>
+    <control type="label">
+      <left>1220</left>
+      <top>709</top>
+      <width>640</width>
+      <height>42</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Unfinished episodes and movies</label>
+    </control>
+    <control type="list" id="5200">
+      <left>60</left>
+      <top>760</top>
+      <width>1800</width>
+      <height>248</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>180</scrolltime>
+      <ondown>201</ondown>
+      <onleft>5200</onleft>
+      <onright>5200</onright>
+      <onback>SetFocus(100)</onback>
+      <visible>System.HasAddon(plugin.video.thecrew)</visible>
+      <enable>$EXP[MHNContinueHasItems]</enable>
+      <itemlayout width="300" height="248">
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>300</width>
+          <height>248</height>
+          <visible>!$EXP[MHNContinueAllPlaceholders]</visible>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>158</height>
+            <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>170</top>
+            <width>264</width>
+            <height>33</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <scroll>false</scroll>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>202</top>
+            <width>264</width>
+            <height>27</height>
+            <font>font10</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$VAR[WCCardDetail]</label>
+          </control>
+          <control type="progress">
+            <left>4</left>
+            <top>156</top>
+            <width>280</width>
+            <height>6</height>
+            <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+            <lefttexture />
+            <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+            <righttexture />
+            <overlaytexture />
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+          </control>
+        </control>
+      </itemlayout>
+      <focusedlayout width="300" height="248">
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>300</width>
+          <height>248</height>
+          <visible>!$EXP[MHNContinueAllPlaceholders]</visible>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>288</width>
+            <height>238</height>
+            <texture colordiffuse="button_focus">colors/white.png</texture>
+            <visible>Control.HasFocus(5200)</visible>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>230</height>
+            <texture colordiffuse="mhn_surface">colors/white.png</texture>
+          </control>
+          <control type="image">
+            <left>4</left>
+            <top>4</top>
+            <width>280</width>
+            <height>158</height>
+            <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>170</top>
+            <width>264</width>
+            <height>33</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <scroll>true</scroll>
+          </control>
+          <control type="label">
+            <left>12</left>
+            <top>202</top>
+            <width>264</width>
+            <height>27</height>
+            <font>font10</font>
+            <textcolor>white</textcolor>
+            <aligny>center</aligny>
+            <label>$VAR[WCCardDetail]</label>
+          </control>
+          <control type="progress">
+            <left>4</left>
+            <top>156</top>
+            <width>280</width>
+            <height>6</height>
+            <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+            <lefttexture />
+            <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+            <righttexture />
+            <overlaytexture />
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+          </control>
+        </control>
+      </focusedlayout>
+      <content target="videos" limit="18" browse="never">$VAR[WCContinueEpisodes]</content>
+      <content target="videos" limit="18" browse="never">$VAR[WCContinueMovies]</content>
+      <onup condition="$EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNNextHasItems]">100</onup>
+    </control>
+    <control type="textbox">
+      <left>60</left>
+      <top>805</top>
+      <width>1770</width>
+      <height>140</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <label>$VAR[MHNContinueProgressStatus]</label>
+      <visible>!$EXP[MHNContinueHasItems]</visible>
+    </control>
+    <control type="button" id="201">
+      <left>60</left>
+      <top>1020</top>
+      <width>290</width>
+      <height>46</height>
+      <label>All my shows</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>205</onleft>
+      <onright>202</onright>
+      <ondown>100</ondown>
+      <onclick condition="System.HasAddon(plugin.video.thecrew)">ActivateWindow(videos,"plugin://plugin.video.thecrew/?action=progress_shows",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
+    </control>
+    <control type="button" id="202">
+      <left>370</left>
+      <top>1020</top>
+      <width>280</width>
+      <height>46</height>
+      <label>Trakt settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>201</onleft>
+      <onright>203</onright>
+      <ondown>100</ondown>
+      <onclick>ActivateWindow(1157)</onclick>
+      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
+    </control>
+    <control type="button" id="203">
+      <left>670</left>
+      <top>1020</top>
+      <width>280</width>
+      <height>46</height>
+      <label>Real-Debrid</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>202</onleft>
+      <onright>204</onright>
+      <ondown>100</ondown>
+      <onclick>ActivateWindow(1158)</onclick>
+      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
+    </control>
+    <control type="button" id="204">
+      <left>970</left>
+      <top>1020</top>
+      <width>330</width>
+      <height>46</height>
+      <label>The Crew settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>203</onleft>
+      <onright>205</onright>
+      <ondown>100</ondown>
+      <onclick condition="System.HasAddon(plugin.video.thecrew)">Addon.OpenSettings(plugin.video.thecrew)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
+    </control>
+    <control type="button" id="205">
+      <left>1325</left>
+      <top>1020</top>
+      <width>535</width>
+      <height>46</height>
+      <label>Refresh progress</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>204</onleft>
+      <onright>201</onright>
+      <ondown>100</ondown>
+      <onup condition="$EXP[MHNContinueHasItems]">5200</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + $EXP[MHNNextHasItems]">5100</onup>
+      <onup condition="!$EXP[MHNContinueHasItems] + !$EXP[MHNNextHasItems]">100</onup>
+      <onclick condition="System.HasAddon(service.milehighnights)">RunScript(service.milehighnights,action=refresh_progress)</onclick>
+      <onclick condition="!System.HasAddon(service.milehighnights)">Notification(Mile High Nights,Update Mile High Nights Companion,5000)</onclick>
+    </control>
+  </controls>
+</window>

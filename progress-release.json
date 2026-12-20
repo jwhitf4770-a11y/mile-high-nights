@@ -1,0 +1,14 @@
+{
+  "skin": {
+    "id": "skin.whitfieldcinema",
+    "version": "0.4.1",
+    "baseline": "skin.whitfieldcinema/skin.whitfieldcinema-0.4.0.zip",
+    "baseline_sha256": "c710ab9fb096691432056699c7f13e60bd31fc832e6eb6e12a382dcf521bc6b0",
+    "overrides": "skin-source"
+  },
+  "companion": {
+    "id": "service.milehighnights",
+    "version": "1.1.0"
+  },
+  "archive_timestamp": [2026, 12, 20, 0, 0, 0]
+}

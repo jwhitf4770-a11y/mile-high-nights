@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="skin.whitfieldcinema" version="0.4.1" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0" />
+    <import addon="script.trakt" version="3.9.0" />
+    <import addon="service.milehighnights" version="1.1.0" />
+  </requires>
+  <extension point="xbmc.gui.skin" debugging="false">
+    <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+    <summary lang="en_GB">Mile High Nights: Broncos colors, Trakt discovery, personal TV progress, and sports.</summary>
+    <description lang="en_GB">An Estuary-derived test skin for Kodi 21.x. Movies, TV progress and sports use the existing The Crew add-on. Selected titles show posters, descriptions and Trakt community ratings. The official Trakt add-on and Mile High Nights Companion are dependencies; the Trakt panel exposes authorization and an explicit scrobbling setup action. Real-Debrid uses ResolveURL. No content providers or account credentials are bundled. Shield runtime validation is pending.</description>
+    <news>0.4.1: Adds Refresh progress on Home and separate Trakt progress sync controls. Provider placeholder cards show useful status instead of dead artwork. Remote navigation skips wholly empty progress rows while their providers remain active. Requires Companion 1.1.0. Personal accounts remain unchanged.</news>
+  </extension>
+</addon>

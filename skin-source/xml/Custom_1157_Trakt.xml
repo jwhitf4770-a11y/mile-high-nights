@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="1157">
+  <defaultcontrol>501</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>1156</previouswindow>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="background">colors/white.png</texture>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>51</top>
+      <width>7</width>
+      <height>42</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>43</top>
+      <width>1420</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>TRAKT</label>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>120</top>
+      <width>1790</width>
+      <height>60</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Automatic watch tracking, ratings and your personal progress.</label>
+    </control>
+    <control type="button" id="501">
+      <left>60</left>
+      <top>225</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Connect / reconnect Trakt add-on</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>501</onleft>
+      <onright>501</onright>
+      <onup>506</onup>
+      <ondown>502</ondown>
+      <onclick condition="System.HasAddon(script.trakt)">RunScript(script.trakt,action=auth_info)</onclick>
+      <onclick condition="![System.HasAddon(script.trakt)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="502">
+      <left>60</left>
+      <top>321</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Use Trakt add-on for scrobbling</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>502</onleft>
+      <onright>502</onright>
+      <onup>501</onup>
+      <ondown>503</ondown>
+      <onclick condition="System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.thecrew)">RunScript(service.milehighnights,action=configure_scrobbling)</onclick>
+      <onclick condition="![System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="503">
+      <left>60</left>
+      <top>417</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Trakt add-on settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>503</onleft>
+      <onright>503</onright>
+      <onup>502</onup>
+      <ondown>504</ondown>
+      <onclick condition="System.HasAddon(script.trakt)">Addon.OpenSettings(script.trakt)</onclick>
+      <onclick condition="![System.HasAddon(script.trakt)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="504">
+      <left>60</left>
+      <top>513</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Connect / reconnect The Crew to Trakt</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>504</onleft>
+      <onright>504</onright>
+      <onup>503</onup>
+      <ondown>505</ondown>
+      <onclick condition="System.HasAddon(plugin.video.thecrew)">RunPlugin(plugin://plugin.video.thecrew/?action=authTrakt)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="505">
+      <left>60</left>
+      <top>609</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>The Crew Trakt and progress settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>505</onleft>
+      <onright>505</onright>
+      <onup>504</onup>
+      <ondown>507</ondown>
+      <onclick condition="System.HasAddon(plugin.video.thecrew)">RunPlugin(plugin://plugin.video.thecrew/?action=openSettings&amp;query=5.0)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="507">
+      <left>60</left>
+      <top>705</top>
+      <width>880</width>
+      <height>64</height>
+      <label>Refresh home rows</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>508</onleft>
+      <onright>508</onright>
+      <onup>505</onup>
+      <ondown>506</ondown>
+      <onclick condition="System.HasAddon(service.milehighnights)">RunScript(service.milehighnights,action=refresh_progress)</onclick>
+      <onclick condition="!System.HasAddon(service.milehighnights)">Notification(Mile High Nights,Update Mile High Nights Companion,5000)</onclick>
+    </control>
+    <control type="button" id="508">
+      <left>980</left>
+      <top>705</top>
+      <width>880</width>
+      <height>64</height>
+      <label>Sync progress from Trakt</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>507</onleft>
+      <onright>507</onright>
+      <onup>505</onup>
+      <ondown>506</ondown>
+      <onclick condition="System.HasAddon(service.milehighnights)">RunScript(service.milehighnights,action=sync_progress)</onclick>
+      <onclick condition="!System.HasAddon(service.milehighnights)">Notification(Mile High Nights,Update Mile High Nights Companion,5000)</onclick>
+    </control>
+    <control type="button" id="506">
+      <left>60</left>
+      <top>801</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Back to settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>506</onleft>
+      <onright>506</onright>
+      <onup>507</onup>
+      <ondown>501</ondown>
+      <onclick>ActivateWindow(1156)</onclick>
+    </control>
+    <control type="textbox">
+      <left>60</left>
+      <top>892</top>
+      <width>1800</width>
+      <height>78</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <label>$VAR[MHNProgressPanelStatus]</label>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>986</top>
+      <width>1800</width>
+      <height>60</height>
+      <font>font13</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Use Trakt scrobbling switches playback tracking to the Trakt add-on.</label>
+    </control>
+  </controls>
+</window>

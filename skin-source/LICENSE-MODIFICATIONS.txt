@@ -1,0 +1,45 @@
+Mile High Nights modifications, version 0.4.0, 2026.
+
+Custom XML layouts and development scripts are supplied under GPL-2.0-only.
+The original Estuary code, artwork, fonts, and notices retain their original
+licenses and author credits. See LICENSE.txt, COPYING-GPL-2.0.txt, and the font
+license files. No exclusive ownership of upstream work is asserted.
+
+Changes from the Kodi 21.3-Omega Estuary source:
+- Replaced the home screen with The Crew progress and unfinished-title rows.
+- Added NFL/UFC/MLB and account-settings custom windows.
+- Replaced skin-specific settings with the MILE HIGH NIGHTS SETTINGS screen;
+  account panels use the return label Back to settings.
+- Added custom variables and the Mile High Nights color palette: orange FB4F14,
+  navy 002244, dark navy 061425, white FFFFFF, and muted text B8C9DA.
+  Active navigation uses orange with navy text; progress and card outlines
+  use orange.
+- Adjusted focused playback icons and selected list labels for readable contrast.
+- Kept add-on ID skin.whitfieldcinema for upgrade compatibility and changed
+  the displayed name to Mile High Nights and version to 0.4.0.
+- Limited the declared layout to 16:9 for the target television.
+- Updated metadata to accurately identify this test build.
+- Added Movies and TV discovery hubs with Trakt trending in the requested order.
+- Added dedicated Trakt and Real-Debrid panels with explicit account actions.
+- Added selected poster, title, and synopsis details to both Home content rows.
+- Added a selected-movie details area above the Movies trending row, with
+  poster, title, year, synopsis, and loading/empty/missing-plot fallbacks.
+- Replaced the second Movies resume row with a Continue watching header
+  shortcut to The Crew; retained Home's combined Continue watching row.
+- Added focused TV show and episode details, including season/episode labels,
+  episode-specific descriptions and missing-metadata fallbacks, while keeping
+  the requested My Shows / My Progress / Trending row order.
+- Added named Trakt community ratings through the required Mile High Nights
+  Companion, with conditional lookups, a six-hour cache and unavailable states.
+  Show-rating fallback on episodes is explicitly identified as a show score.
+- Added required dependencies on official script.trakt 3.9.0 and the custom
+  service.milehighnights 1.0.0 companion. Official Trakt is obtained from Kodi's
+  repository and retains its own authorship and license; it is not vendored.
+- Expanded the Trakt panel with official add-on authorization/settings, explicit
+  scrobbling configuration and separate Crew account/progress controls.
+  Account credentials are not bundled. Kodi 21.x Shield runtime validation
+  remains pending.
+- Documented installation through the Mile High Nights Kodi repository
+  hosted by the project on GitHub.
+
+December 20, 2026 — 0.4.1: explicit progress refresh/sync controls, placeholder-row status and remote navigation repair. Original Estuary and asset/font notices retained.

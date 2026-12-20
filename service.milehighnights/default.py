@@ -1,4 +1,4 @@
-"""Explicit settings action; never authorize or scrobble by itself.
+"""Explicit settings/progress actions; never authorize or scrobble by itself.
 
 SPDX-License-Identifier: GPL-3.0-only
 """
@@ -56,8 +56,16 @@ def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     options = parse_qs('&'.join(str(value).lstrip('?') for value in arguments))
     notify = lambda message: xbmcgui.Dialog().notification('Mile High Nights', message, time=7000)
-    if options.get('action', [''])[0] != 'configure_scrobbling':
-        notify('Use the Trakt scrobbling button in Mile High Nights settings.')
+    action = options.get('action', [''])[0]
+    if action == 'refresh_progress':
+        from crew_progress import refresh_progress
+        refresh_progress(xbmcgui.Window(10000))
+        return True
+    if action == 'sync_progress':
+        from progress_ui import run_sync_progress
+        return run_sync_progress()
+    if action != 'configure_scrobbling':
+        notify('Use the progress or Trakt buttons in Mile High Nights settings.')
         return False
     enabled = lambda ident: xbmc.getCondVisibility('System.HasAddon(' + ident + ')')
     return configure_scrobbling(xbmcaddon.Addon, enabled, notify)
