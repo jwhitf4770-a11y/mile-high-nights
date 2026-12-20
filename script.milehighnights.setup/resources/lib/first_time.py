@@ -34,6 +34,10 @@ STEPS = (
          "Real-Debrid is a paid service that provides the streams. You need an active account at real-debrid.com. "
          "The next screen shows an address and a code. Open the address on your phone or computer and enter the code.",
          "Did Real-Debrid say it is authorized?"),
+    Step("providers", "Install Seren providers",
+         "Seren needs a provider package to find streams. This installs the official a4kOfficial package "
+         "from its GitHub page, and it works with Real-Debrid. Kodi will show a short prompt to confirm: choose Install, then OK.",
+         "Did Seren say the providers were installed?"),
     Step("scrobbling", "Choose one Trakt scrobbler",
          "This sets the official Trakt add-on to record what you watch and turns off Seren's duplicate, "
          "so nothing is counted twice. It is applied for you.",
@@ -45,7 +49,7 @@ STEPS = (
 BY_KEY = {step.key: step for step in STEPS}
 
 # Steps the user may skip, for example if they only want Trakt for now.
-SKIPPABLE = {"trakt", "trakt_seren", "realdebrid", "scrobbling"}
+SKIPPABLE = {"trakt", "trakt_seren", "realdebrid", "providers", "scrobbling"}
 AUTOMATIC = {"install", "scrobbling", "skin"}
 
 

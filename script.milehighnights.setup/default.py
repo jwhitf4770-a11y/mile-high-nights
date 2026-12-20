@@ -165,7 +165,7 @@ def show_setup_result(report, controller, backend, dialog):
     return False
 
 
-def launch_account_action(backend, dialog, requirements, message, command, confirm=False, quiet=False):
+def launch_account_action(backend, dialog, requirements, message, command, confirm=False, quiet=False, fill_text=None):
     for requirement in requirements:
         addon = backend.addon(requirement.addonid)
         if not addon or not addon.get("enabled"):
@@ -180,6 +180,13 @@ def launch_account_action(backend, dialog, requirements, message, command, confi
             return False
     elif not quiet:
         dialog.ok(TITLE, message)
+    if fill_text:
+        # Seren asks for the package address in its own keyboard; type it in for the user.
+        xbmc.executebuiltin(command)
+        if not fill_keyboard(backend, fill_text):
+            dialog.ok(TITLE, "Seren's address box did not open. In Seren open Tools, Provider Tools, Manage Provider Packages, "
+                      "Install Package, Web Location, then enter: " + fill_text)
+        return True
     # RunScript is asynchronous. Exit instead of covering the add-on's dialogs.
     xbmc.executebuiltin(command, True)
     return True
@@ -202,10 +209,27 @@ def open_settings(backend, dialog):
     return False
 
 
+PROVIDER_PACKAGE_URL = "https://github.com/a4k-openproject/a4kOfficial/zipball/master"
+PROVIDER_INSTALL_COMMAND = "RunPlugin(plugin://plugin.video.seren/?action=installProviders&action_args=1)"
+
+
+def fill_keyboard(backend, text, limit=20):
+    """Type text into the on-screen keyboard that Seren opens, then confirm it."""
+    start = backend.monotonic()
+    while not backend.abort_requested() and backend.monotonic() - start < limit:
+        if xbmc.getCondVisibility("Window.IsActive(virtualkeyboard)"):
+            backend.wait_for_abort(1)
+            backend.rpc("Input.SendText", {"text": text, "done": True})
+            return True
+        backend.wait_for_abort(0.5)
+    return False
+
+
 FIRST_TIME_ACCOUNT_ACTIONS = {
     "trakt": ((TRAKT,), "RunScript(script.trakt,action=auth_info)"),
     "trakt_seren": ((SEREN,), "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)"),
     "realdebrid": ((COMPANION, SEREN), "RunScript(service.milehighnights,action=authorize_realdebrid)"),
+    "providers": ((SEREN,), PROVIDER_INSTALL_COMMAND),
     "scrobbling": ((COMPANION, TRAKT, SEREN), "RunScript(service.milehighnights,action=configure_scrobbling)"),
 }
 
@@ -288,7 +312,8 @@ def first_time(backend, controller, dialog, store, auto=False):
         if not automatic:
             dialog.ok(TITLE, header)
         state.start_pending(step.key)
-        if not launch_account_action(backend, dialog, requirements, header, command, quiet=True):
+        if not launch_account_action(backend, dialog, requirements, header, command, quiet=True,
+                                     fill_text=PROVIDER_PACKAGE_URL if step.key == "providers" else None):
             state.clear_pending()
             return False
         if not wait_for_native_windows(backend):
@@ -330,7 +355,7 @@ def main():
                "Connect Trakt: official add-on", "Connect Trakt: Seren",
                "Connect Real-Debrid: Seren", "Configure official Trakt scrobbling",
                "Activate Mile High Nights skin", "Check for add-on updates",
-               "Open add-on settings", "Check skin files", "Seren Provider tools", "Reset first-time setup", "Exit"]
+               "Open add-on settings", "Check skin files", "Install Seren providers (a4kOfficial)", "Reset first-time setup", "Exit"]
     resume = "Finish the add-on's prompts, then reopen Mile High Nights Setup. Account authorization is not verified by this wizard."
     if not backend.native_dialog_open() and auto_first_time(backend, controller, dialog):
         return
@@ -376,8 +401,8 @@ def main():
                 dialog.textviewer("Mile High Nights — Skin file check", backend.skin_files_report())
             elif selected == 11:
                 if launch_account_action(backend, dialog, (SEREN,),
-                        "Open Seren's Provider tools. Configure providers there; this wizard does not supply or install provider packages.",
-                        "ActivateWindow(videos,plugin://plugin.video.seren/?action=providerTools,return)"):
+                        "Install the official a4kOfficial provider package into Seren from its GitHub page? Seren will show an install prompt: choose Install, then OK.",
+                        PROVIDER_INSTALL_COMMAND, confirm=True, fill_text=PROVIDER_PACKAGE_URL):
                     return
             elif selected == 12:
                 if dialog.yesno(TITLE, "Start first-time setup over? This only clears the wizard's saved progress. Your add-ons and accounts are not changed."):

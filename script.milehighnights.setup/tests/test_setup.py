@@ -519,20 +519,31 @@ class NativeUiTests(unittest.TestCase):
         self.assertFalse(self.module.open_settings(Backend(), self.dialog))
         self.xbmc.executebuiltin.assert_not_called()
 
-    def test_provider_tools_opens_native_directory_without_installing_a_package(self):
+    def test_provider_install_confirms_then_types_the_a4k_address_into_seren(self):
         backend = Backend()
         controller = Mock()
         self.dialog.select.return_value = 11
+        typed = []
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
+                patch.object(self.module, "fill_keyboard", side_effect=lambda b, text, limit=20: typed.append(text) or True), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
-        self.dialog.select.assert_called_once()
-        self.assertIn("does not supply or install provider packages", self.dialog.ok.call_args.args[1])
+        self.assertIn("a4kOfficial", self.dialog.yesno.call_args.args[1])
         self.xbmc.executebuiltin.assert_called_once_with(
-            "ActivateWindow(videos,plugin://plugin.video.seren/?action=providerTools,return)", True)
+            "RunPlugin(plugin://plugin.video.seren/?action=installProviders&action_args=1)")
+        self.assertEqual(typed, ["https://github.com/a4k-openproject/a4kOfficial/zipball/master"])
         self.assertEqual(backend.installs, [])
         controller.run.assert_not_called()
+
+    def test_provider_install_declined_does_nothing(self):
+        backend = Backend()
+        self.dialog.select.side_effect = [11, 13]
+        self.dialog.yesno.return_value = False
+        with patch.object(self.module, "KodiBackend", return_value=backend), \
+                patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
+            self.module.main()
+        self.xbmc.executebuiltin.assert_not_called()
 
     def test_provider_tools_requires_seren_before_opening_its_directory(self):
         backend = Backend()
@@ -688,6 +699,10 @@ class FirstTimeTests(unittest.TestCase):
         self.controller = Mock()
         self.controller.run.return_value = Report("ready", "Ready")
         self.controller.activate_skin.return_value = Report("skin_active", "Active")
+        self.typed = []
+        patcher = patch.object(self.module, "fill_keyboard", side_effect=lambda backend, text, limit=20: self.typed.append(text) or True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def run_flow(self, store, auto=False):
         return self.module.first_time(self.backend, self.controller, self.dialog, store, auto=auto)
@@ -702,25 +717,27 @@ class FirstTimeTests(unittest.TestCase):
         self.assertIn("Start now?", self.dialog.yesno.call_args.args[1])
         self.controller.run.assert_called_once()
         self.assertEqual(self.commands(), ["RunScript(script.trakt,action=auth_info)"])
-        self.assertIn("Step 2 of 6", self.dialog.ok.call_args.args[1])
+        self.assertIn("Step 2 of 7", self.dialog.ok.call_args.args[1])
         self.assertIn("trakt.tv", self.dialog.ok.call_args.args[1])
 
     def test_each_login_step_waits_then_asks_once_and_moves_straight_to_the_next(self):
         store = MemoryStore({"done": ["install"]})
-        self.dialog.select.side_effect = [0, 0, 0, -1]  # trakt ok, seren ok, real-debrid ok, exit at skin? (skin is automatic)
+        self.dialog.select.side_effect = [0, 0, 0, 0, -1]  # trakt, seren, real-debrid, providers ok
         self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
         self.assertTrue(self.run_flow(store))
         self.assertEqual(self.commands(), [
             "RunScript(script.trakt,action=auth_info)",
             "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)",
             "RunScript(service.milehighnights,action=authorize_realdebrid)",
+            "RunPlugin(plugin://plugin.video.seren/?action=installProviders&action_args=1)",
             "RunScript(service.milehighnights,action=configure_scrobbling)",
         ])
-        self.assertEqual(store.data["done"], ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling"])
-        self.assertEqual(self.dialog.select.call_count, 3)
+        self.assertEqual(store.data["done"], ["install", "trakt", "trakt_seren", "realdebrid", "providers", "scrobbling"])
+        self.assertEqual(self.dialog.select.call_count, 4)
+        self.assertEqual(self.typed, ["https://github.com/a4k-openproject/a4kOfficial/zipball/master"])
 
     def test_scrobbling_is_applied_without_any_prompt(self):
-        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid"]})
+        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "providers"]})
         self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
         self.assertTrue(self.run_flow(store))
         self.assertEqual(self.commands(), ["RunScript(service.milehighnights,action=configure_scrobbling)"])
@@ -737,7 +754,7 @@ class FirstTimeTests(unittest.TestCase):
         store = MemoryStore({"done": ["install"]})
         self.xbmc.executebuiltin.reset_mock()
         self.controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
-        self.dialog.select.side_effect = [2, 0, 0]  # skip Trakt, then Seren and Real-Debrid work
+        self.dialog.select.side_effect = [2, 0, 0, 0]  # skip Trakt, then Seren, Real-Debrid and providers work
         self.assertTrue(self.run_flow(store))
         self.assertEqual(store.data["skipped"], ["trakt"])
         self.assertIn("realdebrid", store.data["done"])
@@ -780,7 +797,7 @@ class FirstTimeTests(unittest.TestCase):
         self.dialog.yesno.reset_mock()
         self.assertFalse(self.run_flow(store, auto=True))
         self.dialog.yesno.assert_not_called()
-        finished = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling", "skin"]})
+        finished = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "providers", "scrobbling", "skin"]})
         self.assertFalse(self.run_flow(finished, auto=True))
         self.dialog.ok.assert_not_called()
 
@@ -806,7 +823,7 @@ class FirstTimeTests(unittest.TestCase):
         self.assertEqual(self.commands(), [])
 
     def test_skin_step_completes_only_when_the_skin_is_really_active(self):
-        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling"]})
+        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "providers", "scrobbling"]})
         self.backend.active_skin = lambda: "skin.whitfieldcinema"
         self.assertTrue(self.run_flow(store))
         self.assertIn("skin", store.data["done"])
