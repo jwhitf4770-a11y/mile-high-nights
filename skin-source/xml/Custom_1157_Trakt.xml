@@ -4,13 +4,7 @@
   <backgroundcolor>background</backgroundcolor>
   <previouswindow>1156</previouswindow>
   <controls>
-    <control type="image">
-      <left>0</left>
-      <top>0</top>
-      <width>1920</width>
-      <height>1080</height>
-      <texture colordiffuse="background">colors/white.png</texture>
-    </control>
+    <include>MHNStadiumBackground</include>
     <control type="image">
       <left>60</left>
       <top>51</top>
@@ -25,6 +19,7 @@
       <height>65</height>
       <font>font45</font>
       <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>TRAKT</label>
     </control>
@@ -35,6 +30,7 @@
       <height>60</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>Automatic watch tracking, ratings and your personal progress.</label>
     </control>
@@ -75,8 +71,8 @@
       <onright>502</onright>
       <onup>501</onup>
       <ondown>503</ondown>
-      <onclick condition="System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.thecrew)">RunScript(service.milehighnights,action=configure_scrobbling)</onclick>
-      <onclick condition="![System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onclick condition="System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.seren)">RunScript(service.milehighnights,action=configure_scrobbling)</onclick>
+      <onclick condition="![System.HasAddon(service.milehighnights) + System.HasAddon(script.trakt) + System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
     <control type="button" id="503">
       <left>60</left>
@@ -103,7 +99,7 @@
       <top>513</top>
       <width>1800</width>
       <height>64</height>
-      <label>Connect / reconnect The Crew to Trakt</label>
+      <label>Connect / reconnect Seren to Trakt</label>
       <font>font13</font>
       <textcolor>white</textcolor>
       <focusedcolor>mhn_focus_text</focusedcolor>
@@ -115,15 +111,15 @@
       <onright>504</onright>
       <onup>503</onup>
       <ondown>505</ondown>
-      <onclick condition="System.HasAddon(plugin.video.thecrew)">RunPlugin(plugin://plugin.video.thecrew/?action=authTrakt)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onclick condition="System.HasAddon(plugin.video.seren)">RunPlugin(plugin://plugin.video.seren/?action=authTrakt)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
     <control type="button" id="505">
       <left>60</left>
       <top>609</top>
       <width>1800</width>
       <height>64</height>
-      <label>The Crew Trakt and progress settings</label>
+      <label>Seren Trakt and progress settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
       <focusedcolor>mhn_focus_text</focusedcolor>
@@ -135,8 +131,8 @@
       <onright>505</onright>
       <onup>504</onup>
       <ondown>507</ondown>
-      <onclick condition="System.HasAddon(plugin.video.thecrew)">RunPlugin(plugin://plugin.video.thecrew/?action=openSettings&amp;query=5.0)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
     <control type="button" id="507">
       <left>60</left>
@@ -204,6 +200,7 @@
       <height>78</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <label>$VAR[MHNProgressPanelStatus]</label>
     </control>
     <control type="label">
@@ -213,6 +210,7 @@
       <height>60</height>
       <font>font13</font>
       <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>Use Trakt scrobbling switches playback tracking to the Trakt add-on.</label>
     </control>

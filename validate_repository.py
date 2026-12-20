@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse, unquote
 from zipfile import ZipFile
+import json
 import re
 import xml.etree.ElementTree as E
 
@@ -16,8 +17,6 @@ RAW = 'https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/'
 REQUIRED_IDS = {'repository.milehighnights', 'skin.whitfieldcinema'}
 COMPANION_ID = 'service.milehighnights'
 WIZARD_ID = 'script.milehighnights.setup'
-CREW_REPO_ID = 'repository.thecrew'
-CREW_REPO_SHA256 = '686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0'
 REPOSITORY_SHA256 = 'ba73b3eac61c41c69dc98e912c8182dc2d24f7d4bb62b6d7f6b2bbcc3c5dc291'
 
 
@@ -51,16 +50,22 @@ class Links(HTMLParser):
 
 
 def validate():
+    setup_config = json.loads((ROOT / 'setup-release.json').read_text(encoding='utf-8'))
+    upstream_list = setup_config.get('upstreams')
+    if upstream_list is None:
+        upstream_list = [setup_config['upstream']]
+    upstreams = {spec['id']: spec for spec in upstream_list}
+    require(len(upstreams) == len(upstream_list) and upstreams, 'Duplicate or missing upstream pins')
     checksum(ROOT / 'addons.xml')
     index = E.parse(ROOT / 'addons.xml').getroot()
     require(index.tag == 'addons', 'Unexpected index root')
     entries = index.findall('addon')
     indexed = {entry.get('id'): entry for entry in entries}
     require(len(entries) == len(indexed), 'Duplicate add-on IDs')
-    require(REQUIRED_IDS <= set(indexed) <= REQUIRED_IDS | {COMPANION_ID, WIZARD_ID, CREW_REPO_ID},
+    require(REQUIRED_IDS <= set(indexed) <= REQUIRED_IDS | {COMPANION_ID, WIZARD_ID} | set(upstreams),
             'Unexpected add-on IDs')
-    require((WIZARD_ID in indexed) == (CREW_REPO_ID in indexed),
-            'Setup wizard and its upstream repository must be published together')
+    require((WIZARD_ID in indexed) == set(upstreams).issubset(indexed),
+            'Setup wizard and all its upstream repositories must be published together')
     skin_version = indexed['skin.whitfieldcinema'].get('version', '')
     require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9~+.-]*)?', skin_version) is not None,
             'Invalid skin version in index')
@@ -70,10 +75,10 @@ def validate():
         require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9~+.-]*)?', companion_version) is not None,
                 'Invalid companion version in index')
         expected_versions[COMPANION_ID] = companion_version
-    for addon_id in (WIZARD_ID, CREW_REPO_ID):
+    for addon_id in (WIZARD_ID, *upstreams):
         if addon_id in indexed:
             version = indexed[addon_id].get('version', '')
-            require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', version) is not None,
+            require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9~+.-]*)?', version) is not None,
                     'Invalid setup package version: ' + addon_id)
             expected_versions[addon_id] = version
     companion_required = indexed['skin.whitfieldcinema'].find("requires/import[@addon='service.milehighnights']")
@@ -116,7 +121,9 @@ def validate():
                     require(extension is not None and extension.get('library') == library,
                             'Companion entry point missing: ' + point)
                 for relative in ['LICENSE.txt', 'COPYING-GPL-3.0.txt', 'README.md', 'service.py',
-                                 'default.py', 'mhn_ratings.py', 'crew_ratings.py', 'tests/test_companion.py']:
+                                 'default.py', 'mhn_ratings.py', 'seren_actions.py',
+                                 'seren_progress.py', 'progress_ui.py',
+                                 'tests/test_companion.py', 'tests/test_progress.py']:
                     require(f'{addon_id}/{relative}' in names, f'Companion source/license missing: {relative}')
             elif addon_id == WIZARD_ID:
                 require(internal.get('name') == 'Mile High Nights Setup Wizard', 'Unexpected wizard name')
@@ -131,9 +138,13 @@ def validate():
                     require(f'{addon_id}/{relative}' in names, f'Wizard source/license missing: {relative}')
                 require(any(name.startswith(addon_id + '/tests/test_') for name in names),
                         'Wizard regression tests missing')
-            elif addon_id == CREW_REPO_ID:
-                require(version == '0.3.8' and package_hashes[addon_id] == CREW_REPO_SHA256,
-                        'Upstream Crew repository ZIP must remain byte-for-byte unchanged')
+            elif addon_id in upstreams:
+                spec = upstreams[addon_id]
+                require(version == spec['version'] and package_hashes[addon_id] == spec['sha256']
+                        and package.stat().st_size == spec['bytes'],
+                        'Upstream repository ZIP must remain byte-for-byte unchanged: ' + addon_id)
+                require(sha256(archive.read(f'{addon_id}/addon.xml')).hexdigest() == spec['manifest_sha256'],
+                        'Upstream manifest differs from pinned source: ' + addon_id)
 
     repo = indexed['repository.milehighnights']
     directory = repo.find("extension[@point='xbmc.addon.repository']/dir")

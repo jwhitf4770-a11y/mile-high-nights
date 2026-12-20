@@ -67,7 +67,8 @@ def read_skin(package_bytes):
 def read_companion(package_bytes):
     return read_package(package_bytes, COMPANION_ID, 'Mile High Nights Companion', [
         'LICENSE.txt', 'COPYING-GPL-3.0.txt', 'README.md', 'service.py',
-        'default.py', 'mhn_ratings.py', 'crew_ratings.py', 'tests/test_companion.py'])
+        'default.py', 'mhn_ratings.py', 'seren_actions.py', 'seren_progress.py',
+        'progress_ui.py', 'tests/test_companion.py', 'tests/test_progress.py'])
 
 
 def addon_directory_page(addon_id, current_package):

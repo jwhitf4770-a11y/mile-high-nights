@@ -1,133 +1,114 @@
-# Integration notes — Mile High Nights 0.4.1
+# Mile High Nights 0.5.0 integration
 
 ## Scope
 
-Kodi GUI engine 5.17.0 minimum; 16:9 layout for Kodi 21.x. The skin opens existing The Crew and ResolveURL installations. Required dependencies are official `script.trakt` version 3.9.0 or later and `service.milehighnights` version 1.1.0 or later. The companion provides selected-title Trakt ratings and an explicit scrobbling setup action. No account credentials are bundled or migrated. Skin authorization actions are button-only; the official Trakt service can independently show its first-run authorization prompt.
+The skin is based on Estuary at Kodi tag `21.3-Omega`, commit
+`a3a448d26b8d560a65655dab2cd122994dc4e146`. It keeps the
+`skin.whitfieldcinema` add-on ID and targets Kodi 21.x. The current Android stable
+download was verified as Kodi 21.3. No connected Shield or running Kodi instance
+was available for native rendering/playback tests.
 
-## Brand and upgrade identity
+This release changes the primary movie/TV provider from Crew to **Seren** and the
+sports entry to **Sport HD**, as requested. Historical packages remain intact;
+legacy installed add-ons and their account data are not uninstalled or migrated.
 
-Display name: **Mile High Nights**. Version: **0.4.1**. Package: `skin.whitfieldcinema-0.4.1.zip`. Setup guide: `Mile_High_Nights_Setup.md`.
+## Seren source contract
 
-The add-on ID remains `skin.whitfieldcinema` for upgrade compatibility. Version 0.4.0 added selected-title details on Home, Movies, and TV; selected episode descriptions; named Trakt community ratings; and official Trakt scrobbling setup. Movies' unfinished-title access moves to a header shortcut. The Crew provider routes and TV row order are retained. Version 0.4.1 adds Home refresh and explicit Trakt progress-sync actions plus placeholder handling. The target remains Kodi 21.x. Skin rendering and a populated native All my shows list have been confirmed by the user; the repair awaits an on-device check.
+Pinned source: `klass-723/plugin.video.seren` commit
+`d546acd9ebb323981b5c3170a289db1cc589889c` (release 3.0.81).
+This is the maintained Seren fork credited to Nixgates, bbviking and klass-723,
+not Prism and not the older original Seren 3.0.1 build. The maintainer documents
+Trakt progress/pagination and Real-Debrid fixes. This is source-level evidence,
+not a claim that all playback services were tested here.
 
-| Palette role | RGB hex |
-| --- | --- |
-| Orange | `FB4F14` |
-| Navy | `002244` |
-| Dark navy | `061425` |
-| White | `FFFFFF` |
-| Muted text | `B8C9DA` |
+Movie and TV content routes are read from the pinned router/menu source. Trakt
+trending remains the Movies focus. My Shows uses recently watched series,
+My Progress uses Next Up, and TV trending appears lower. All my shows opens
+Seren's full personal TV menu. Home joins unfinished episodes and unfinished
+movies; it does not promise a single chronological ordering across both feeds.
+Search opens Seren's native movie or show search.
 
-Active navigation uses an orange background with navy text. Progress bars and card outlines use orange. The settings title is `MILE HIGH NIGHTS SETTINGS`; the account-panel return label is `Back to settings`.
+Seren publishes item information, artwork, unique IDs, resume data and named
+ratings through Kodi's ListItem API. The companion reads `Rating(trakt)` and
+`Votes(trakt)` directly. It no longer imports Crew functions, does IMDb lookups,
+opens SQLite provider databases, or maintains an independent ratings HTTP cache.
+A named episode rating is labeled Trakt episode. Missing scores remain missing.
+Watched checkmarks depend on positive provider play count, not resume percentage.
 
-The editable home title uses `Skin.String(mhn.title)`, so the selected Mile High Nights name becomes the default even when an earlier build stored a custom `wc.title`. The add-on ID is retained. The default wordmark renders MILE HIGH in white and NIGHTS in orange.
+Explicit sync opens Seren's native `forceTraktSync` chooser. The companion says
+that the chooser opened; Seren owns synchronization and reports its own result.
+The separate home refresh action changes the four widget reload properties.
+The skin never sends watch history to Trakt just because an item was highlighted.
 
-The custom solid-orange focus buttons and playback icons use dark navy foregrounds. Inherited Estuary dialog/list textures have gray centers, which shade the orange; those keep white text. Focused full-strip list labels use white for selected text to avoid orange lettering on orange fill.
+Real-Debrid authorization is native Seren `authRealDebrid`. The explicit helper
+first enables `realdebrid.enabled`, which Seren's auth action alone does not do.
+The helper never reads or copies a token. Seren Trakt authorization uses
+`authTrakt`; the official Trakt add-on has its own device-code authorization.
 
-## Layout and source routes
+The user's explicit scrobbling setup action enables movie/episode tracking and
+plugin playback in the official Trakt add-on and disables Seren's remote
+`trakt.scrobbling` setting. Seren still maintains its local watched/bookmark
+metadata and exposes `script.trakt.ids` for external scrobbling. Account
+connection and end-to-end watched-state synchronization remain on-device checks.
 
-Prefix the following queries with `plugin://plugin.video.thecrew/`.
+## Sports and custom add-ons
 
-| Feature | Query |
-| --- | --- |
-| Trending movies from Trakt | `?action=movies&url=trending` |
-| Trending TV from Trakt | `?action=tvshows&url=trending` |
-| My Shows | `?action=progress_shows` |
-| My Progress / Next Episode | `?action=progress_next_episodes` |
-| Unfinished episodes | `?action=progress_in_progress_episodes` |
-| Unfinished movies | `?action=movieProgress` |
-| Movie watchlist | `?action=movies&url=traktwatchlist` |
-| TV watchlist | `?action=tvshows&url=traktwatchlist` |
-| All sports | `?action=bluehat` |
-| NFL | `?action=nfl` |
-| UFC | `?action=ufc` |
-| MLB | `?action=mlb` |
+Sport HD is installed from the maintainer's Bugatsinho repository. The live
+catalog identifies the current add-on as `plugin.video.sporthdme` version 0.1.92.
+Its own menu supplies available categories and listings; the skin does not add
+streams, guarantee a game is carried, or invent unsupported league paths.
 
-Movies window 1159 uses a selected-movie details area above its single Trakt trending row. The poster is 220 × 330 at y=220; the selected title, year, and synopsis come from `Container(6100).ListItem`. The header actions are Home, All trending, Movie watchlist, Continue watching, and Settings. Continue watching opens `plugin://plugin.video.thecrew/?action=movieProgress`. The previous Movies resume row, container 6200, has been removed.
+The Custom shortcut uses Kodi 21.3's native
+`Skin.SetAddon(mhn.customaddon,xbmc.addon.video)` picker. The display label uses
+`System.AddonTitle(Skin.String(mhn.customaddon))`, and the chosen add-on opens with
+`RunAddon`. The skin provides Choose/Clear controls and leaves Kodi's normal
+add-on manager available.
 
-Home retains the Next episode row (5100) and the combined unfinished episodes/movies row (5200). Its details area follows the selected item in these rows and displays a poster, title, and synopsis. Loading, empty-feed, and missing-plot fallbacks cover unavailable provider metadata.
+## Portrait, search, watched and exit controls
 
-TV window 1160 remains ordered My Shows (7100), My Progress / Next Episode (7200), Trending on Trakt (7300). A details panel beside the rows follows the focused container. Shows display their poster, title, year, and show plot; episodes use the show poster/name plus season, episode number, episode title, and the episode item's `ListItem.Plot`. An absent episode plot produces an episode-specific fallback, without substituting the show synopsis. Long descriptions scroll. Sports still exposes NFL, UFC, and MLB.
+The bundled portrait is the supplied 1672×941 PNG, SHA-256
+`b76d96e36cff6480196abd379c77a2d7edc5ec1e759b93d42d40eaac567ce3ff`.
+It is displayed proportionally behind a dark translucent navy overlay on seven
+custom screens. It is not a 4K source image. Selected poster and plot controls
+remain above it.
 
-The actual Crew source maps `url=trending` to `/movies/trending` or `/shows/trending` on Trakt. Do not substitute `trakttrending`: that alias is not defined in the inspected source. Current movie trending is cached for six hours and sorted by year; TV trending is cached for four hours. Source labeling is accurate but exact live Trakt ranking is not guaranteed.
+Search buttons are separate for movies and TV. Watched badges use the existing
+bundled `OverlayWatched.png` in an orange tile. Exit Kodi calls Kodi's `Quit()`
+command; it does not issue device power-down or force-stop.
 
-## Widgets and resume
+## Activation investigation
 
-Dynamic URLs explicitly include `widget=true`, which Crew recognizes on Android, and a reload parameter tied to `Window(Home).Property(widgetreload-episodes)` or `widgetreload-movies`. The provider owns the data, metadata, and selected-item action.
+The user saw the custom Home screen previously but later reported reverting to
+Estuary, including after a native Interface → Skin selection, without ever seeing
+Keep this skin. The published 0.4.1 archive had the required resolution files and
+parsed XML, and no startup/reset code was found that explained the failure.
 
-The progress display uses `ListItem.PercentPlayed` from native resume metadata. Crew writes that metadata for movies and episodes. Do not use the previous provider's custom WatchedProgress property.
+Kodi 21.3's `ApplicationSkinHandling.cpp` can fail before the keep-confirmation
+if the enabled skin lookup fails or the resolved Home.xml is missing. The new
+wizard's **Check skin files** inspects installed metadata and paths. The
+configured skin setting is not independently proof of successful rendering.
+No missing-confirmation diagnosis or activation success is fabricated.
 
-Crew's movie progress list uses its local Trakt progress database; unfinished episodes use Trakt playback entries. The selected tracking service must be Trakt. The Home **Refresh progress** action changes all four provider refresh properties directly. The separate **Sync progress from Trakt** action requests fresh data using the installed Crew module. Neither action changes account settings or calls a fake library scan. **Reload skin** remains an interface reload only. Multiple content elements join Home's episode and movie rows without implying a cross-source chronological sort.
+## Reproducible packaging
 
-## Trakt community ratings
+`build_progress_release.py` applies `skin-source/` text overrides and explicitly
+pinned `skin-assets/` files to the immutable 0.4.0 baseline ZIP. The baseline is
+only the retained Estuary source/assets base, not the installed release target.
+Each new archive includes full source and original notices. A versioned published
+archive cannot be overwritten with different bytes.
 
-The required `service.milehighnights` companion retrieves named Trakt community ratings through The Crew's existing functions for the selected item. It performs conditional network lookups for validated IMDb identifiers and caches successful results for six hours, with a five-minute negative cache and a short focus debounce. Metadata without a usable identifier or response has an unavailable state. No generic provider rating is labeled as Trakt, and no account credentials are included in the package.
+`build_setup_release.py` packages the wizard and checks the unmodified upstream
+repository bootstraps listed in `setup-release.json`. The feed retires Crew's
+repository as a current dependency, while its earlier ZIP remains archived.
+The bootstrap for Mile High Nights remains version 1.0.0, with the original hash
+and Kodi 21.x repository range.
 
-For current Crew episode items, the fallback lookup uses the show's IMDb identifier and labels the result `Trakt show`; it does not describe that score as the episode's rating. A provider-supplied `ListItem.Rating(trakt)` on an episode is separately labeled `Trakt episode`. While fetching, the helper shows a loading message; failures use `Trakt rating unavailable` or `Trakt show rating unavailable`. Movie, show, and episode description availability still depends on The Crew's item metadata.
+## Primary references
 
-## Exposed account controls
-
-| Control | Action |
-| --- | --- |
-| Open Trakt panel | `ActivateWindow(1157)` |
-| Refresh progress / Refresh home rows | `RunScript(service.milehighnights,action=refresh_progress)` |
-| Sync progress from Trakt | `RunScript(service.milehighnights,action=sync_progress)` |
-| Connect / reconnect Trakt add-on | `RunScript(script.trakt,action=auth_info)` |
-| Use Trakt add-on for scrobbling | `RunScript(service.milehighnights,action=configure_scrobbling)` |
-| Trakt add-on settings | `Addon.OpenSettings(script.trakt)` |
-| Connect / reconnect The Crew to Trakt | `RunPlugin(plugin://plugin.video.thecrew/?action=authTrakt)` |
-| The Crew Trakt and progress settings | `RunPlugin(plugin://plugin.video.thecrew/?action=openSettings&query=5.0)` |
-| Back to settings | `ActivateWindow(1156)` |
-| Open Real-Debrid panel | `ActivateWindow(1158)` |
-| Connect / reconnect Real-Debrid | `RunPlugin(plugin://script.module.resolveurl/?mode=auth_rd)` |
-| Advanced ResolveURL settings | `RunPlugin(plugin://plugin.video.thecrew/?action=urlResolver)` |
-| Debrid account information | `RunPlugin(plugin://plugin.video.thecrew/?action=debridAccountManager)` |
-
-The Trakt category index is verified in Crew's settings definition and its authorization return path. ResolveURL generates categories from its resolver list, so no fixed Real-Debrid tab index is assumed. Crew's `urlResolver` invokes ResolveURL's settings generation and display function. Its native Real-Debrid authorization entry uses the exact `mode=auth_rd` URL shown above.
-
-Account panels and settings are reachable from Home and MILE HIGH NIGHTS SETTINGS. The Trakt panel retains official authorization, scrobbling setup, official settings, Crew authorization and Crew settings, and adds row refresh and explicit progress sync above Back to settings. Skin authorization actions are only on buttons, not window load or focus. Official `script.trakt` can request authorization when its service starts without a saved authorization. Account credentials remain in the relevant add-ons.
-
-The explicit companion setup action applies the following settings; it does not execute on installation, service startup, or focus:
-
-| Add-on | Setting | Value |
-| --- | --- | --- |
-| `script.trakt` | `scrobble_movie` | `true` |
-| `script.trakt` | `scrobble_episode` | `true` |
-| `script.trakt` | `ExcludeHTTP` | `false` |
-| `script.trakt` | `ExcludePlugin` | `false` |
-| `script.trakt` | `ExcludeScript` | `false` |
-| `plugin.video.thecrew` | `tracker.service` | `0` (Trakt) |
-| `plugin.video.thecrew` | `trakt.scrobble` | `false` |
-
-This configures the official Trakt add-on as the scrobbler while retaining Crew authorization for lists/progress. Crew module 3.2.29 also has its own `trakt_official_status` guard that can skip Crew scrobble calls when the official add-on is authorized and configured for the media type; the explicit setup does not rely on that guard alone. End-to-end behavior still needs a Shield test.
-
-The official authorization action is verified in `resources/settings.xml` and handled by its service through `auth_info`. Do not substitute a bare `RunScript(script.trakt)` as a settings shortcut: its default action is library synchronization.
-
-## Distribution and installation
-
-Project: https://github.com/jwhitf4770-a11y/mile-high-nights
-
-Add `https://jwhitf4770-a11y.github.io/mile-high-nights/` as a Kodi File manager source named **Mile High Nights**. Install `repository.milehighnights-1.0.0.zip` from that source through Kodi's **Install from zip file**, then choose **Install from repository → Mile High Nights Repository → Look and feel → Skin → Mile High Nights**. This bootstrap step is performed on each Shield; later updates follow that device's Kodi add-on update setting.
-
-The manual download is `skin.whitfieldcinema-0.4.1.zip`. Kodi's repository package uses the canonical ID/version filename `skin.whitfieldcinema-0.4.1.zip`. The Mile High Nights repository also supplies `service.milehighnights-1.1.0.zip`; official `script.trakt` is resolved from the official Kodi repository. Install the repository before the standalone skin ZIP so Kodi can resolve dependencies. Without the repository, install official Trakt first, then the companion ZIP, then the skin ZIP. The repository does not transfer account credentials or install The Crew/ResolveURL.
-
-## Provenance
-
-Inspected official Trakt version: 3.9.0, listed for Kodi Omega. Source checks include `addon.xml`, `resources/settings.xml`, `resources/lib/script.py`, `resources/lib/service.py`, `resources/lib/kodiUtilities.py`, and `resources/lib/traktapi.py`. The add-on declares Python 3.0.0 and runs a playback-monitoring service.
-
-Inspected distributed versions: The Crew plugin 3.2.2, module 3.2.29. Source files: crew.py, navigator.py, progress.py, movies.py, tvshows.py, control.py, crewruntime.py, trakt.py, settings.xml, debrid_manager.py, and lists.py. ResolveURL 5.1.215 was inspected at commit `bdce66db779e99d1d66916a573d09130e38f0018`.
-
-- https://github.com/thecrewwh/zips/blob/master/matrix/_zip/plugin.video.thecrew/plugin.video.thecrew-3.2.2.zip
-- https://github.com/thecrewwh/zips/blob/master/matrix/_zip/script.module.thecrew/script.module.thecrew-3.2.29.zip
-- https://github.com/Gujal00/ResolveURL/blob/bdce66db779e99d1d66916a573d09130e38f0018/script.module.resolveurl/lib/default.py
-- https://github.com/Gujal00/ResolveURL/blob/bdce66db779e99d1d66916a573d09130e38f0018/script.module.resolveurl/lib/resolveurl/plugins/realdebrid.py
-- https://github.com/Gujal00/ResolveURL/blob/bdce66db779e99d1d66916a573d09130e38f0018/script.module.resolveurl/lib/resolveurl/__init__.py
-- https://kodi.wiki/view/Dynamic_List_Content
-- https://kodi.tv/addons/omega/script.trakt/
-- https://github.com/razzeee/script.trakt/blob/main/addon.xml
-- https://github.com/razzeee/script.trakt/blob/main/resources/settings.xml
-- https://github.com/razzeee/script.trakt/blob/main/resources/lib/script.py
-- https://github.com/razzeee/script.trakt/blob/main/resources/lib/service.py
-- https://github.com/razzeee/script.trakt/blob/main/resources/lib/kodiUtilities.py
-
-Source verification is distinct from runtime testing. No account or playback requests were executed during development. The user has confirmed the native series list; new progress actions need an on-device check.
+- [Seren source](https://github.com/klass-723/plugin.video.seren/tree/d546acd9ebb323981b5c3170a289db1cc589889c)
+- [Seren install guide](https://github.com/klass-723/plugin.video.seren/blob/d546acd9ebb323981b5c3170a289db1cc589889c/INSTALL.md)
+- [Seren maintained repository](https://klass-723.github.io/packages/)
+- [Sport HD repository source](https://github.com/bugatsinho/bugatsinho.github.io/tree/b10548439ace7929573e33a9ff3b3217d15acd0a)
+- [Official Trakt service](https://github.com/razzeee/script.trakt)
+- [Kodi Android download](https://kodi.tv/download/android/)
+- [Kodi 21.3 source](https://github.com/xbmc/xbmc/tree/21.3-Omega)

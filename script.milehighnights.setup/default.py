@@ -9,7 +9,7 @@ import xbmc
 import xbmcgui
 
 from resources.lib.setup_core import (
-    COMPANION, CREW, RESOLVEURL, TRAKT, SetupController, UPDATE_MODES,
+    COMPANION, SEREN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
 )
 
 TITLE = "Mile High Nights Setup"
@@ -72,6 +72,12 @@ class KodiBackend:
     def update_mode(self):
         return self.rpc("Settings.GetSettingValue", {"setting": "general.addonupdates"})["value"]
 
+    def skin_files_report(self):
+        import xbmcaddon
+        import xbmcvfs
+        from resources.lib.skin_diagnostics import skin_file_report
+        return skin_file_report(self, xbmcaddon.Addon, xbmcvfs)
+
     def abort_requested(self):
         return self.monitor.abortRequested()
 
@@ -117,11 +123,21 @@ def open_updates(backend):
 
 
 def activate(controller, dialog):
-    if dialog.yesno(TITLE, "Select Mile High Nights? Kodi will show its own Keep this skin prompt. Choose Yes before the countdown ends."):
+    if dialog.yesno(TITLE, "Select Mile High Nights? If Kodi loads the skin and asks whether to keep it, choose Yes."):
         report = controller.activate_skin()
         if report.code in ("cancelled", "native_dialog_active"):
             return True
+        if report.code in ("skin_reverted", "skin_change_failed"):
+            if dialog.yesno(TITLE, "%s\n\nOpen Kodi's Interface > Skin settings now?" % report.message):
+                # Kodi 21.3 names this window interfacesettings and the section's
+                # skin-selection category skin. Hand off without another modal.
+                xbmc.executebuiltin("ActivateWindow(interfacesettings,skin)")
+                return True
+            return False
         dialog.ok(TITLE, report.message)
+        if report.code == "skin_active":
+            xbmc.executebuiltin("ActivateWindow(home)")
+            return True
     return False
 
 
@@ -154,6 +170,10 @@ def launch_account_action(backend, dialog, requirements, message, command, confi
         if not addon or not addon.get("enabled"):
             dialog.ok(TITLE, "%s must be installed and enabled. Run Start / Repair first." % requirement.name)
             return False
+        if not version_at_least(addon.get("version"), requirement.minimum):
+            dialog.ok(TITLE, "%s %s or newer is required for this action. Run Start / Repair first." %
+                      (requirement.name, requirement.minimum))
+            return False
     if confirm:
         if not dialog.yesno(TITLE, message):
             return False
@@ -165,13 +185,13 @@ def launch_account_action(backend, dialog, requirements, message, command, confi
 
 
 def open_settings(backend, dialog):
-    choices = ["Kodi add-on settings", "Trakt add-on", "The Crew", "ResolveURL", "Back"]
+    choices = ["Kodi add-on settings", "Official Trakt add-on", "Seren", "Sport HD", "Back"]
     selected = dialog.select(TITLE, choices)
     if selected == 0:
         xbmc.executebuiltin("ActivateWindow(systemsettings,addons)")
         return True
     if selected in (1, 2, 3):
-        requirement = (TRAKT, CREW, RESOLVEURL)[selected - 1]
+        requirement = (TRAKT, SEREN, SPORT_HD)[selected - 1]
         addon = backend.addon(requirement.addonid)
         if not addon or not addon.get("enabled"):
             dialog.ok(TITLE, "%s is not installed and enabled. Run Start / Repair first." % requirement.name)
@@ -185,17 +205,17 @@ def main():
     backend = KodiBackend()
     dialog = xbmcgui.Dialog()
     controller = SetupController(backend, KodiProgress())
-    options = ["Start / Repair setup", "Status: installed versions and active skin",
-               "Connect Trakt: official add-on", "Connect Trakt: The Crew",
-               "Connect Real-Debrid", "Configure official Trakt scrobbling",
+    options = ["Start / Repair setup", "Status: installed versions and configured skin",
+               "Connect Trakt: official add-on", "Connect Trakt: Seren",
+               "Connect Real-Debrid: Seren", "Configure official Trakt scrobbling",
                "Activate Mile High Nights skin", "Check for add-on updates",
-               "Open add-on settings", "Exit"]
+               "Open add-on settings", "Check skin files", "Seren Provider tools", "Exit"]
     resume = "Finish the add-on's prompts, then reopen Mile High Nights Setup. Account authorization is not verified by this wizard."
     while not backend.abort_requested():
         if backend.native_dialog_open():
             return
         selected = dialog.select(TITLE, options)
-        if selected in (-1, 9):
+        if selected in (-1, 11):
             return
         try:
             if selected == 0:
@@ -208,11 +228,11 @@ def main():
                 actions = {
                     2: ((TRAKT,), "The official Trakt add-on will open its authorization. " + resume,
                         "RunScript(script.trakt,action=auth_info)", False),
-                    3: ((CREW,), "The Crew will open its Trakt authorization. Connect the same Trakt account as the official add-on. " + resume,
-                        "RunPlugin(plugin://plugin.video.thecrew/?action=authTrakt)", False),
-                    4: ((RESOLVEURL,), "ResolveURL will open Real-Debrid authorization. " + resume,
-                        "RunPlugin(plugin://script.module.resolveurl/?mode=auth_rd)", False),
-                    5: ((COMPANION, TRAKT, CREW), "Use the official Trakt add-on for movie and episode scrobbling, including plugin playback, and turn off The Crew's duplicate scrobbling? The companion will apply these preferences. Reopen this wizard afterward.",
+                    3: ((SEREN,), "Seren will open its Trakt authorization. Connect the same Trakt account as the official add-on. " + resume,
+                        "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)", False),
+                    4: ((COMPANION, SEREN), "Enable Real-Debrid in Seren and open Seren's authorization. " + resume,
+                        "RunScript(service.milehighnights,action=authorize_realdebrid)", False),
+                    5: ((COMPANION, TRAKT, SEREN), "Use the official Trakt add-on for movie and episode scrobbling, including plugin playback, and turn off Seren's duplicate scrobbling? The companion will apply these preferences. Reopen this wizard afterward.",
                         "RunScript(service.milehighnights,action=configure_scrobbling)", True),
                 }
                 if launch_account_action(backend, dialog, *actions[selected]):
@@ -225,6 +245,13 @@ def main():
                 return
             elif selected == 8:
                 if open_settings(backend, dialog):
+                    return
+            elif selected == 9:
+                dialog.textviewer("Mile High Nights — Skin file check", backend.skin_files_report())
+            elif selected == 10:
+                if launch_account_action(backend, dialog, (SEREN,),
+                        "Open Seren's Provider tools. Configure providers there; this wizard does not supply or install provider packages.",
+                        "ActivateWindow(videos,plugin://plugin.video.seren/?action=providerTools,return)"):
                     return
         except Exception as error:
             dialog.ok(TITLE, "Kodi could not complete this action: %s. Check the Event log for details." % error)

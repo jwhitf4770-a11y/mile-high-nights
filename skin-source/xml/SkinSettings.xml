@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+  <defaultcontrol>401</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>interfacesettings</previouswindow>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="background">colors/white.png</texture>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>51</top>
+      <width>7</width>
+      <height>42</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>43</top>
+      <width>1420</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <aligny>center</aligny>
+      <label>MILE HIGH NIGHTS SETTINGS</label>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>120</top>
+      <width>1790</width>
+      <height>60</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Personalize your home screen and open your existing account settings.</label>
+    </control>
+    <control type="button" id="401">
+      <left>60</left>
+      <top>215</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Trakt settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>401</onleft>
+      <onright>401</onright>
+      <onup>408</onup>
+      <ondown>402</ondown>
+      <onclick>ActivateWindow(1157)</onclick>
+    </control>
+    <control type="button" id="402">
+      <left>60</left>
+      <top>287</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Real-Debrid settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>402</onleft>
+      <onright>402</onright>
+      <onup>401</onup>
+      <ondown>403</ondown>
+      <onclick>ActivateWindow(1158)</onclick>
+    </control>
+    <control type="button" id="403">
+      <left>60</left>
+      <top>359</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Change home-screen name</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>403</onleft>
+      <onright>403</onright>
+      <onup>402</onup>
+      <ondown>404</ondown>
+      <onclick>Skin.SetString(mhn.title)</onclick>
+    </control>
+    <control type="button" id="404">
+      <left>60</left>
+      <top>431</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Seren settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>404</onleft>
+      <onright>404</onright>
+      <onup>403</onup>
+      <ondown>409</ondown>
+      <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="409">
+      <left>60</left>
+      <top>503</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Choose custom add-on</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>409</onleft>
+      <onright>409</onright>
+      <onup>404</onup>
+      <ondown>410</ondown>
+      <onclick>Skin.SetAddon(mhn.customaddon,xbmc.addon.video)</onclick>
+    </control>
+    <control type="button" id="410">
+      <left>60</left>
+      <top>575</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Clear custom shortcut</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>410</onleft>
+      <onright>410</onright>
+      <onup>409</onup>
+      <ondown>405</ondown>
+      <onclick>Skin.Reset(mhn.customaddon)</onclick>
+    </control>
+    <control type="button" id="405">
+      <left>60</left>
+      <top>647</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Kodi settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>405</onleft>
+      <onright>405</onright>
+      <onup>410</onup>
+      <ondown>406</ondown>
+      <onclick>ActivateWindow(settings)</onclick>
+    </control>
+    <control type="button" id="406">
+      <left>60</left>
+      <top>719</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Interface · choose a skin</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>406</onleft>
+      <onright>406</onright>
+      <onup>405</onup>
+      <ondown>407</ondown>
+      <onclick>ActivateWindow(interfacesettings)</onclick>
+    </control>
+    <control type="button" id="407">
+      <left>60</left>
+      <top>791</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Reload skin</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>407</onleft>
+      <onright>407</onright>
+      <onup>406</onup>
+      <ondown>408</ondown>
+      <onclick>ReloadSkin()</onclick>
+    </control>
+    <control type="button" id="408">
+      <left>60</left>
+      <top>863</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Back to home</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>408</onleft>
+      <onright>408</onright>
+      <onup>407</onup>
+      <ondown>401</ondown>
+      <onclick>ActivateWindow(home)</onclick>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>957</top>
+      <width>1800</width>
+      <height>70</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <aligny>center</aligny>
+      <label>Trakt tracks viewing. Seren supplies your lists and manages your Real-Debrid account.</label>
+    </control>
+  </controls>
+</window>

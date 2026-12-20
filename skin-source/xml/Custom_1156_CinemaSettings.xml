@@ -4,13 +4,7 @@
   <backgroundcolor>background</backgroundcolor>
   <previouswindow>home</previouswindow>
   <controls>
-    <control type="image">
-      <left>0</left>
-      <top>0</top>
-      <width>1920</width>
-      <height>1080</height>
-      <texture colordiffuse="background">colors/white.png</texture>
-    </control>
+    <include>MHNStadiumBackground</include>
     <control type="image">
       <left>60</left>
       <top>51</top>
@@ -25,6 +19,7 @@
       <height>65</height>
       <font>font45</font>
       <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>MILE HIGH NIGHTS SETTINGS</label>
     </control>
@@ -35,12 +30,13 @@
       <height>60</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>Personalize your home screen and open your existing account settings.</label>
     </control>
     <control type="button" id="401">
       <left>60</left>
-      <top>235</top>
+      <top>215</top>
       <width>1800</width>
       <height>64</height>
       <label>Trakt settings</label>
@@ -59,7 +55,7 @@
     </control>
     <control type="button" id="402">
       <left>60</left>
-      <top>313</top>
+      <top>287</top>
       <width>1800</width>
       <height>64</height>
       <label>Real-Debrid settings</label>
@@ -78,7 +74,7 @@
     </control>
     <control type="button" id="403">
       <left>60</left>
-      <top>391</top>
+      <top>359</top>
       <width>1800</width>
       <height>64</height>
       <label>Change home-screen name</label>
@@ -97,10 +93,10 @@
     </control>
     <control type="button" id="404">
       <left>60</left>
-      <top>469</top>
+      <top>431</top>
       <width>1800</width>
       <height>64</height>
-      <label>The Crew settings</label>
+      <label>Seren settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
       <focusedcolor>mhn_focus_text</focusedcolor>
@@ -111,13 +107,51 @@
       <onleft>404</onleft>
       <onright>404</onright>
       <onup>403</onup>
+      <ondown>409</ondown>
+      <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="409">
+      <left>60</left>
+      <top>503</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Choose custom add-on</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>409</onleft>
+      <onright>409</onright>
+      <onup>404</onup>
+      <ondown>410</ondown>
+      <onclick>Skin.SetAddon(mhn.customaddon,xbmc.addon.video)</onclick>
+    </control>
+    <control type="button" id="410">
+      <left>60</left>
+      <top>575</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Clear custom shortcut</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>410</onleft>
+      <onright>410</onright>
+      <onup>409</onup>
       <ondown>405</ondown>
-      <onclick condition="System.HasAddon(plugin.video.thecrew)">Addon.OpenSettings(plugin.video.thecrew)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.thecrew)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <onclick>Skin.Reset(mhn.customaddon)</onclick>
     </control>
     <control type="button" id="405">
       <left>60</left>
-      <top>547</top>
+      <top>647</top>
       <width>1800</width>
       <height>64</height>
       <label>Kodi settings</label>
@@ -130,13 +164,13 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>405</onleft>
       <onright>405</onright>
-      <onup>404</onup>
+      <onup>410</onup>
       <ondown>406</ondown>
       <onclick>ActivateWindow(settings)</onclick>
     </control>
     <control type="button" id="406">
       <left>60</left>
-      <top>625</top>
+      <top>719</top>
       <width>1800</width>
       <height>64</height>
       <label>Interface · choose a skin</label>
@@ -155,7 +189,7 @@
     </control>
     <control type="button" id="407">
       <left>60</left>
-      <top>703</top>
+      <top>791</top>
       <width>1800</width>
       <height>64</height>
       <label>Reload skin</label>
@@ -174,7 +208,7 @@
     </control>
     <control type="button" id="408">
       <left>60</left>
-      <top>781</top>
+      <top>863</top>
       <width>1800</width>
       <height>64</height>
       <label>Back to home</label>
@@ -198,8 +232,9 @@
       <height>70</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Trakt tracks viewing. The Crew supplies your lists. Real-Debrid uses ResolveURL.</label>
+      <label>Trakt tracks viewing. Seren supplies your lists and manages your Real-Debrid account.</label>
     </control>
   </controls>
 </window>

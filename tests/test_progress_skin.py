@@ -57,7 +57,7 @@ class ScreenState:
     def __init__(self, expressions, next_items=(), continue_items=(), status=""):
         self.expressions = expressions
         self.rows = {5100: next_items, 5200: continue_items}
-        self.properties = {"MHN.Progress.CrewEmptyLabel": EMPTY_LABEL,
+        self.properties = {"MHN.Progress.EmptyLabel": EMPTY_LABEL,
                            "MHN.Progress.Status": status}
 
     def info(self, value):
@@ -197,7 +197,7 @@ class ProgressSkinTests(unittest.TestCase):
             if control.findtext("onclick") == "ReloadSkin()":
                 self.assertEqual(control.findtext("label"), "Reload skin")
         self.assertEqual(self.home.findall("onload")[0].text,
-                         "SetProperty(MHN.Progress.CrewEmptyLabel," + EMPTY_LABEL + ",home)")
+                         "SetProperty(MHN.Progress.EmptyLabel," + EMPTY_LABEL + ",home)")
         self.assertEqual(len(self.home.findall("onload")), 1)
 
     def test_status_priority_and_provider_update_contract(self):
@@ -206,9 +206,9 @@ class ProgressSkinTests(unittest.TestCase):
             self.assertTrue(self.state(status="Refreshing home rows…").evaluate(first.get("condition")))
             self.assertIn("$INFO[Window(Home).Property(MHN.Progress.Status)]", first.text)
         self.assertEqual(self.control(self.home, 5100).findtext("visible"),
-                         "System.HasAddon(plugin.video.thecrew)")
+                         "System.HasAddon(plugin.video.seren)")
         self.assertEqual(self.control(self.home, 5200).findtext("visible"),
-                         "System.HasAddon(plugin.video.thecrew)")
+                         "System.HasAddon(plugin.video.seren)")
         self.assertIn("widgetreload-episodes", ET.tostring(self.variables["WCNextEpisodes"], encoding="unicode"))
         self.assertIn("widgetreload-episodes", ET.tostring(self.variables["WCContinueEpisodes"], encoding="unicode"))
         self.assertIn("widgetreload-movies", ET.tostring(self.variables["WCContinueMovies"], encoding="unicode"))

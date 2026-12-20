@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="1158">
+  <defaultcontrol>601</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>1156</previouswindow>
+  <controls>
+    <include>MHNStadiumBackground</include>
+    <control type="image">
+      <left>60</left>
+      <top>51</top>
+      <width>7</width>
+      <height>42</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>43</top>
+      <width>1420</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>REAL-DEBRID</label>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>120</top>
+      <width>1790</width>
+      <height>60</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Your Real-Debrid account in Seren.</label>
+    </control>
+    <control type="button" id="601">
+      <left>60</left>
+      <top>280</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Connect / reconnect Real-Debrid</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>601</onleft>
+      <onright>601</onright>
+      <onup>604</onup>
+      <ondown>602</ondown>
+      <onclick condition="System.HasAddon(service.milehighnights) + System.HasAddon(plugin.video.seren)">RunScript(service.milehighnights,action=authorize_realdebrid)</onclick>
+      <onclick condition="![System.HasAddon(service.milehighnights) + System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="602">
+      <left>60</left>
+      <top>390</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Seren account settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>602</onleft>
+      <onright>602</onright>
+      <onup>601</onup>
+      <ondown>603</ondown>
+      <onclick condition="System.HasAddon(plugin.video.seren)">Addon.OpenSettings(plugin.video.seren)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="603">
+      <left>60</left>
+      <top>500</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Real-Debrid transfers</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>603</onleft>
+      <onright>603</onright>
+      <onup>602</onup>
+      <ondown>604</ondown>
+      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=realdebridTransfers",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="604">
+      <left>60</left>
+      <top>610</top>
+      <width>1800</width>
+      <height>64</height>
+      <label>Back to settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>604</onleft>
+      <onright>604</onright>
+      <onup>603</onup>
+      <ondown>601</ondown>
+      <onclick>ActivateWindow(1156)</onclick>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>815</top>
+      <width>1800</width>
+      <height>70</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Open Seren account settings to check that Real-Debrid is enabled and connected.</label>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>925</top>
+      <width>1800</width>
+      <height>70</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Account connection starts only when you select Connect / reconnect.</label>
+    </control>
+  </controls>
+</window>

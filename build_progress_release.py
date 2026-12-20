@@ -72,6 +72,20 @@ def skin_files(spec):
             raise ValueError('Only reviewed text overrides are permitted: ' + name)
         content.decode('utf-8')
         files[name] = content
+    for asset in spec.get('assets', []):
+        source = safe_relative(asset['source'])
+        target = safe_relative(asset['target'])
+        if source.parts[0] != 'skin-assets' or target.parts[:2] != ('media', 'backgrounds'):
+            raise ValueError('Unexpected skin asset location')
+        path = ROOT / str(source)
+        if path.is_symlink() or path.suffix.lower() != '.png' or target.suffix.lower() != '.png':
+            raise ValueError('Only pinned PNG background assets are supported')
+        content = path.read_bytes()
+        if len(content) != asset['bytes'] or sha256(content).hexdigest() != asset['sha256']:
+            raise ValueError('Skin background asset does not match the approved image')
+        if not content.startswith(b'\x89PNG\r\n\x1a\n'):
+            raise ValueError('Skin background is not a PNG image')
+        files[str(target)] = content
     for name, content in files.items():
         if name.endswith('.xml'):
             ET.fromstring(content)

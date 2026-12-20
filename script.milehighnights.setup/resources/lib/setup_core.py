@@ -14,14 +14,16 @@ class Requirement:
 
 
 OWN_REPOSITORY = Requirement("repository.milehighnights", "Mile High Nights Repository", "1.0.0")
-CREW_REPOSITORY = Requirement("repository.thecrew", "The Crew Repository", "0.3.8")
-CREW = Requirement("plugin.video.thecrew", "The Crew", "3.2.2")
-CREW_MODULE = Requirement("script.module.thecrew", "The Crew Module", "3.2.29")
-RESOLVEURL = Requirement("script.module.resolveurl", "ResolveURL", "5.1.215")
+SEREN_REPOSITORY = Requirement("repository.seren.maintained", "Seren Maintained Repository", "1.0.0")
+SEREN = Requirement("plugin.video.seren", "Seren", "3.0.81")
+SEREN_CONTEXT = Requirement("context.seren", "Seren Context Menu", "2.2.0")
+SPORTS_REPOSITORY = Requirement("repository.bugatsinho", "Bugatsinho Repository", "2.8")
+SPORT_HD = Requirement("plugin.video.sporthdme", "Sport HD", "0.1.92")
 TRAKT = Requirement("script.trakt", "Trakt", "3.9.0")
-COMPANION = Requirement("service.milehighnights", "Mile High Nights Companion", "1.0.0")
-SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.4.0")
-REQUIREMENTS = (CREW_REPOSITORY, CREW, CREW_MODULE, RESOLVEURL, TRAKT, COMPANION, SKIN)
+COMPANION = Requirement("service.milehighnights", "Mile High Nights Companion", "1.2.0")
+SKIN = Requirement("skin.whitfieldcinema", "Mile High Nights skin", "0.5.0")
+REQUIREMENTS = (SEREN_REPOSITORY, SEREN, SEREN_CONTEXT,
+                SPORTS_REPOSITORY, SPORT_HD, TRAKT, COMPANION, SKIN)
 STATUS_REQUIREMENTS = (OWN_REPOSITORY,) + REQUIREMENTS
 UPDATE_MODES = {0: "Install updates automatically", 1: "Notify, but do not install", 2: "Never check for updates"}
 
@@ -176,11 +178,11 @@ class SetupController:
                 self._pause_for_native_dialog()
                 addon = self._ensure(requirement)
                 checked.append((requirement.name, str(addon.get("version", ""))))
-                if requirement == CREW_REPOSITORY:
+                if requirement in (SEREN_REPOSITORY, SPORTS_REPOSITORY):
                     # Repository updates are asynchronous, even with builtin wait.
                     self.backend.refresh_repositories()
             self._pause_for_native_dialog()
-            return Report("ready", "The required add-ons are installed, enabled, and meet this setup's minimum versions. Account connections have not been verified. Use the connection options for both Trakt add-ons and Real-Debrid.", checked=checked)
+            return Report("ready", "The required add-ons are installed, enabled, and meet this setup's minimum versions. Account connections and playback have not been verified. Connect Trakt in both the official add-on and Seren, and connect Real-Debrid in Seren. Seren's source/provider setup is separate; this wizard does not install provider packages.", checked=checked)
         except SetupStopped as error:
             error.report.checked = checked
             return error.report
@@ -198,7 +200,7 @@ class SetupController:
                 return Report("skin_not_ready", "Run Start / Repair first. Mile High Nights must be installed, enabled, and at version %s or newer." % SKIN.minimum, SKIN)
             self._pause_for_native_dialog()
             if self.backend.active_skin() == SKIN.addonid:
-                return Report("skin_active", "Kodi's active skin is Mile High Nights.")
+                return Report("skin_active", "Kodi reports Mile High Nights as the selected skin. Returning to Home.")
             if self.backend.set_skin(SKIN.addonid) is not True:
                 return Report("skin_change_failed", "Kodi did not accept the skin change. Open Settings > Interface > Skin to select it.")
             start = self.backend.monotonic()
@@ -208,16 +210,16 @@ class SetupController:
                     return Report("cancelled", "Kodi is closing. Reopen the wizard to check which skin is active.")
             self._pause_for_native_dialog()
             if self.backend.active_skin() == SKIN.addonid:
-                return Report("skin_active", "Kodi's active skin is Mile High Nights.")
-            return Report("skin_reverted", "Kodi did not keep Mile High Nights. Try Activate skin again and choose Yes on Kodi's Keep this skin prompt before it times out.")
+                return Report("skin_active", "Kodi reports Mile High Nights as the selected skin. Returning to Home.")
+            return Report("skin_reverted", "Mile High Nights is not selected after the activation attempt. The wizard could not determine why. Select it in Kodi's skin settings to see any load error.")
         except SetupStopped as error:
             return error.report
         except Exception as error:
-            return Report("kodi_error", "The skin change could not be verified: %s. Reopen the wizard to check the active skin." % error)
+            return Report("kodi_error", "The skin change could not be verified: %s. Reopen the wizard to check the configured skin." % error)
 
     def status_text(self):
         lines = ["Kodi major version: %s (this wizard supports 21)" % self.backend.kodi_major(),
-                 "Active skin: %s" % self.backend.active_skin(),
+                 "Configured skin: %s" % self.backend.active_skin(),
                  "Kodi updates: %s" % UPDATE_MODES.get(self.backend.update_mode(), "Unknown"), ""]
         for requirement in STATUS_REQUIREMENTS:
             addon = self.backend.addon(requirement.addonid)
@@ -230,6 +232,9 @@ class SetupController:
                 state = "%s; %s; %s" % (version, enabled, satisfies)
             lines.append("%s: %s (minimum %s)" % (requirement.name, state, requirement.minimum))
         lines += ["", "These are installed versions, not a claim that they are the latest.",
+                  "Live skin loading: not independently verified. Use Check skin files for installed-file checks.",
                   "Account authorization: not verified. Open each add-on to check its connection.",
+                  "Seren source/provider setup and playback: not verified. Provider packages are not installed by this wizard.",
+                  "Sport HD event listings and playback: not verified.",
                   "The wizard does not read, copy, or log account credentials."]
         return "\n".join(lines)

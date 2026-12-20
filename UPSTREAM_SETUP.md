@@ -1,61 +1,73 @@
-# Setup wizard: upstream source and release notes
+# Setup wizard — pinned upstream repositories
 
-The Mile High Nights setup wizard uses Kodi's add-on manager to install the chosen
-components and their declared dependencies. This repository provides the original
-The Crew repository bootstrap package so it can be installed by add-on ID. It does
-not repackage The Crew plugin or its dependency modules.
+The Seren/Sport HD edition of Mile High Nights uses Kodi's add-on manager to
+install selected packages and their dependencies. This project redistributes
+only the following unmodified repository bootstrap ZIPs. Actual Seren, Sport HD
+and dependency add-ons are installed from their maintainers' feeds by Kodi.
+Installing a repository does not install everything it lists.
 
-## Original The Crew repository package
+## Selected add-ons
 
-- Add-on ID: `repository.thecrew`
-- Version: `0.3.8`
-- Provider: The Crew
-- Declared license: GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007
-- Upstream source: https://github.com/thecrewwh/zips/tree/77075d3edf4ed49d57326f86bbb4809dcb34b920/matrix/_zip/repository.thecrew
-- Immutable original ZIP: https://raw.githubusercontent.com/thecrewwh/zips/77075d3edf4ed49d57326f86bbb4809dcb34b920/matrix/_zip/repository.thecrew/repository.thecrew-0.3.8.zip
-- Original ZIP size: 2,939,529 bytes
-- Original ZIP SHA-256: `686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0`
-- Original manifest SHA-256: `85ae6fac7bc8b4dcb9945e798fa4367e73ca169adab852a62045bde4a19917b7`
+- Seren: `plugin.video.seren`, minimum **3.0.81**, from **Seren Maintained Repository**.
+- Seren context menu: `context.seren`, minimum **2.2.0** (the checked catalog contains 3.0.1).
+- Sport HD: **`plugin.video.sporthdme`**, minimum **0.1.92**, from **Bugatsinho**. The current catalog ID differs from older `plugin.video.sporthd` references.
+- Official Trakt service: `script.trakt`, minimum **3.9.0**, from Kodi's official repository.
 
-The distributed ZIP is byte-for-byte identical to the upstream package. Its
-manifest and assets remain unchanged. The manifest names The Crew as provider and
-declares GPL version 3; the license text is supplied alongside the original ZIP as
-`repository.thecrew/COPYING-GPL-3.0.txt`. The license declaration is upstream's;
-this project has not separately audited the ownership of every image asset.
+The source checks were made on 2026-12-20. Version floors describe the contracts
+we checked; Kodi controls available updates. End-to-end playback, accounts and
+league availability were not tested on a connected Shield.
 
-The original repository manifest retains its upstream feed addresses so future
-upstream versions can be discovered by Kodi. The wizard installs selected
-components; installing a repository does not install every add-on it advertises.
+Seren is the maintained fork credited to Nixgates, bbviking and klass-723. Its
+3.0.81 release is at commit `d546acd9ebb323981b5c3170a289db1cc589889c`.
+Its maintainer documents the Trakt API and Real-Debrid fixes. It remains Seren;
+this build does not substitute Prism. Seren's provider packages are configured
+separately in Seren's own Provider tools.
 
-## ResolveURL and current dependency information
+## repository.seren.maintained
 
-The Crew repository already includes the upstream ResolveURL feed:
-https://raw.githubusercontent.com/Gujal00/smrzips/master/addons.xml
+- Version: **1.0.0**
+- Immutable source: https://github.com/klass-723/klass-723.github.io/tree/afad746bfb4279e71651a55532a4a8847fa0267f/packages/repository.seren.maintained
+- Original ZIP: https://raw.githubusercontent.com/klass-723/klass-723.github.io/afad746bfb4279e71651a55532a4a8847fa0267f/packages/repository.seren.maintained/repository.seren.maintained-1.0.0.zip
+- Bytes: 573
+- SHA-256: `5c27b1c6215282ac8674d6640d855802b4023e2a378760ff240792cdb2219130`
+- Manifest SHA-256: `c20df9bb95ab4e7bff8d21eac6105a62b9b565a2f248bf22369553696ed26bfd`
+- Bootstrap manifest license field: not declared upstream
 
-A separate ResolveURL repository is therefore unnecessary for this setup. On
-2026-12-20, the upstream feeds advertised The Crew 3.2.2, The Crew module 3.2.29,
-and ResolveURL 5.1.215. These observations are not hardcoded update targets.
-Kodi handles the plugin's declared dependencies during installation. The upstream
-Crew manifests include the resolver extension `script.module.resolveurl.xxx`
-2.0.1 as a required dependency; the wizard does not separately install optional
-adult applications or browse content listings.
+The bootstrap is copied byte-for-byte. Its manifest, upstream URLs and any assets
+are preserved. No new license claim is added to that upstream manifest.
 
-## Reproducible local release build
+## repository.bugatsinho
 
-Run `python3 build_setup_release.py` from this repository. The builder validates
-the original published packages, builds the setup wizard with sorted paths and a
-fixed 2026-12-20 ZIP timestamp, checks the pinned upstream repository archive, and
-updates the local package files and add-on feed. All wizard source, tests and
-licenses are included; generated ZIPs, checksums, directory indexes and Python
-caches are excluded from its source archive.
+- Version: **2.8**
+- Immutable source: https://github.com/bugatsinho/bugatsinho.github.io/tree/b10548439ace7929573e33a9ff3b3217d15acd0a/repo
+- Original ZIP: https://raw.githubusercontent.com/bugatsinho/bugatsinho.github.io/b10548439ace7929573e33a9ff3b3217d15acd0a/repo/repository.bugatsinho-2.8.zip
+- Bytes: 425444
+- SHA-256: `879c916ca78f708fc5328d64d13b0fca5dbe0ca86041b69ddec60ddd9e90dcd4`
+- Manifest SHA-256: `6bbc4c8766869b4c53528d2ecd2048a2586b322a8071a6df3f52947707b45f2a`
+- Bootstrap manifest license field: not declared upstream
 
-The builder performs no Kodi installation or GitHub publication. A correct local
-upstream ZIP permits an offline build. Otherwise the builder downloads only the
-pinned HTTPS URL with normal TLS verification, a timeout and a strict size limit.
-No upstream code is executed and only the known repository manifest is read from
-the upstream ZIP.
+The bootstrap is copied byte-for-byte. Its manifest, upstream URLs and any assets
+are preserved. No new license claim is added to that upstream manifest.
 
-A released version's package bytes must remain unchanged. The explicit
-`--rebuild-development` option is only for a still-unpublished wizard version;
-published changes require a version increment. The original repository, skin and
-companion packages are protected and are never regenerated by this builder.
+## Historical Crew releases
+
+The current wizard and skin no longer use Crew. The previous repository bootstrap
+and prior Mile High Nights packages remain archived without changing their
+bytes. `repository.thecrew` is retired from the current add-on feed. The wizard
+does not uninstall Crew, ResolveURL or their existing account data on a device.
+The historical Crew bootstrap remains SHA-256
+`686e616ecd7d60906fd7975fe9ccaa09360c8cf0c65ba3431e6d81700b0f6ec0`.
+
+## Reproducible build
+
+`build_setup_release.py` builds the wizard with sorted paths and a fixed ZIP
+timestamp, checks each `setup-release.json` upstream pin, updates the local feed
+and preserves all earlier versioned package bytes. Source, tests and project
+licenses are included in the wizard ZIP. The companion/skin have their own
+reproducible builder.
+
+The builder executes no upstream add-on code. It checks the exact ZIP size,
+SHA-256, entry set, identity, version and original manifest checksum. A local
+verified bootstrap permits an offline build; otherwise the pinned immutable
+HTTPS source is downloaded with normal TLS verification, a timeout and a size
+limit. `--rebuild-development` applies only to an unpublished wizard draft.

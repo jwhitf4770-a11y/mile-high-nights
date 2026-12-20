@@ -1,14 +1,22 @@
 {
   "skin": {
     "id": "skin.whitfieldcinema",
-    "version": "0.4.1",
+    "version": "0.5.0",
     "baseline": "skin.whitfieldcinema/skin.whitfieldcinema-0.4.0.zip",
     "baseline_sha256": "c710ab9fb096691432056699c7f13e60bd31fc832e6eb6e12a382dcf521bc6b0",
-    "overrides": "skin-source"
+    "overrides": "skin-source",
+    "assets": [
+      {
+        "source": "skin-assets/mile-high-nights-stadium.png",
+        "target": "media/backgrounds/mile-high-nights-stadium.png",
+        "bytes": 2123212,
+        "sha256": "b76d96e36cff6480196abd379c77a2d7edc5ec1e759b93d42d40eaac567ce3ff"
+      }
+    ]
   },
   "companion": {
     "id": "service.milehighnights",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "archive_timestamp": [2026, 12, 20, 0, 0, 0]
 }

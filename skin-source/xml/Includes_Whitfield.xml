@@ -1,32 +1,93 @@
 <?xml version='1.0' encoding='utf-8'?>
 <includes>
-  <!-- Crew's status rows have no media type. Exact labels plus that missing
+  <!-- A bundled texture keeps the chosen wallpaper available without network
+       access. The light navy scrim keeps the original photograph visible while
+       preserving the white/grey text contrast; controls are drawn above it. -->
+  <include name="MHNStadiumBackground">
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="background">colors/white.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture background="true">backgrounds/mile-high-nights-stadium.png</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="50061425">colors/white.png</texture>
+    </control>
+  </include>
+  <!-- A positive provider play count marks a completed movie, episode or
+       show. Resume progress alone must never display a watched checkmark. -->
+  <include name="MHNWatchedBadge">
+    <param name="left">236</param>
+    <param name="top">12</param>
+    <definition>
+      <control type="group">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>40</width>
+        <height>40</height>
+        <visible>!String.IsEmpty(ListItem.PlayCount) + Integer.IsGreater(ListItem.PlayCount,0)</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>40</width>
+          <height>40</height>
+          <texture colordiffuse="button_focus">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>32</width>
+          <height>32</height>
+          <texture colordiffuse="mhn_focus_text">OverlayWatched.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <!-- Provider status rows have no media type. Exact labels plus that missing
        type keep real movies or episodes with similar titles visible. The
        coloured empty label lives in a Home property because literal square
        brackets are operators in Kodi's boolean expression parser. -->
-  <expression name="MHNNextPlaceholder">String.IsEmpty(Container(5100).ListItemAbsolute(0).DBTYPE) + [String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading…) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,No results found) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Window(Home).Property(MHN.Progress.CrewEmptyLabel))]</expression>
+  <expression name="MHNNextPlaceholder">String.IsEmpty(Container(5100).ListItemAbsolute(0).DBTYPE) + [String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading…) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,No results found) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Window(Home).Property(MHN.Progress.EmptyLabel))]</expression>
   <expression name="MHNNextLoadingPlaceholder">String.IsEmpty(Container(5100).ListItemAbsolute(0).DBTYPE) + [String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5100).ListItemAbsolute(0).Label,Loading…)]</expression>
-  <expression name="MHNContinueFirstPlaceholder">String.IsEmpty(Container(5200).ListItemAbsolute(0).DBTYPE) + [String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading…) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,No results found) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Window(Home).Property(MHN.Progress.CrewEmptyLabel))]</expression>
-  <expression name="MHNContinueSecondPlaceholder">String.IsEmpty(Container(5200).ListItemAbsolute(1).DBTYPE) + [String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading…) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,No results found) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Window(Home).Property(MHN.Progress.CrewEmptyLabel))]</expression>
+  <expression name="MHNContinueFirstPlaceholder">String.IsEmpty(Container(5200).ListItemAbsolute(0).DBTYPE) + [String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading…) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,No results found) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Window(Home).Property(MHN.Progress.EmptyLabel))]</expression>
+  <expression name="MHNContinueSecondPlaceholder">String.IsEmpty(Container(5200).ListItemAbsolute(1).DBTYPE) + [String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading…) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,No results found) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Window(Home).Property(MHN.Progress.EmptyLabel))]</expression>
   <expression name="MHNNextAllPlaceholders">Integer.IsEqual(Container(5100).NumItems,1) + $EXP[MHNNextPlaceholder]</expression>
   <expression name="MHNContinueAllPlaceholders">[Integer.IsEqual(Container(5200).NumItems,1) + $EXP[MHNContinueFirstPlaceholder]] | [Integer.IsEqual(Container(5200).NumItems,2) + $EXP[MHNContinueFirstPlaceholder] + $EXP[MHNContinueSecondPlaceholder]]</expression>
   <expression name="MHNContinueLoadingPlaceholder">$EXP[MHNContinueAllPlaceholders] + [String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(0).Label,Loading…) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading...) | String.IsEqual(Container(5200).ListItemAbsolute(1).Label,Loading…)]</expression>
-  <expression name="MHNNextHasItems">System.HasAddon(plugin.video.thecrew) + Integer.IsGreater(Container(5100).NumItems,0) + !$EXP[MHNNextAllPlaceholders]</expression>
-  <expression name="MHNContinueHasItems">System.HasAddon(plugin.video.thecrew) + Integer.IsGreater(Container(5200).NumItems,0) + !$EXP[MHNContinueAllPlaceholders]</expression>
+  <expression name="MHNNextHasItems">System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(5100).NumItems,0) + !$EXP[MHNNextAllPlaceholders]</expression>
+  <expression name="MHNContinueHasItems">System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(5200).NumItems,0) + !$EXP[MHNContinueAllPlaceholders]</expression>
   <variable name="MHNNextProgressStatus">
     <value condition="!String.IsEmpty(Window(Home).Property(MHN.Progress.Status))">$INFO[Window(Home).Property(MHN.Progress.Status)][CR]Open All my shows or choose Refresh progress below.</value>
     <value condition="Container(5100).IsUpdating">Loading your next episodes…</value>
-    <value condition="$EXP[MHNNextLoadingPlaceholder]">The Crew has not returned next episodes yet. Choose Refresh progress or open All my shows.</value>
+    <value condition="$EXP[MHNNextLoadingPlaceholder]">Seren has not returned next episodes yet. Choose Refresh progress or open All my shows.</value>
     <value>No next episodes were returned. Choose Refresh progress or open All my shows.</value>
   </variable>
   <variable name="MHNContinueProgressStatus">
     <value condition="Container(5200).IsUpdating">Loading unfinished titles…</value>
-    <value condition="$EXP[MHNContinueLoadingPlaceholder]">The Crew has not returned paused titles yet. Choose Refresh progress below.</value>
+    <value condition="$EXP[MHNContinueLoadingPlaceholder]">Seren has not returned paused titles yet. Choose Refresh progress below.</value>
     <value>No paused movies or episodes were returned.</value>
   </variable>
   <variable name="MHNProgressPanelStatus">
     <value condition="!String.IsEmpty(Window(Home).Property(MHN.Progress.Status))">$INFO[Window(Home).Property(MHN.Progress.Status)]</value>
     <value>Refresh home rows reloads your lists. Sync progress from Trakt requests fresh watch history.</value>
+  </variable>
+  <variable name="MHNCustomShortcutLabel">
+    <value condition="!String.IsEmpty(System.AddonTitle(Skin.String(mhn.customaddon)))">$INFO[System.AddonTitle(Skin.String(mhn.customaddon))]</value>
+    <value>Custom</value>
   </variable>
   <variable name="WCHomeTitle">
     <value condition="!String.IsEmpty(Skin.String(mhn.title))">$INFO[Skin.String(mhn.title)]</value>
@@ -41,6 +102,7 @@
   </variable>
   <variable name="WCCardDetail">
     <value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">$INFO[ListItem.PercentPlayed,,% watched]</value>
+    <value condition="!String.IsEmpty(ListItem.Property(percentplayed)) + Integer.IsGreater(ListItem.Property(percentplayed),0)">$INFO[ListItem.Property(percentplayed),,% watched]</value>
     <value condition="!String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
     <value>$INFO[ListItem.Year]</value>
   </variable>
@@ -81,15 +143,15 @@
     <value>Trakt rating unavailable</value>
   </variable>
   <variable name="WCNextEpisodes">
-    <value condition="System.HasAddon(plugin.video.thecrew)">plugin://plugin.video.thecrew/?action=progress_next_episodes&amp;widget=true&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=showsNextUp&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
     <value />
   </variable>
   <variable name="WCContinueEpisodes">
-    <value condition="System.HasAddon(plugin.video.thecrew)">plugin://plugin.video.thecrew/?action=progress_in_progress_episodes&amp;widget=true&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=onDeckShows&amp;reload=$INFO[Window(Home).Property(widgetreload-episodes)]</value>
     <value />
   </variable>
   <variable name="WCContinueMovies">
-    <value condition="System.HasAddon(plugin.video.thecrew)">plugin://plugin.video.thecrew/?action=movieProgress&amp;widget=true&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=onDeckMovies&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
     <value />
   </variable>
 </includes>

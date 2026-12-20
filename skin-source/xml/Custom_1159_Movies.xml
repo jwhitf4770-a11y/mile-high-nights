@@ -1,0 +1,400 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="1159">
+  <defaultcontrol>100</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>home</previouswindow>
+  <controls>
+    <include>MHNStadiumBackground</include>
+    <control type="image">
+      <left>60</left>
+      <top>51</top>
+      <width>7</width>
+      <height>42</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>43</top>
+      <width>1400</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>MOVIES</label>
+    </control>
+    <control type="label">
+      <left>1550</left>
+      <top>48</top>
+      <width>310</width>
+      <height>50</height>
+      <font>font32</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>$INFO[System.Time]</label>
+      <align>right</align>
+    </control>
+    <control type="button" id="100">
+      <left>60</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>Home</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>104</onleft>
+      <onright>105</onright>
+      <onup>100</onup>
+      <onclick>ActivateWindow(home)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</ondown>
+    </control>
+    <control type="button" id="105">
+      <left>362</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>Search</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>100</onleft>
+      <onright>101</onright>
+      <onup>105</onup>
+      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=moviesSearch",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">105</ondown>
+    </control>
+    <control type="button" id="101">
+      <left>664</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>All trending</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>105</onleft>
+      <onright>102</onright>
+      <onup>101</onup>
+      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=genericEndpoint&amp;mediatype=movies&amp;endpoint=trending",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">101</ondown>
+    </control>
+    <control type="button" id="102">
+      <left>966</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>Movie watchlist</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>101</onleft>
+      <onright>103</onright>
+      <onup>102</onup>
+      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=moviesMyWatchlist",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">102</ondown>
+    </control>
+    <control type="button" id="103">
+      <left>1268</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>Continue watching</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>102</onleft>
+      <onright>104</onright>
+      <onup>103</onup>
+      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=onDeckMovies",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">103</ondown>
+    </control>
+    <control type="button" id="104">
+      <left>1570</left>
+      <top>127</top>
+      <width>290</width>
+      <height>64</height>
+      <label>Settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>103</onleft>
+      <onright>100</onright>
+      <onup>104</onup>
+      <onclick>ActivateWindow(1156)</onclick>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">104</ondown>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>220</top>
+      <width>220</width>
+      <height>330</height>
+      <texture colordiffuse="mhn_surface">colors/white.png</texture>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>220</top>
+      <width>220</width>
+      <height>330</height>
+      <texture background="true" fallback="DefaultVideo.png">$INFO[Container(6100).ListItem.Art(poster)]</texture>
+      <aspectratio>keep</aspectratio>
+      <fadetime>180</fadetime>
+      <visible>[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + !String.IsEmpty(Container(6100).ListItem.Art(poster))</visible>
+    </control>
+    <control type="label">
+      <left>70</left>
+      <top>355</top>
+      <width>200</width>
+      <height>45</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>No poster</label>
+      <visible>[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![!String.IsEmpty(Container(6100).ListItem.Art(poster))]</visible>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>70</left>
+      <top>355</top>
+      <width>200</width>
+      <height>45</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>No selection</label>
+      <visible>![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]</visible>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <left>320</left>
+      <top>220</top>
+      <width>1540</width>
+      <height>66</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>$VAR[WCDiscoveryMovieHeroTitle]</label>
+      <scroll>true</scroll>
+    </control>
+    <control type="label">
+      <left>322</left>
+      <top>292</top>
+      <width>280</width>
+      <height>38</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>$INFO[Container(6100).ListItem.Year]</label>
+      <visible>[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]</visible>
+    </control>
+    <control type="label">
+      <left>650</left>
+      <top>292</top>
+      <width>1210</width>
+      <height>38</height>
+      <font>font27</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>$VAR[MHNTraktMovieRating]</label>
+      <visible>[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]</visible>
+    </control>
+    <control type="textbox">
+      <left>322</left>
+      <top>342</top>
+      <width>1538</width>
+      <height>184</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <label>$VAR[WCDiscoveryMovieHeroPlot]</label>
+      <autoscroll delay="5000" time="2000" repeat="7000">Control.HasFocus(6100)</autoscroll>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>573</top>
+      <width>1500</width>
+      <height>45</height>
+      <font>font32</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Trending on Trakt</label>
+    </control>
+    <control type="list" id="6100">
+      <left>60</left>
+      <top>637</top>
+      <width>1800</width>
+      <height>410</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>180</scrolltime>
+      <onleft>6100</onleft>
+      <onright>6100</onright>
+      <onback>SetFocus(100)</onback>
+      <visible>System.HasAddon(plugin.video.seren)</visible>
+      <itemlayout width="225" height="410">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>213</width>
+          <height>400</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>205</width>
+          <height>307</height>
+          <texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <include content="MHNWatchedBadge">
+          <param name="left" value="161" />
+        </include>
+        <control type="label">
+          <left>12</left>
+          <top>322</top>
+          <width>189</width>
+          <height>35</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label]</label>
+          <scroll>false</scroll>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>362</top>
+          <width>189</width>
+          <height>27</height>
+          <font>font10</font>
+          <textcolor>grey</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Year]</label>
+        </control>
+      </itemlayout>
+      <focusedlayout width="225" height="410">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>213</width>
+          <height>400</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>213</width>
+          <height>400</height>
+          <texture colordiffuse="button_focus">colors/white.png</texture>
+          <visible>Control.HasFocus(6100)</visible>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>205</width>
+          <height>392</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>205</width>
+          <height>307</height>
+          <texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <include content="MHNWatchedBadge">
+          <param name="left" value="161" />
+        </include>
+        <control type="label">
+          <left>12</left>
+          <top>322</top>
+          <width>189</width>
+          <height>35</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label]</label>
+          <scroll>true</scroll>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>362</top>
+          <width>189</width>
+          <height>27</height>
+          <font>font10</font>
+          <textcolor>grey</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Year]</label>
+        </control>
+      </focusedlayout>
+      <content target="videos" limit="24" browse="never">$VAR[WCDiscoveryMovieTrending]</content>
+      <onup>100</onup>
+      <ondown>100</ondown>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>682</top>
+      <width>1780</width>
+      <height>65</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Loading…</label>
+      <visible>System.HasAddon(plugin.video.seren) + Container(6100).IsUpdating + Integer.IsEqual(Container(6100).NumItems,0)</visible>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>682</top>
+      <width>1780</width>
+      <height>65</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>No trending movies to show. Open All trending to try the full list.</label>
+      <visible>System.HasAddon(plugin.video.seren) + !Container(6100).IsUpdating + Integer.IsEqual(Container(6100).NumItems,0)</visible>
+    </control>
+  </controls>
+</window>

@@ -1,15 +1,13 @@
-"""Focused-title Trakt ratings for the Mile High Nights skin.
+"""Display the selected item's genuine, named Trakt rating supplied by Kodi.
 
+Seren publishes Trakt ratings with ListItem.setRating('trakt', ...) and
+dedicated Trakt_Rating / Trakt_Votes properties. The
+companion reads that metadata; it does not import Seren, make HTTP requests,
+open provider databases, or read account settings.
 SPDX-License-Identifier: GPL-3.0-only
 """
 
-from queue import Empty, Full, Queue
-from threading import Event, Thread
-import time
-from urllib.parse import parse_qs, urlparse
-
-from crew_ratings import CrewRatings
-from mhn_ratings import Rating, RatingController, Selection, imdb_id
+from mhn_ratings import Rating, RatingController, Selection
 
 
 SKIN_ID = 'skin.whitfieldcinema'
@@ -18,6 +16,30 @@ CONTEXTS = (
     ('1160', 'MHN.Trakt.TVRating', ((7100, 'tvshow'), (7200, 'episode'), (7300, 'tvshow'))),
     ('home', 'MHN.Trakt.HomeRating', ((5100, 'episode'), (5200, ''))),
 )
+# Search and full lists open in Kodi's native video browser. These are the
+# view IDs declared in Mile High Nights' MyVideoNav.xml.
+VIDEO_VIEWS = (50, 51, 52, 53, 54, 55, 500, 501, 502)
+
+
+def read_selection(kodi, prop, ident, known_type=''):
+    def label(name):
+        return kodi.getInfoLabel('Container({}).ListItem.{}'.format(ident, name)).strip()
+
+    title = label('Label')
+    if not title:
+        return None
+    media = label('DBTYPE').lower() or known_type
+    if media not in ('movie', 'tvshow', 'episode'):
+        return None
+    path = label('FileNameAndPath')
+    named = Rating.parse(label('Rating(trakt)'), label('Votes(trakt)'))
+    if named is None and path.startswith('plugin://plugin.video.seren/'):
+        # Seren's globals.py maps these properties directly from rating.trakt.
+        # They are a second genuine source representation, never Rating or
+        # a generic IMDb/TMDB fallback. Episode properties remain episode data.
+        named = Rating.parse(label('Property(Trakt_Rating)'), label('Property(Trakt_Votes)'))
+    identity = '|'.join((title, path, label('Season'), label('Episode')))
+    return Selection(prop, ident, media, identity, named)
 
 
 def current_selection(kodi):
@@ -27,74 +49,21 @@ def current_selection(kodi):
         if not kodi.getCondVisibility('Window.IsActive(' + window + ')'):
             continue
         for ident, known_type in rows:
-            if not kodi.getCondVisibility('Control.HasFocus({})'.format(ident)):
-                continue
-            def label(name):
-                return kodi.getInfoLabel('Container({}).ListItem.{}'.format(ident, name)).strip()
-            title = label('Label')
-            if not title:
-                return None
-            media = known_type or label('DBTYPE').lower()
-            if media not in ('movie', 'tvshow', 'episode'):
-                media = 'episode' if label('TVShowTitle') else ''
-            path = label('FileNameAndPath')
-            candidates = []
-            if media == 'episode':
-                candidates.extend((label('Property(tvshow.imdb_id)'), label('Property(tvshow.imdb)')))
-            # The selected rows are Crew feeds. In Crew's progress.py episode
-            # UniqueIDs and the plugin URL's imdb parameter identify the show.
-            candidates.extend((label('UniqueID(imdb)'), label('Property(imdb_id)'), label('IMDBNumber')))
-            if path.startswith('plugin://plugin.video.thecrew/'):
-                candidates.extend(parse_qs(urlparse(path).query).get('imdb', []))
-            identity = next((imdb_id(value) for value in candidates if imdb_id(value)), '')
-            named = Rating.parse(label('Rating(trakt)'), label('Votes(trakt)'))
-            return Selection(prop, ident, media, identity,
-                             '|'.join((title, path, label('Season'), label('Episode'))), named)
+            if kodi.getCondVisibility('Control.HasFocus({})'.format(ident)):
+                return read_selection(kodi, prop, ident, known_type)
+    if kodi.getCondVisibility('Window.IsActive(videos)'):
+        for ident in VIDEO_VIEWS:
+            if kodi.getCondVisibility('Control.HasFocus({})'.format(ident)):
+                return read_selection(kodi, 'MHN.Trakt.VideoRating', ident)
     return None
-
-
-class Worker:
-    """One request at a time, at most one waiting selection; never GUI-thread HTTP."""
-    def __init__(self):
-        self.requests = Queue(maxsize=1)
-        self.results = Queue()
-        self.stopping = Event()
-        self.desired_token = None
-        self.thread = Thread(target=self._run, name='MileHighNightsRatings', daemon=True)
-        self.thread.start()
-
-    def submit(self, job):
-        dropped = None
-        try:
-            self.requests.put_nowait(job)
-        except Full:
-            try:
-                dropped = self.requests.get_nowait()
-            except Empty:
-                pass
-            self.requests.put_nowait(job)
-        return dropped
-
-    def _run(self):
-        provider = CrewRatings()
-        while not self.stopping.is_set():
-            try:
-                job = self.requests.get(timeout=0.25)
-            except Empty:
-                continue
-            if job.token != self.desired_token:
-                self.results.put((job, None, True))
-                continue
-            result = provider.fetch(*job.key)
-            self.results.put((job, result, False))
 
 
 def run():
     import xbmc
     import xbmcgui
+
     window = xbmcgui.Window(10000)
     monitor = xbmc.Monitor()
-    worker = Worker()
 
     def publish(prop, value):
         if value:
@@ -102,29 +71,19 @@ def run():
         else:
             window.clearProperty(prop)
 
-    controller = RatingController(publish, worker.submit)
+    controller = RatingController(publish)
     controller.stop()
     try:
         while not monitor.abortRequested():
-            now = time.monotonic()
-            # Read the selection before applying completed work, so a prior
-            # title's late response cannot briefly appear on the new title.
-            selection = current_selection(xbmc)
-            worker.desired_token = selection.token if selection else None
-            controller.tick(selection, now)
-            while True:
-                try:
-                    job, result, skipped = worker.results.get_nowait()
-                except Empty:
-                    break
-                if skipped:
-                    controller.pending.discard(job.key)
-                else:
-                    controller.accept(job, result, now)
-            if monitor.waitForAbort(0.2 if xbmc.getSkinDir() == SKIN_ID else 1.0):
+            # A skin switch can temporarily invalidate a window or control.
+            try:
+                selection = current_selection(xbmc)
+            except RuntimeError:
+                selection = None
+            controller.tick(selection)
+            if monitor.waitForAbort(0.2 if selection is not None else 0.5):
                 break
     finally:
-        worker.stopping.set()
         controller.stop()
 
 

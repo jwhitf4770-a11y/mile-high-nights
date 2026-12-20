@@ -7,6 +7,7 @@ on:
       - 'script.milehighnights.setup/**'
       - 'service.milehighnights/**'
       - 'skin-source/**'
+      - 'skin-assets/**'
       - 'tests/**'
       - 'build_progress_release.py'
       - 'update_skin_release.py'
@@ -39,9 +40,9 @@ jobs:
         run: python3 -m unittest discover -s service.milehighnights/tests -v
       - name: Build reproducible packages and update feed
         run: python3 build_setup_release.py
-      - name: Build progress repair packages
+      - name: Build skin and companion packages
         run: python3 build_progress_release.py
-      - name: Verify progress skin behavior
+      - name: Verify skin integration
         run: python3 -m unittest discover -s tests -v
       - name: Validate complete repository
         run: python3 validate_repository.py
@@ -55,8 +56,8 @@ jobs:
           git add -- service.milehighnights/*.zip service.milehighnights/*.zip.sha256 service.milehighnights/addon.xml service.milehighnights/index.html
           git add -- README.md index.html
           git add -- script.milehighnights.setup/*.zip script.milehighnights.setup/*.zip.sha256 script.milehighnights.setup/index.html
-          git add -- repository.thecrew/*.zip repository.thecrew/*.zip.sha256 repository.thecrew/addon.xml repository.thecrew/index.html
-          git add -- repository.thecrew/UPSTREAM.txt repository.thecrew/COPYING-GPL-3.0.txt
+          git add -- repository.seren.maintained
+          git add -- repository.bugatsinho
           git add -- script.milehighnights.setup-*.zip script.milehighnights.setup-*.zip.sha256
           if git diff --cached --quiet; then
             exit 0

@@ -69,7 +69,7 @@ def upstream_archive(spec):
         data = local.read_bytes()
     else:
         url = urllib.parse.urlsplit(spec['url'])
-        if url.scheme != 'https' or url.netloc != 'raw.githubusercontent.com':
+        if url.scheme != 'https' or url.netloc not in spec.get('allowed_hosts', ['raw.githubusercontent.com']):
             raise ValueError('Only the pinned upstream HTTPS host is permitted')
         request = urllib.request.Request(spec['url'], headers={'User-Agent': 'MileHighNights-Release/1.0'})
         with urllib.request.urlopen(request, timeout=30) as response:
@@ -107,8 +107,13 @@ def build(rebuild_development=False):
     for name, expected in config['protected_packages'].items():
         if digest((ROOT / name).read_bytes()) != expected:
             raise ValueError('Published package differs from its recorded release: ' + name)
-    wizard, upstream = config['wizard'], config['upstream']
-    generated_ids = {wizard['id'], upstream['id']}
+    wizard = config['wizard']
+    upstreams = config.get('upstreams')
+    if upstreams is None:
+        upstreams = [config['upstream']]
+    if not upstreams or len({spec['id'] for spec in upstreams}) != len(upstreams):
+        raise ValueError('Expected unique pinned upstream repositories')
+    generated_ids = {wizard['id'], *(spec['id'] for spec in upstreams)}
     protected = {p: digest(p.read_bytes()) for p in ROOT.rglob('*') if p.is_file()
                  and p.name.endswith(('.zip', '.zip.sha256'))
                  and not any(p.name.startswith(a + '-') for a in generated_ids)}
@@ -126,8 +131,13 @@ def build(rebuild_development=False):
         package = ROOT / addon_id / (addon_id + '-' + node.get('version') + '.zip')
         if not package.is_file():
             raise ValueError('Existing feed entry has no package: ' + addon_id)
-    packages = [(wizard, wizard_archive(wizard, config['archive_timestamp'])),
-                (upstream, upstream_archive(upstream))]
+    for addon_id in config.get('retired_feed_addons', []):
+        if addon_id in generated_ids or addon_id in ('repository.milehighnights', 'skin.whitfieldcinema', 'service.milehighnights'):
+            raise ValueError('A current package cannot be retired from the feed')
+        for node in index.findall("addon[@id='" + addon_id + "']"):
+            index.remove(node)
+    packages = [(wizard, wizard_archive(wizard, config['archive_timestamp']))]
+    packages.extend((spec, upstream_archive(spec)) for spec in upstreams)
     writes = {}
     for spec, (data, xml, node) in packages:
         addon_id = spec['id']
@@ -140,9 +150,17 @@ def build(rebuild_development=False):
                     raise ValueError('Version already has different bytes; bump version: ' + path.name)
             writes[path] = data
             writes[Path(str(path) + '.sha256')] = digest(data).encode('ascii')
-        if spec is upstream:
+        is_upstream = spec is not wizard
+        if is_upstream:
             writes[ROOT / addon_id / 'addon.xml'] = xml
-        extras = ('UPSTREAM.txt', 'COPYING-GPL-3.0.txt') if spec is upstream else ()
+        extras = ('UPSTREAM.txt',) if is_upstream else ()
+        if is_upstream and spec.get('license_file'):
+            license_path = ROOT / spec['license_file']
+            if license_path.is_symlink() or not license_path.is_file() or not license_path.resolve().is_relative_to(ROOT.resolve()):
+                raise ValueError('Pinned upstream license file is unavailable')
+            license_name = license_path.name
+            extras += (license_name,)
+            writes[ROOT / addon_id / license_name] = license_path.read_bytes()
         writes[ROOT / addon_id / 'index.html'] = directory_page(addon_id, filename, extras)
         previous = index.find("addon[@id='" + addon_id + "']")
         if previous is None:
@@ -151,12 +169,11 @@ def build(rebuild_development=False):
             position = list(index).index(previous)
             index.remove(previous)
             index.insert(position, node)
-    license_path = ROOT / 'service.milehighnights' / 'COPYING-GPL-3.0.txt'
-    license_text = license_path.read_bytes()
-    if b'GNU GENERAL PUBLIC LICENSE' not in license_text or b'Version 3' not in license_text:
-        raise ValueError('Published companion GPLv3 license text is missing')
-    writes[ROOT / upstream['id'] / 'COPYING-GPL-3.0.txt'] = license_text
-    writes[ROOT / upstream['id'] / 'UPSTREAM.txt'] = (ROOT / 'UPSTREAM_SETUP.md').read_bytes()
+    for upstream in upstreams:
+        provenance = ROOT / upstream.get('provenance_file', 'UPSTREAM_SETUP.md')
+        if provenance.is_symlink() or not provenance.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError('Upstream provenance path escapes the repository')
+        writes[ROOT / upstream['id'] / 'UPSTREAM.txt'] = provenance.read_bytes()
     ET.indent(index, space='  ')
     feed = ET.tostring(index, encoding='utf-8', xml_declaration=True) + b'\n'
     writes[ROOT / 'addons.xml'] = feed
@@ -169,7 +186,7 @@ def build(rebuild_development=False):
         if digest(path.read_bytes()) != expected:
             raise ValueError('A protected existing package changed: ' + str(path))
     print(json.dumps({'wizard': wizard, 'wizard_sha256': digest(packages[0][1][0]),
-                      'upstream_sha256': digest(packages[1][1][0]),
+                      'upstream_sha256': {spec['id']: digest(values[0]) for spec, values in packages[1:]},
                       'feed_sha256': digest(feed), 'published': False}, indent=2))
 
 
