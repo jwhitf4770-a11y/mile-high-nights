@@ -537,7 +537,7 @@ class NativeUiTests(unittest.TestCase):
     def test_provider_tools_requires_seren_before_opening_its_directory(self):
         backend = Backend()
         del backend.installed[SEREN.addonid]
-        self.dialog.select.side_effect = [11, 12]
+        self.dialog.select.side_effect = [11, 13]
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
@@ -635,7 +635,7 @@ class NativeUiTests(unittest.TestCase):
         backend = Backend()
         backend.skin_files_report = Mock(return_value="Read-only skin file report")
         controller = Mock()
-        self.dialog.select.side_effect = [10, 12]
+        self.dialog.select.side_effect = [10, 13]
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
@@ -650,7 +650,7 @@ class NativeUiTests(unittest.TestCase):
     def test_new_exit_index_exits_without_running_diagnostics(self):
         backend = Backend()
         backend.skin_files_report = Mock()
-        self.dialog.select.return_value = 12
+        self.dialog.select.return_value = 13
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
@@ -822,14 +822,15 @@ class FirstTimeTests(unittest.TestCase):
     def test_menu_lists_first_time_setup_first_and_launches_it_automatically(self):
         backend = Backend()
         dialog = Mock()
-        dialog.select.return_value = 12
+        dialog.select.return_value = 13
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "auto_first_time", return_value=False) as auto, \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
             self.module.main()
         auto.assert_called_once()
         self.assertIn("First-time setup", dialog.select.call_args.args[1][0])
-        self.assertEqual(dialog.select.call_args.args[1][12], "Exit")
+        self.assertEqual(dialog.select.call_args.args[1][12], "Reset first-time setup")
+        self.assertEqual(dialog.select.call_args.args[1][13], "Exit")
 
     def test_main_exits_when_the_automatic_flow_hands_off_to_kodi(self):
         dialog = Mock()
@@ -838,6 +839,31 @@ class FirstTimeTests(unittest.TestCase):
                 patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
             self.module.main()
         dialog.select.assert_not_called()
+
+    def test_reset_clears_only_saved_progress_after_confirmation(self):
+        store = MemoryStore({"done": ["install", "trakt"], "skipped": ["realdebrid"], "pending": "trakt_seren", "declined": True})
+        dialog = Mock()
+        dialog.select.side_effect = [12, 13]
+        dialog.yesno.return_value = True
+        with patch.object(self.module, "KodiBackend", return_value=Backend()), \
+                patch.object(self.module, "auto_first_time", return_value=False), \
+                patch.object(self.module, "first_time_store", return_value=store), \
+                patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
+            self.module.main()
+        self.assertEqual(store.data, {"done": [], "skipped": [], "pending": None, "declined": False})
+        self.xbmc.executebuiltin.assert_not_called()
+
+    def test_reset_declined_keeps_progress(self):
+        store = MemoryStore({"done": ["install"]})
+        dialog = Mock()
+        dialog.select.side_effect = [12, 13]
+        dialog.yesno.return_value = False
+        with patch.object(self.module, "KodiBackend", return_value=Backend()), \
+                patch.object(self.module, "auto_first_time", return_value=False), \
+                patch.object(self.module, "first_time_store", return_value=store), \
+                patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
+            self.module.main()
+        self.assertEqual(store.data, {"done": ["install"]})
 
     def test_store_failure_never_blocks_the_menu(self):
         with patch.object(self.module, "first_time_store", side_effect=RuntimeError("no profile")):

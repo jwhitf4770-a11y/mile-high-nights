@@ -330,7 +330,7 @@ def main():
                "Connect Trakt: official add-on", "Connect Trakt: Seren",
                "Connect Real-Debrid: Seren", "Configure official Trakt scrobbling",
                "Activate Mile High Nights skin", "Check for add-on updates",
-               "Open add-on settings", "Check skin files", "Seren Provider tools", "Exit"]
+               "Open add-on settings", "Check skin files", "Seren Provider tools", "Reset first-time setup", "Exit"]
     resume = "Finish the add-on's prompts, then reopen Mile High Nights Setup. Account authorization is not verified by this wizard."
     if not backend.native_dialog_open() and auto_first_time(backend, controller, dialog):
         return
@@ -338,7 +338,7 @@ def main():
         if backend.native_dialog_open():
             return
         selected = dialog.select(TITLE, options)
-        if selected in (-1, 12):
+        if selected in (-1, 13):
             return
         try:
             if selected == 0:
@@ -379,6 +379,10 @@ def main():
                         "Open Seren's Provider tools. Configure providers there; this wizard does not supply or install provider packages.",
                         "ActivateWindow(videos,plugin://plugin.video.seren/?action=providerTools,return)"):
                     return
+            elif selected == 12:
+                if dialog.yesno(TITLE, "Start first-time setup over? This only clears the wizard's saved progress. Your add-ons and accounts are not changed."):
+                    FirstTimeState(first_time_store()).reset()
+                    dialog.ok(TITLE, "Reset. Choose First-time setup to run it again.")
         except Exception as error:
             dialog.ok(TITLE, "Kodi could not complete this action: %s. Check the Event log for details." % error)
 
