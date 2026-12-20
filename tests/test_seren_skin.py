@@ -59,7 +59,7 @@ class SerenSkinTests(unittest.TestCase):
 
     def test_media_buttons_use_verified_seren_routes_with_missing_addon_guards(self):
         routes = (
-            ('Home.xml', 100, 'showsNextUp'),
+            
             ('Custom_1159_Movies.xml', 105, 'moviesSearch'),
             ('Custom_1160_TV.xml', 105, 'showsSearch'),
             ('Custom_1158_RealDebrid.xml', 603, 'realdebridTransfers'),

@@ -28,7 +28,7 @@ class CustomShortcutSkinTests(unittest.TestCase):
         ])
 
     def test_home_seven_button_ring_keeps_existing_controls_reachable(self):
-        order = (100, 101, 102, 103, 109, 104, 105)
+        order = (101, 102, 103, 109, 104, 105)
         right = 0
         for index, ident in enumerate(order):
             node = self.control(self.home, ident)
@@ -38,7 +38,7 @@ class CustomShortcutSkinTests(unittest.TestCase):
             self.assertGreater(left, right)
             right = left + width
         self.assertLessEqual(right, 1860)
-        self.assertEqual(self.home.findtext('defaultcontrol'), '100')
+        self.assertEqual(self.home.findtext('defaultcontrol'), '101')
 
     def test_both_settings_screens_choose_and_clear_only_this_shortcut(self):
         order = (401, 402, 403, 404, 409, 410, 405, 406, 407, 408)

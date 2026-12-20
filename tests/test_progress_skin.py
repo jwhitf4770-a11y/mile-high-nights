@@ -153,7 +153,7 @@ class ProgressSkinTests(unittest.TestCase):
                 self.assertEqual(len(groups), 1)
                 self.assertEqual(groups[0].get("type"), "group")
                 self.assertFalse(state.evaluate(groups[0].findtext("visible")))
-        for ident in (100, 101, 102, 103, 104, 105, 109):
+        for ident in (101, 102, 103, 104, 105, 109):
             self.assertEqual(self.destination(ident, "ondown", state), ident)
         self.assertIsNone(self.home.find(".//control[@id='201']"), 'The Home bottom row moved to Settings')
 
@@ -170,10 +170,10 @@ class ProgressSkinTests(unittest.TestCase):
         next_only = self.state([item("Next episode", "episode")], [item(EMPTY_LABEL), item(EMPTY_LABEL)])
         continue_only = self.state([item("Loading...")], [item(EMPTY_LABEL), item("Paused movie", "movie")])
         for state, expected in ((next_only, 5100), (continue_only, 5200)):
-            for ident in (100, 101, 102, 103, 104, 105, 109):
+            for ident in (101, 102, 103, 104, 105, 109):
                 self.assertEqual(self.destination(ident, "ondown", state), expected)
-        self.assertEqual(self.destination(5100, "ondown", next_only), 100)
-        self.assertEqual(self.destination(5200, "onup", continue_only), 100)
+        self.assertEqual(self.destination(5100, "ondown", next_only), 101)
+        self.assertEqual(self.destination(5200, "onup", continue_only), 101)
 
     def test_empty_rows_and_unknown_longer_rows_are_conservative(self):
         self.assertFalse(self.state().evaluate("$EXP[MHNNextHasItems]"))

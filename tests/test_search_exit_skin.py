@@ -101,7 +101,7 @@ class SearchExitSkinTests(unittest.TestCase):
         button = self.control(self.home, 107)
         self.assertEqual(button.findtext('label'), 'Exit Kodi')
         self.assertEqual([node.text for node in button.findall('onclick')], ['Quit()'])
-        self.assertEqual(self.home.findtext('defaultcontrol'), '100')
+        self.assertEqual(self.home.findtext('defaultcontrol'), '101')
         self.assertIsNone(button.find('visible'))
         self.assertIsNone(button.find('enable'))
         quit_nodes = [node for node in self.home.iter()
@@ -113,7 +113,7 @@ class SearchExitSkinTests(unittest.TestCase):
 
     def test_exit_is_remote_reachable_and_fits_beside_the_clock(self):
         button = self.control(self.home, 107)
-        for ident in (100, 101, 102, 103, 104, 105, 109):
+        for ident in (101, 102, 103, 104, 105, 109):
             self.assertEqual(self.control(self.home, ident).findtext('onup'), '107')
         self.assertEqual(button.findtext('ondown'), '105')
         for direction in ('onleft', 'onright', 'onup'):

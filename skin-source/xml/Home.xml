@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <window>
   <onload>SetProperty(MHN.Progress.EmptyLabel,[COLOR gray]No results found[/COLOR],home)</onload>
-  <defaultcontrol>100</defaultcontrol>
+  <defaultcontrol>101</defaultcontrol>
   <backgroundcolor>background</backgroundcolor>
   <previouswindow>home</previouswindow>
   <controls>
@@ -55,30 +55,8 @@
       <onclick>Quit()</onclick>
       <ondown>105</ondown>
     </control>
-    <control type="button" id="100">
-      <left>60</left>
-      <top>127</top>
-      <width>246</width>
-      <height>64</height>
-      <label>My progress</label>
-      <font>font13</font>
-      <textcolor>white</textcolor>
-      <focusedcolor>mhn_focus_text</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
-      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>105</onleft>
-      <onright>101</onright>
-      <onup>107</onup>
-      <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=showsNextUp",return)</onclick>
-      <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
-      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">100</ondown>
-    </control>
     <control type="button" id="101">
-      <left>319</left>
+      <left>60</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -90,7 +68,7 @@
       <aligny>center</aligny>
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>100</onleft>
+      <onleft>105</onleft>
       <onright>102</onright>
       <onup>107</onup>
       <onclick>ActivateWindow(1159)</onclick>
@@ -99,7 +77,7 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">101</ondown>
     </control>
     <control type="button" id="102">
-      <left>578</left>
+      <left>319</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -120,7 +98,7 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">102</ondown>
     </control>
     <control type="button" id="103">
-      <left>837</left>
+      <left>578</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -141,7 +119,7 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">103</ondown>
     </control>
     <control type="button" id="109">
-      <left>1096</left>
+      <left>837</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -162,7 +140,7 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">109</ondown>
     </control>
     <control type="button" id="104">
-      <left>1355</left>
+      <left>1096</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -183,7 +161,7 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">104</ondown>
     </control>
     <control type="button" id="105">
-      <left>1614</left>
+      <left>1355</left>
       <top>127</top>
       <width>246</width>
       <height>64</height>
@@ -196,7 +174,7 @@
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>104</onleft>
-      <onright>100</onright>
+      <onright>101</onright>
       <onup>107</onup>
       <onclick>ActivateWindow(1156)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
@@ -277,7 +255,7 @@
       <height>248</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <onup>100</onup>
+      <onup>101</onup>
       <onleft>5100</onleft>
       <onright>5100</onright>
       <onback>SetFocus(100)</onback>
@@ -450,7 +428,7 @@
       </focusedlayout>
       <content target="videos" limit="18" browse="never">$VAR[WCNextEpisodes]</content>
       <ondown condition="$EXP[MHNContinueHasItems]">5200</ondown>
-      <ondown condition="!$EXP[MHNContinueHasItems]">100</ondown>
+      <ondown condition="!$EXP[MHNContinueHasItems]">101</ondown>
     </control>
     <control type="textbox">
       <left>60</left>
@@ -492,7 +470,7 @@
       <height>248</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
-      <ondown>100</ondown>
+      <ondown>101</ondown>
       <onleft>5200</onleft>
       <onright>5200</onright>
       <onback>SetFocus(100)</onback>
@@ -666,7 +644,7 @@
       <content target="videos" limit="18" browse="never">$VAR[WCContinueEpisodes]</content>
       <content target="videos" limit="18" browse="never">$VAR[WCContinueMovies]</content>
       <onup condition="$EXP[MHNNextHasItems]">5100</onup>
-      <onup condition="!$EXP[MHNNextHasItems]">100</onup>
+      <onup condition="!$EXP[MHNNextHasItems]">101</onup>
     </control>
     <control type="textbox">
       <left>60</left>

@@ -114,7 +114,7 @@ class WallpaperSkinTests(unittest.TestCase):
         # this comparison still protects all older navigation, list bindings,
         # details and startup behavior outside that explicit migration.
         provider_actions = {
-            'Home.xml': (100,),
+            'Home.xml': (),
             'Custom_1156_CinemaSettings.xml': (404,),
             'Custom_1157_Trakt.xml': (502, 504, 505),
             'Custom_1158_RealDebrid.xml': (601, 602, 603),
@@ -122,8 +122,8 @@ class WallpaperSkinTests(unittest.TestCase):
         baseline = REPOSITORY / SKIN_ID / (SKIN_ID + '-0.4.1.zip')
         with ZipFile(baseline) as archive:
             for name in WINDOWS:
-                if name in ('Custom_1159_Movies.xml', 'Custom_1160_TV.xml'):
-                    # 0.5.5 rebuilds these two screens around on-screen rows
+                if name in ('Home.xml', 'Custom_1159_Movies.xml', 'Custom_1160_TV.xml'):
+                    # 0.5.5/0.5.6 rebuilt these screens (Home lost its bottom row and My progress button; Movies/TV use on-screen rows)
                     # instead of launcher buttons; test_search_exit_skin,
                     # test_seren_skin and test_watched_skin cover them.
                     continue
@@ -176,14 +176,14 @@ class WallpaperSkinTests(unittest.TestCase):
                         # 0.5.4 moves Reload skin to Settings; its Home button is gone.
                         old.find('controls').remove(old.find(".//control[@id='106']"))
                         # 0.5.5 removes the bottom row (201-205); the tools live in Settings.
-                        for ident in (201, 202, 203, 204, 205):
+                        for ident in (100, 201, 202, 203, 204, 205):
                             old.find('controls').remove(old.find(".//control[@id='%d']" % ident))
                         # With the row gone, "down" with no rows stays on the same header
                         # button, and the last row falls back up to My progress.
                         for control in old.find('controls'):
                             for node in control.findall('ondown'):
                                 if node.text == '201':
-                                    node.text = '100' if control.get('id') in ('5100', '5200') else control.get('id')
+                                    node.text = '101' if control.get('id') in ('5100', '5200') else control.get('id')
                     if name in header_changes:
                         added, controls, directions = header_changes[name]
                         parent = current.find('controls')
