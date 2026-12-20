@@ -38,7 +38,7 @@
       <left>60</left>
       <top>215</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Trakt settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -55,9 +55,9 @@
     </control>
     <control type="button" id="402">
       <left>60</left>
-      <top>287</top>
+      <top>281</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Real-Debrid settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -74,9 +74,9 @@
     </control>
     <control type="button" id="403">
       <left>60</left>
-      <top>359</top>
+      <top>347</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Change home-screen name</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -93,9 +93,9 @@
     </control>
     <control type="button" id="404">
       <left>60</left>
-      <top>431</top>
+      <top>413</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Seren settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -113,9 +113,9 @@
     </control>
     <control type="button" id="409">
       <left>60</left>
-      <top>503</top>
+      <top>479</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Choose custom add-on</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -132,9 +132,9 @@
     </control>
     <control type="button" id="410">
       <left>60</left>
-      <top>575</top>
+      <top>545</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Clear custom shortcut</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -151,9 +151,9 @@
     </control>
     <control type="button" id="405">
       <left>60</left>
-      <top>647</top>
+      <top>611</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Kodi settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -170,9 +170,9 @@
     </control>
     <control type="button" id="406">
       <left>60</left>
-      <top>719</top>
+      <top>677</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Interface · choose a skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -189,9 +189,9 @@
     </control>
     <control type="button" id="407">
       <left>60</left>
-      <top>791</top>
+      <top>743</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Reload skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -203,14 +203,34 @@
       <onleft>407</onleft>
       <onright>407</onright>
       <onup>406</onup>
-      <ondown>408</ondown>
+      <ondown>411</ondown>
       <onclick>ReloadSkin()</onclick>
+    </control>
+    <control type="button" id="411">
+      <left>60</left>
+      <top>809</top>
+      <width>1800</width>
+      <height>58</height>
+      <label>Update add-ons</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>411</onleft>
+      <onright>411</onright>
+      <onup>407</onup>
+      <ondown>408</ondown>
+      <onclick>UpdateAddonRepos</onclick>
+      <onclick>ActivateWindow(addonbrowser,addons://outdated/,return)</onclick>
     </control>
     <control type="button" id="408">
       <left>60</left>
-      <top>863</top>
+      <top>875</top>
       <width>1800</width>
-      <height>64</height>
+      <height>58</height>
       <label>Back to home</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -221,7 +241,7 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>408</onleft>
       <onright>408</onright>
-      <onup>407</onup>
+      <onup>411</onup>
       <ondown>401</ondown>
       <onclick>ActivateWindow(home)</onclick>
     </control>

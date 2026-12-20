@@ -107,7 +107,7 @@ class WallpaperSkinTests(unittest.TestCase):
         # still match the working progress-screen baseline.
         header_changes = {
             'Home.xml': (('107', '108', '109'), range(100, 107), ('onup', 'onleft', 'onright')),
-            'Custom_1156_CinemaSettings.xml': (('409', '410'), range(401, 409), ('onup', 'ondown')),
+            'Custom_1156_CinemaSettings.xml': (('409', '410', '411'), range(401, 409), ('onup', 'ondown')),
             'Custom_1159_Movies.xml': (('105',), range(100, 105), ('onleft', 'onright')),
             'Custom_1160_TV.xml': (('105',), range(100, 104), ('onleft', 'onright')),
         }
@@ -142,7 +142,11 @@ class WallpaperSkinTests(unittest.TestCase):
                         # that intentional replacement and remote navigation.
                         for ident in (301, 302, 303):
                             old.find('controls').remove(old.find(".//control[@id='%s']" % ident))
-                        old.find('defaultcontrol').text = '304'
+                        # 0.5.3 adds one card per sport (311-314), tested in test_sports_skin.
+                        for ident in (311, 312, 313, 314):
+                            card = current.find("controls/control[@id='%s']" % ident)
+                            current.find('controls').remove(card)
+                        old.find('defaultcontrol').text = current.findtext('defaultcontrol')
                         for ident in (304, 305, 306):
                             path = ".//control[@id='%s']" % ident
                             before, after = old.find(path), current.find(path)

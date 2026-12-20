@@ -42,7 +42,7 @@ class AdultSkinTests(unittest.TestCase):
         self.assertEqual(self.adult.findtext('defaultcontrol'), '304')
         self.assertEqual(self.adult.findtext('previouswindow'), 'home')
         buttons = self.adult.findall("controls/control[@type='button']")
-        self.assertEqual([b.get('id') for b in buttons], ['304', '305', '306'])
+        self.assertEqual([b.get('id') for b in buttons], ['304', '305', '306', '307'])
 
 
 if __name__ == '__main__':

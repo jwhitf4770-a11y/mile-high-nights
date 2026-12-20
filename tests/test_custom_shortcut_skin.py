@@ -51,6 +51,9 @@ class CustomShortcutSkinTests(unittest.TestCase):
         for filename in ('Custom_1156_CinemaSettings.xml', 'SkinSettings.xml'):
             with self.subTest(screen=filename):
                 root = self.documents['xml/' + filename]
+                order = (401, 402, 403, 404, 409, 410, 405, 406, 407, 408)
+                if filename == 'Custom_1156_CinemaSettings.xml':
+                    order = (401, 402, 403, 404, 409, 410, 405, 406, 407, 411, 408)
                 self.assertEqual(self.control(root, 409).findtext('onclick'), PICK)
                 self.assertEqual(self.control(root, 410).findtext('onclick'), 'Skin.Reset(mhn.customaddon)')
                 bottom = 180

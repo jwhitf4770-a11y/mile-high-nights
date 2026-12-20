@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <window id="1155">
-  <defaultcontrol>304</defaultcontrol>
+  <defaultcontrol>311</defaultcontrol>
   <backgroundcolor>background</backgroundcolor>
   <previouswindow>home</previouswindow>
   <controls>
@@ -32,94 +32,87 @@
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Your focus: NFL · UFC · MLB</label>
+      <label>Pick a sport to see what is on now · NFL · UFC · MLB · Auto racing</label>
     </control>
-    <control type="image">
+    <control type="button" id="311">
       <left>60</left>
       <top>240</top>
-      <width>560</width>
+      <width>420</width>
       <height>390</height>
-      <texture colordiffuse="mhn_navy">colors/white.png</texture>
-    </control>
-    <control type="label">
-      <left>100</left>
-      <top>277</top>
-      <width>480</width>
-      <height>100</height>
-      <font>font60</font>
-      <textcolor>white</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
-      <aligny>center</aligny>
       <label>NFL</label>
-    </control>
-    <control type="label">
-      <left>100</left>
-      <top>397</top>
-      <width>480</width>
-      <height>60</height>
-      <font>font32</font>
-      <textcolor>grey</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
-      <aligny>center</aligny>
-      <label>Football</label>
-    </control>
-    <control type="image">
-      <left>680</left>
-      <top>240</top>
-      <width>560</width>
-      <height>390</height>
-      <texture colordiffuse="mhn_navy">colors/white.png</texture>
-    </control>
-    <control type="label">
-      <left>720</left>
-      <top>277</top>
-      <width>480</width>
-      <height>100</height>
-      <font>font60</font>
+      <font>font45</font>
       <textcolor>white</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
       <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_navy">colors/white.png</texturenofocus>
+      <onleft>314</onleft>
+      <onright>312</onright>
+      <onup>311</onup>
+      <ondown>304</ondown>
+      <onclick condition="System.AddonIsEnabled(plugin.video.sporthdme)">ActivateWindow(videos,"plugin://service.milehighnights/?view=sport&amp;sport=nfl",return)</onclick>
+      <onclick condition="![System.AddonIsEnabled(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="312">
+      <left>520</left>
+      <top>240</top>
+      <width>420</width>
+      <height>390</height>
       <label>UFC</label>
-    </control>
-    <control type="label">
-      <left>720</left>
-      <top>397</top>
-      <width>480</width>
-      <height>60</height>
-      <font>font32</font>
-      <textcolor>grey</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
-      <aligny>center</aligny>
-      <label>Fight nights</label>
-    </control>
-    <control type="image">
-      <left>1300</left>
-      <top>240</top>
-      <width>560</width>
-      <height>390</height>
-      <texture colordiffuse="mhn_navy">colors/white.png</texture>
-    </control>
-    <control type="label">
-      <left>1340</left>
-      <top>277</top>
-      <width>480</width>
-      <height>100</height>
-      <font>font60</font>
+      <font>font45</font>
       <textcolor>white</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
       <aligny>center</aligny>
-      <label>MLB</label>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_navy">colors/white.png</texturenofocus>
+      <onleft>311</onleft>
+      <onright>313</onright>
+      <onup>312</onup>
+      <ondown>305</ondown>
+      <onclick condition="System.AddonIsEnabled(plugin.video.sporthdme)">ActivateWindow(videos,"plugin://service.milehighnights/?view=sport&amp;sport=ufc",return)</onclick>
+      <onclick condition="![System.AddonIsEnabled(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
-    <control type="label">
-      <left>1340</left>
-      <top>397</top>
-      <width>480</width>
-      <height>60</height>
-      <font>font32</font>
-      <textcolor>grey</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
+    <control type="button" id="313">
+      <left>980</left>
+      <top>240</top>
+      <width>420</width>
+      <height>390</height>
+      <label>MLB</label>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
       <aligny>center</aligny>
-      <label>Baseball</label>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_navy">colors/white.png</texturenofocus>
+      <onleft>312</onleft>
+      <onright>314</onright>
+      <onup>313</onup>
+      <ondown>306</ondown>
+      <onclick condition="System.AddonIsEnabled(plugin.video.sporthdme)">ActivateWindow(videos,"plugin://service.milehighnights/?view=sport&amp;sport=mlb",return)</onclick>
+      <onclick condition="![System.AddonIsEnabled(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
+    <control type="button" id="314">
+      <left>1440</left>
+      <top>240</top>
+      <width>420</width>
+      <height>390</height>
+      <label>Auto racing</label>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_navy">colors/white.png</texturenofocus>
+      <onleft>313</onleft>
+      <onright>311</onright>
+      <onup>314</onup>
+      <ondown>306</ondown>
+      <onclick condition="System.AddonIsEnabled(plugin.video.sporthdme)">ActivateWindow(videos,"plugin://service.milehighnights/?view=sport&amp;sport=racing",return)</onclick>
+      <onclick condition="![System.AddonIsEnabled(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
     </control>
     <control type="button" id="304">
       <left>60</left>
@@ -136,7 +129,7 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>306</onleft>
       <onright>305</onright>
-      <onup>304</onup>
+      <onup>311</onup>
       <ondown>304</ondown>
       <onclick condition="System.HasAddon(plugin.video.sporthdme)">ActivateWindow(videos,"plugin://plugin.video.sporthdme/",return)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
@@ -156,7 +149,7 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>304</onleft>
       <onright>306</onright>
-      <onup>305</onup>
+      <onup>312</onup>
       <ondown>305</ondown>
       <onclick condition="System.HasAddon(plugin.video.sporthdme)">Addon.OpenSettings(plugin.video.sporthdme)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.sporthdme)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
@@ -176,7 +169,7 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>305</onleft>
       <onright>304</onright>
-      <onup>306</onup>
+      <onup>313</onup>
       <ondown>306</ondown>
       <onclick>ActivateWindow(home)</onclick>
     </control>
@@ -189,7 +182,7 @@
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Open Sport HD, then choose Live Events and select an event inside the add-on.</label>
+      <label>Each sport lists the live events Sport HD shows right now. Nothing listed means nothing is on.</label>
     </control>
     <control type="label">
       <left>60</left>
