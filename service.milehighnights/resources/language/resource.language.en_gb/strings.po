@@ -1,0 +1,17 @@
+# Mile High Nights Companion strings
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "Speed"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Keep Movies and TV lists ready in the background"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Check for new items every (minutes)"
+msgstr ""

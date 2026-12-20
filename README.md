@@ -1,6 +1,6 @@
 # Mile High Nights
 
-**Mile High Nights 0.5.0** is a custom Kodi 21.x skin for NVIDIA Shield, using
+**Mile High Nights 0.5.2** is a custom Kodi 21.x skin for NVIDIA Shield, using
 Broncos navy, orange and white. **Seren supplies Movies and TV; Sport HD supplies
 the sports entry.** This release includes the requested stadium portrait,
 selected posters/descriptions, Trakt ratings, watched checkmarks, movie and TV
@@ -8,9 +8,9 @@ search, a configurable Custom shortcut and Exit Kodi.
 
 | Package | Version |
 | --- | --- |
-| Mile High Nights skin | 0.5.0 |
-| Mile High Nights Companion | 1.2.0 |
-| Mile High Nights Setup Wizard | 1.1.0 |
+| Mile High Nights skin | 0.5.2 |
+| Mile High Nights Companion | 1.3.0 |
+| Mile High Nights Setup Wizard | 1.2.0 |
 
 The source, packages and installation source are public. The repository bootstrap
 stays at 1.0.0; its version does not represent the current skin version.
@@ -42,7 +42,7 @@ playback sources. Existing Crew/ResolveURL installations are not removed and
 their account tokens are not copied into Seren.
 
 If the wizard needs a direct update, install
-[script.milehighnights.setup-1.1.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/script.milehighnights.setup-1.1.0.zip)
+[script.milehighnights.setup-1.2.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/script.milehighnights.setup-1.2.0.zip)
 with **Install from zip file**, after installing the repository.
 
 See [Mile_High_Nights_Setup.md](Mile_High_Nights_Setup.md) for the complete sequence.
@@ -84,9 +84,9 @@ claim a completed sync or a connected account just because an action was launche
 | Add-on ID | Version | Canonical package |
 | --- | --- | --- |
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
-| `skin.whitfieldcinema` | `0.5.0` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.0.zip` |
-| `service.milehighnights` | `1.2.0` | `service.milehighnights/service.milehighnights-1.2.0.zip` |
-| `script.milehighnights.setup` | `1.1.0` | `script.milehighnights.setup/script.milehighnights.setup-1.1.0.zip` |
+| `skin.whitfieldcinema` | `0.5.2` | `skin.whitfieldcinema/skin.whitfieldcinema-0.5.2.zip` |
+| `service.milehighnights` | `1.3.0` | `service.milehighnights/service.milehighnights-1.3.0.zip` |
+| `script.milehighnights.setup` | `1.2.0` | `script.milehighnights.setup/script.milehighnights.setup-1.2.0.zip` |
 | `repository.seren.maintained` | `1.0.0` | `repository.seren.maintained/repository.seren.maintained-1.0.0.zip` |
 | `repository.bugatsinho` | `2.8` | `repository.bugatsinho/repository.bugatsinho-2.8.zip` |
 
@@ -127,7 +127,7 @@ and licenses are included in its archive.
 The current skin ZIP SHA-256 is:
 
 ```text
-a502a9fec48bf2f6e27129730ec83f8802ad5915c33365edff666744093c1a1a
+792477696871be06a00e74a063c35734d1e802ac11f9ca872bd913c66b56a8d3
 ```
 
 Estuary remains credited to **phil65 and Ichabod Fletchman**. Original GPL v2,

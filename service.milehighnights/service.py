@@ -7,7 +7,14 @@ open provider databases, or read account settings.
 SPDX-License-Identifier: GPL-3.0-only
 """
 
+import json
+import threading
+import time
+from uuid import uuid4
+
 from mhn_ratings import Rating, RatingController, Selection
+from mhn_warmup import (DEFAULT_INTERVAL_MIN, WarmupScheduler, get_directory_request,
+                        playback_refresh_properties)
 
 
 SKIN_ID = 'skin.whitfieldcinema'
@@ -58,12 +65,66 @@ def current_selection(kodi):
     return None
 
 
+BUMP_DELAY = 4.0  # seconds after playback ends, so Seren/Trakt can record it
+
+
+def run_warmup(xbmc, xbmcaddon, monitor):
+    """Background thread: keep Seren's list cache warm while Kodi is idle."""
+
+    def setting_enabled():
+        try:
+            return xbmcaddon.Addon().getSetting('warmup.enabled').lower() != 'false'
+        except Exception:
+            return True
+
+    def setting_interval():
+        try:
+            return xbmcaddon.Addon().getSetting('warmup.interval')
+        except Exception:
+            return DEFAULT_INTERVAL_MIN
+
+    def usable():
+        return (setting_enabled()
+                and xbmc.getSkinDir() == SKIN_ID
+                and xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.seren)'))
+
+    def busy():
+        return bool(xbmc.getCondVisibility(
+            'Player.HasMedia | System.HasActiveModalDialog | Library.IsScanningVideo'))
+
+    def fetch(route):
+        reply = json.loads(xbmc.executeJSONRPC(get_directory_request(route)))
+        return 'error' not in reply
+
+    scheduler = WarmupScheduler(time.monotonic, busy, usable, fetch, setting_interval())
+    while not monitor.waitForAbort(2.0):
+        try:
+            scheduler.set_interval(setting_interval())
+            scheduler.tick()
+        except RuntimeError:
+            continue  # a skin switch can briefly invalidate Kodi's state
+
+
 def run():
     import xbmc
+    import xbmcaddon
     import xbmcgui
 
     window = xbmcgui.Window(10000)
-    monitor = xbmc.Monitor()
+    bump_at = []  # (due time, property names), filled by the notification hook
+
+    class PlaybackMonitor(xbmc.Monitor):
+        def onNotification(self, sender, method, data):
+            if method != 'Player.OnStop':
+                return
+            try:
+                names = playback_refresh_properties(json.loads(data))
+            except ValueError:
+                names = playback_refresh_properties(None)
+            bump_at.append((time.monotonic() + BUMP_DELAY, names))
+
+    monitor = PlaybackMonitor()
+    threading.Thread(target=run_warmup, args=(xbmc, xbmcaddon, monitor), daemon=True).start()
 
     def publish(prop, value):
         if value:
@@ -81,6 +142,11 @@ def run():
             except RuntimeError:
                 selection = None
             controller.tick(selection)
+            while bump_at and bump_at[0][0] <= time.monotonic():
+                _, names = bump_at.pop(0)
+                nonce = uuid4().hex
+                for name in names:
+                    window.setProperty(name, nonce)
             if monitor.waitForAbort(0.2 if selection is not None else 0.5):
                 break
     finally:

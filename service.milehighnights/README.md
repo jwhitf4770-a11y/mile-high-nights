@@ -1,4 +1,4 @@
-# Mile High Nights Companion 1.2.0
+# Mile High Nights Companion 1.3.0
 
 Kodi 21.x integration for the Seren edition of Mile High Nights. Source and tests
 are included under GPL-3.0-only. This project uses Trakt but is not endorsed or
