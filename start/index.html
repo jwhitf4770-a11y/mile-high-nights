@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mile High Nights: start here</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #061425; color: #fff; font: 18px/1.6 system-ui, sans-serif; }
+    main { max-width: 760px; padding: 40px 22px 64px; margin: auto; }
+    h1 { margin: 0 0 4px; line-height: 1.2; font-size: clamp(30px, 6vw, 46px); }
+    h2 { margin: 36px 0 8px; font-size: 24px; }
+    p, li { color: #d3deea; }
+    small { color: #b8c9da; }
+    .addr { display: block; margin: 12px 0; padding: 16px 18px; background: #0d2740; border: 2px solid #fb4f14; border-radius: 8px;
+            font: 700 clamp(16px, 4.4vw, 22px)/1.4 ui-monospace, Menlo, Consolas, monospace; color: #fff; overflow-wrap: anywhere; user-select: all; }
+    ol { padding-left: 24px; }
+    li { margin: 10px 0; }
+    b { color: #fff; }
+    a { color: #fff; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    a:hover { color: #fb4f14; }
+    .note { margin: 18px 0; padding: 12px 16px; background: #0d2740; border-left: 5px solid #fb4f14; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>KODI 21 · NVIDIA SHIELD</small>
+    <h1>Mile High Nights: start here</h1>
+    <p>Eight steps, about ten minutes. After step 6 the setup wizard walks you through everything else.</p>
+
+    <h2>Before you start</h2>
+    <p>You need a <b>Real-Debrid</b> account (paid) and a free <b>Trakt</b> account. Have a phone or computer nearby: Kodi will show a code to enter on each website.</p>
+
+    <h2>The address to type</h2>
+    <p>This is the only address you need. Type it exactly, including <b>https://</b> and the slash at the end:</p>
+    <code class="addr">https://jwhitf4770-a11y.github.io/mile-high-nights/</code>
+    <p><small>Not the page you are reading now. Use the address above.</small></p>
+
+    <h2>Steps</h2>
+    <ol>
+      <li><b>Allow add-on installs.</b> Settings → System → Add-ons → turn on <b>Unknown sources</b>, then choose Yes.</li>
+      <li><b>Add the source.</b> Settings → File manager → <b>Add source</b> → choose <b>&lt;None&gt;</b> → type the address above → name it <b>mhn</b> → OK.</li>
+      <li><b>Install the repository.</b> Add-ons → Install from zip file → <b>mhn</b> → <a href="../repository.milehighnights-1.0.0.zip">repository.milehighnights-1.0.0.zip</a>. Wait for the "installed" message.</li>
+      <li><b>Install the wizard.</b> Add-ons → Install from repository → <b>Mile High Nights Repository</b> → Program add-ons → <b>Mile High Nights Setup Wizard</b> → Install.</li>
+      <li><b>Open it.</b> Add-ons → Program add-ons → Mile High Nights Setup Wizard → Run. Say Yes to the guided setup.</li>
+      <li><b>Follow the prompts.</b> It installs the add-ons (press Yes or OK on every Kodi prompt), then opens Trakt, Real-Debrid and the movie sources one at a time. When Kodi shows a code, open the website on your phone and enter it.</li>
+      <li><b>Switch the skin.</b> The last step loads Mile High Nights. Press <b>Yes</b> when Kodi asks to keep it.</li>
+      <li><b>Pick a movie.</b> Updates then arrive by themselves each time Kodi starts.</li>
+    </ol>
+
+    <div class="note">If the wizard closes after a Kodi prompt, just open it again. It remembers where you stopped.</div>
+
+    <h2>Something wrong?</h2>
+    <ul>
+      <li>"Could not connect" when adding the source: check the address has <b>https://</b> and ends with a slash.</li>
+      <li>No streams in Seren: open the wizard and choose <b>Install Seren providers</b>.</li>
+      <li>Start over: in the wizard choose <b>Reset first-time setup</b>. Your add-ons and accounts are not touched.</li>
+    </ul>
+  </main>
+</body>
+</html>

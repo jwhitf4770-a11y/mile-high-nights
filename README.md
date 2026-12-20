@@ -17,6 +17,8 @@ stays at 1.0.0; its version does not represent the current skin version.
 
 ## Install or update
 
+**New to this? Send people to the step-by-step page:** <https://jwhitf4770-a11y.github.io/mile-high-nights/start/>
+
 **Existing installation:** use Kodi's **Add-ons → sidebar → Check for updates**,
 then update the three Mile High Nights packages above. Run **Program add-ons →
 Mile High Nights Setup Wizard → Start / Repair setup**.
