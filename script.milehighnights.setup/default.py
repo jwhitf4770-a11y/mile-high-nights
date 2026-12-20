@@ -8,8 +8,9 @@ import time
 import xbmc
 import xbmcgui
 
+from resources.lib.first_time import BY_KEY, SKIPPABLE, STEPS, FirstTimeState, JsonFileStore
 from resources.lib.setup_core import (
-    COMPANION, CUMINATION, SEREN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
+    COMPANION, CUMINATION, SEREN, SKIN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
 )
 
 TITLE = "Mile High Nights Setup"
@@ -201,11 +202,79 @@ def open_settings(backend, dialog):
     return False
 
 
+FIRST_TIME_ACCOUNT_ACTIONS = {
+    "trakt": ((TRAKT,), "RunScript(script.trakt,action=auth_info)"),
+    "trakt_seren": ((SEREN,), "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)"),
+    "realdebrid": ((COMPANION, SEREN), "RunScript(service.milehighnights,action=authorize_realdebrid)"),
+    "scrobbling": ((COMPANION, TRAKT, SEREN), "RunScript(service.milehighnights,action=configure_scrobbling)"),
+}
+
+
+def first_time_store():
+    import xbmcvfs
+    folder = xbmcvfs.translatePath("special://profile/addon_data/script.milehighnights.setup/")
+    if not xbmcvfs.exists(folder):
+        xbmcvfs.mkdirs(folder)
+    return JsonFileStore(folder + "first_time.json")
+
+
+def first_time(backend, controller, dialog, store):
+    """Guided setup for a new user. Returns True when the wizard must exit."""
+    state = FirstTimeState(store)
+    if state.pending:
+        step = BY_KEY[state.pending]
+        if dialog.yesno(TITLE, step.confirm + "\n\nChoose No if it did not finish. You can try that step again."):
+            state.complete(step.key)
+        else:
+            state.clear_pending()
+    while not backend.abort_requested():
+        step = state.next_step()
+        if step is None:
+            skipped = [BY_KEY[k].title for k in state.skipped]
+            message = "First-time setup is finished. Enjoy Mile High Nights."
+            if skipped:
+                message += "\n\nSkipped: " + "; ".join(skipped) + ". Run First-time setup again to finish them."
+            dialog.ok(TITLE, message)
+            return False
+        header = "Step %d of %d: %s\n\n%s" % (state.number(step), len(STEPS), step.title, step.intro)
+        choices = ["Start this step"]
+        if step.key in SKIPPABLE:
+            choices.append("Skip this step")
+        choices.append("Exit")
+        picked = dialog.select(header, choices)
+        if picked in (-1, len(choices) - 1):
+            return False
+        if choices[picked] == "Skip this step":
+            state.skip(step.key)
+            continue
+        if step.key == "install":
+            report = controller.run()
+            if report.code == "ready":
+                state.complete("install")
+                continue
+            return show_setup_result(report, controller, backend, dialog)
+        if step.key == "skin":
+            if activate(controller, dialog):
+                if backend.active_skin() == SKIN.addonid:
+                    state.complete("skin")
+                else:
+                    state.start_pending("skin")
+                return True
+            continue
+        requirements, command = FIRST_TIME_ACCOUNT_ACTIONS[step.key]
+        state.start_pending(step.key)
+        if launch_account_action(backend, dialog, requirements,
+                                 step.intro + "\n\nWhen you finish, reopen Mile High Nights Setup and choose First-time setup.", command, confirm=step.key == "scrobbling"):
+            return True
+        state.clear_pending()
+    return False
+
+
 def main():
     backend = KodiBackend()
     dialog = xbmcgui.Dialog()
     controller = SetupController(backend, KodiProgress())
-    options = ["Start / Repair setup", "Status: installed versions and configured skin",
+    options = ["First-time setup (guided, start here)", "Start / Repair setup", "Status: installed versions and configured skin",
                "Connect Trakt: official add-on", "Connect Trakt: Seren",
                "Connect Real-Debrid: Seren", "Configure official Trakt scrobbling",
                "Activate Mile High Nights skin", "Check for add-on updates",
@@ -215,40 +284,43 @@ def main():
         if backend.native_dialog_open():
             return
         selected = dialog.select(TITLE, options)
-        if selected in (-1, 11):
+        if selected in (-1, 12):
             return
         try:
             if selected == 0:
+                if first_time(backend, controller, dialog, first_time_store()):
+                    return
+            elif selected == 1:
                 dialog.ok(TITLE, "Kodi will ask before installing missing add-ons. Finish each native prompt. If an account dialog opens and the wizard closes, reopen this wizard and choose Start / Repair to continue.")
                 if show_setup_result(controller.run(), controller, backend, dialog):
                     return
-            elif selected == 1:
+            elif selected == 2:
                 dialog.textviewer(TITLE, controller.status_text())
-            elif selected in (2, 3, 4, 5):
+            elif selected in (3, 4, 5, 6):
                 actions = {
-                    2: ((TRAKT,), "The official Trakt add-on will open its authorization. " + resume,
+                    3: ((TRAKT,), "The official Trakt add-on will open its authorization. " + resume,
                         "RunScript(script.trakt,action=auth_info)", False),
-                    3: ((SEREN,), "Seren will open its Trakt authorization. Connect the same Trakt account as the official add-on. " + resume,
+                    4: ((SEREN,), "Seren will open its Trakt authorization. Connect the same Trakt account as the official add-on. " + resume,
                         "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)", False),
-                    4: ((COMPANION, SEREN), "Enable Real-Debrid in Seren and open Seren's authorization. " + resume,
+                    5: ((COMPANION, SEREN), "Enable Real-Debrid in Seren and open Seren's authorization. " + resume,
                         "RunScript(service.milehighnights,action=authorize_realdebrid)", False),
-                    5: ((COMPANION, TRAKT, SEREN), "Use the official Trakt add-on for movie and episode scrobbling, including plugin playback, and turn off Seren's duplicate scrobbling? The companion will apply these preferences. Reopen this wizard afterward.",
+                    6: ((COMPANION, TRAKT, SEREN), "Use the official Trakt add-on for movie and episode scrobbling, including plugin playback, and turn off Seren's duplicate scrobbling? The companion will apply these preferences. Reopen this wizard afterward.",
                         "RunScript(service.milehighnights,action=configure_scrobbling)", True),
                 }
                 if launch_account_action(backend, dialog, *actions[selected]):
                     return
-            elif selected == 6:
+            elif selected == 7:
                 if activate(controller, dialog):
                     return
-            elif selected == 7:
+            elif selected == 8:
                 open_updates(backend)
                 return
-            elif selected == 8:
+            elif selected == 9:
                 if open_settings(backend, dialog):
                     return
-            elif selected == 9:
-                dialog.textviewer("Mile High Nights — Skin file check", backend.skin_files_report())
             elif selected == 10:
+                dialog.textviewer("Mile High Nights — Skin file check", backend.skin_files_report())
+            elif selected == 11:
                 if launch_account_action(backend, dialog, (SEREN,),
                         "Open Seren's Provider tools. Configure providers there; this wizard does not supply or install provider packages.",
                         "ActivateWindow(videos,plugin://plugin.video.seren/?action=providerTools,return)"):

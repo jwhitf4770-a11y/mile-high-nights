@@ -450,10 +450,10 @@ class NativeUiTests(unittest.TestCase):
 
     def test_account_menu_uses_seren_routes_and_exits_for_native_prompts(self):
         commands = {
-            2: "RunScript(script.trakt,action=auth_info)",
-            3: "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)",
-            4: "RunScript(service.milehighnights,action=authorize_realdebrid)",
-            5: "RunScript(service.milehighnights,action=configure_scrobbling)",
+            3: "RunScript(script.trakt,action=auth_info)",
+            4: "RunPlugin(plugin://plugin.video.seren/?action=authTrakt)",
+            5: "RunScript(service.milehighnights,action=authorize_realdebrid)",
+            6: "RunScript(service.milehighnights,action=configure_scrobbling)",
         }
         for choice, command in commands.items():
             with self.subTest(choice=choice):
@@ -474,9 +474,9 @@ class NativeUiTests(unittest.TestCase):
                 self.assertIn("Connect Trakt: Seren", labels)
                 self.assertIn("Connect Real-Debrid: Seren", labels)
                 self.assertFalse(any("Crew" in label or "ResolveURL" in label for label in labels))
-                if choice == 4:
-                    self.assertIn("Enable Real-Debrid in Seren", dialog.ok.call_args.args[1])
                 if choice == 5:
+                    self.assertIn("Enable Real-Debrid in Seren", dialog.ok.call_args.args[1])
+                if choice == 6:
                     self.assertIn("turn off Seren's duplicate scrobbling", dialog.yesno.call_args.args[1])
 
     def test_account_action_refuses_an_old_companion_without_launching_unknown_action(self):
@@ -522,7 +522,7 @@ class NativeUiTests(unittest.TestCase):
     def test_provider_tools_opens_native_directory_without_installing_a_package(self):
         backend = Backend()
         controller = Mock()
-        self.dialog.select.return_value = 10
+        self.dialog.select.return_value = 11
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
@@ -537,7 +537,7 @@ class NativeUiTests(unittest.TestCase):
     def test_provider_tools_requires_seren_before_opening_its_directory(self):
         backend = Backend()
         del backend.installed[SEREN.addonid]
-        self.dialog.select.side_effect = [10, 11]
+        self.dialog.select.side_effect = [11, 12]
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
@@ -602,7 +602,7 @@ class NativeUiTests(unittest.TestCase):
         backend = Backend()
         controller = Mock()
         controller.activate_skin.return_value = Report("native_dialog_active", "Paused")
-        self.dialog.select.return_value = 6
+        self.dialog.select.return_value = 7
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
@@ -614,7 +614,7 @@ class NativeUiTests(unittest.TestCase):
         backend = Backend()
         controller = Mock()
         controller.activate_skin.return_value = Report("skin_active", "Mile High Nights is active.")
-        self.dialog.select.return_value = 6
+        self.dialog.select.return_value = 7
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
@@ -635,7 +635,7 @@ class NativeUiTests(unittest.TestCase):
         backend = Backend()
         backend.skin_files_report = Mock(return_value="Read-only skin file report")
         controller = Mock()
-        self.dialog.select.side_effect = [9, 11]
+        self.dialog.select.side_effect = [10, 12]
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module, "SetupController", return_value=controller), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
@@ -650,13 +650,146 @@ class NativeUiTests(unittest.TestCase):
     def test_new_exit_index_exits_without_running_diagnostics(self):
         backend = Backend()
         backend.skin_files_report = Mock()
-        self.dialog.select.return_value = 11
+        self.dialog.select.return_value = 12
         with patch.object(self.module, "KodiBackend", return_value=backend), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
         backend.skin_files_report.assert_not_called()
         self.dialog.select.assert_called_once()
 
+
+
+class MemoryStore:
+    def __init__(self, data=None):
+        self.data = data or {}
+
+    def load(self):
+        return copy.deepcopy(self.data)
+
+    def save(self, data):
+        self.data = copy.deepcopy(data)
+
+
+class FirstTimeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.xbmc = types.SimpleNamespace(executebuiltin=Mock(), getCondVisibility=Mock(return_value=False))
+        spec = importlib.util.spec_from_file_location("mhn_setup_first_time", Path(__file__).resolve().parents[1] / "default.py")
+        cls.module = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {"xbmc": cls.xbmc, "xbmcgui": types.SimpleNamespace()}):
+            spec.loader.exec_module(cls.module)
+
+    def setUp(self):
+        self.xbmc.executebuiltin.reset_mock()
+        self.dialog = Mock()
+        self.dialog.yesno.return_value = True
+        self.backend = Backend()
+        self.backend.active_skin = lambda: "skin.estuary"
+        self.controller = Mock()
+        self.controller.run.return_value = Report("ready", "Ready")
+
+    def run_flow(self, store):
+        return self.module.first_time(self.backend, self.controller, self.dialog, store)
+
+    def test_new_user_installs_then_stops_at_trakt_with_a_pending_marker(self):
+        store = MemoryStore()
+        self.dialog.select.side_effect = [0, 0]  # install, then start Trakt
+        self.assertTrue(self.run_flow(store))
+        self.controller.run.assert_called_once()
+        self.xbmc.executebuiltin.assert_called_once_with("RunScript(script.trakt,action=auth_info)", True)
+        self.assertEqual(store.data["done"], ["install"])
+        self.assertEqual(store.data["pending"], "trakt")
+        header = self.dialog.select.call_args_list[1].args[0]
+        self.assertIn("Step 2 of 6", header)
+        self.assertIn("trakt.tv", header)
+
+    def test_returning_user_confirms_the_pending_step_and_moves_on(self):
+        store = MemoryStore({"done": ["install"], "pending": "trakt"})
+        self.dialog.select.side_effect = [0]
+        self.assertTrue(self.run_flow(store))
+        self.assertIn("Did Trakt say it is connected?", self.dialog.yesno.call_args.args[1])
+        self.assertEqual(store.data["done"], ["install", "trakt"])
+        self.xbmc.executebuiltin.assert_called_once_with("RunPlugin(plugin://plugin.video.seren/?action=authTrakt)", True)
+        self.assertEqual(store.data["pending"], "trakt_seren")
+
+    def test_declining_confirmation_offers_the_same_step_again(self):
+        store = MemoryStore({"done": ["install"], "pending": "trakt"})
+        self.dialog.yesno.return_value = False
+        self.dialog.select.side_effect = [-1]
+        self.assertFalse(self.run_flow(store))
+        self.assertEqual(store.data["done"], ["install"])
+        self.assertIsNone(store.data["pending"])
+        self.assertIn("Step 2 of 6", self.dialog.select.call_args.args[0])
+
+    def test_optional_account_steps_can_be_skipped_but_install_and_skin_cannot(self):
+        store = MemoryStore({"done": ["install"]})
+        labels = []
+        def pick(header, choices):
+            labels.append(choices)
+            return choices.index("Skip this step") if "Skip this step" in choices else len(choices) - 1
+        self.dialog.select.side_effect = pick
+        self.assertFalse(self.run_flow(store))
+        self.assertEqual(store.data["skipped"], ["trakt", "trakt_seren", "realdebrid", "scrobbling"])
+        self.assertEqual(labels[-1], ["Start this step", "Exit"])  # skin step
+        self.xbmc.executebuiltin.assert_not_called()
+
+    def test_finished_setup_lists_skipped_steps(self):
+        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "scrobbling", "skin"], "skipped": ["realdebrid"]})
+        self.assertFalse(self.run_flow(store))
+        message = self.dialog.ok.call_args.args[1]
+        self.assertIn("finished", message)
+        self.assertIn("Connect Real-Debrid", message)
+        self.dialog.select.assert_not_called()
+
+    def test_failed_install_does_not_mark_done_or_start_accounts(self):
+        store = MemoryStore()
+        self.controller.run.return_value = Report("install_incomplete", "Something did not install.")
+        self.dialog.yesno.return_value = False
+        self.dialog.select.side_effect = [0]
+        self.assertFalse(self.run_flow(store))
+        self.assertEqual(store.data.get("done", []), [])
+        self.dialog.yesno.assert_called_once()
+        self.xbmc.executebuiltin.assert_not_called()
+
+    def test_missing_addon_clears_the_pending_marker(self):
+        store = MemoryStore({"done": ["install"]})
+        del self.backend.installed[TRAKT.addonid]
+        self.dialog.select.side_effect = [0, -1]
+        self.assertFalse(self.run_flow(store))
+        self.assertIsNone(store.data["pending"])
+        self.xbmc.executebuiltin.assert_not_called()
+
+    def test_exit_keeps_progress_and_runs_nothing(self):
+        store = MemoryStore()
+        self.dialog.select.side_effect = [1]
+        self.assertFalse(self.run_flow(store))
+        self.controller.run.assert_not_called()
+
+    def test_skin_step_completes_only_when_the_skin_is_really_active(self):
+        store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "scrobbling"]})
+        self.controller.activate_skin.return_value = Report("skin_active", "Active")
+        self.backend.active_skin = lambda: "skin.whitfieldcinema"
+        self.dialog.select.side_effect = [0]
+        self.assertTrue(self.run_flow(store))
+        self.assertIn("skin", store.data["done"])
+        self.assertIsNone(store.data["pending"])
+
+    def test_state_ignores_unknown_keys_and_unreadable_files(self):
+        from resources.lib.first_time import FirstTimeState, JsonFileStore
+        state = FirstTimeState(MemoryStore({"done": ["bogus", "install"], "pending": "nonsense"}))
+        self.assertEqual(state.done, ["install"])
+        self.assertIsNone(state.pending)
+        self.assertEqual(JsonFileStore("/nonexistent/first_time.json").load(), {})
+
+    def test_menu_lists_first_time_setup_first(self):
+        backend = Backend()
+        dialog = Mock()
+        dialog.select.return_value = 12
+        with patch.object(self.module, "KodiBackend", return_value=backend), \
+                patch.object(self.module.xbmcgui, "Dialog", return_value=dialog, create=True):
+            self.module.main()
+        self.assertIn("First-time setup", dialog.select.call_args.args[1][0])
+        self.assertEqual(dialog.select.call_args.args[1][12], "Exit")
 
 
 
