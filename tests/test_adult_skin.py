@@ -54,3 +54,26 @@ class AdultSkinTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AdultHomeMenuTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.adult = skin_documents()['xml/Custom_1161_Adult.xml']
+
+    def test_cumination_home_menu_is_an_on_screen_row_that_opens_its_folders(self):
+        row = self.adult.find(".//control[@id='7500']")
+        self.assertEqual(row.findtext('content'), 'plugin://plugin.video.cumination/')
+        self.assertEqual(row.findtext('visible'), 'System.HasAddon(plugin.video.cumination)')
+        clicks = [(n.get('condition'), n.text) for n in row.findall('onclick')]
+        self.assertEqual(clicks, [
+            ('Container(7500).ListItem.IsFolder', 'ActivateWindow(videos,"$INFO[Container(7500).ListItem.FolderPath]",return)'),
+            ('!Container(7500).ListItem.IsFolder', 'PlayMedia($INFO[Container(7500).ListItem.FileNameAndPath])'),
+        ])
+        self.assertEqual(row.findtext('ondown'), '304')
+
+    def test_top_buttons_reach_the_row_only_when_it_has_items(self):
+        for ident in (304, 305, 306):
+            ups = {n.get('condition'): n.text for n in self.adult.find(".//control[@id='%d']" % ident).findall('onup')}
+            self.assertEqual(ups['Integer.IsGreater(Container(7500).NumItems,0)'], '7500')
+            self.assertEqual(ups['!Integer.IsGreater(Container(7500).NumItems,0)'], str(ident))

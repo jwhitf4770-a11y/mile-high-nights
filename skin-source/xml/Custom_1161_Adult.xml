@@ -43,25 +43,98 @@
     </control>
     <control type="label">
       <left>100</left>
-      <top>300</top>
+      <top>256</top>
       <width>1720</width>
-      <height>100</height>
-      <font>font60</font>
+      <height>60</height>
+      <font>font32</font>
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Cumination</label>
+      <label>Cumination menu · you must be 18 or older</label>
+    </control>
+    <control type="list" id="7500">
+      <left>100</left>
+      <top>335</top>
+      <width>1720</width>
+      <height>270</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>200</scrolltime>
+      <onleft>7500</onleft>
+      <onright>7500</onright>
+      <onup>7500</onup>
+      <ondown>304</ondown>
+      <visible>System.HasAddon(plugin.video.cumination)</visible>
+      <itemlayout width="340" height="270">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>324</width>
+          <height>250</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>112</left>
+          <top>30</top>
+          <width>100</width>
+          <height>100</height>
+          <aspectratio>keep</aspectratio>
+          <texture>$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>150</top>
+          <width>300</width>
+          <height>80</height>
+          <font>font13</font>
+          <textcolor>white</textcolor>
+          <aligny>center</aligny>
+          <align>center</align>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </itemlayout>
+      <focusedlayout width="340" height="270">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>324</width>
+          <height>250</height>
+          <texture colordiffuse="button_focus">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>112</left>
+          <top>30</top>
+          <width>100</width>
+          <height>100</height>
+          <aspectratio>keep</aspectratio>
+          <texture>$INFO[ListItem.Icon]</texture>
+        </control>
+        <control type="label">
+          <left>12</left>
+          <top>150</top>
+          <width>300</width>
+          <height>80</height>
+          <font>font13</font>
+          <textcolor>mhn_focus_text</textcolor>
+          <aligny>center</aligny>
+          <align>center</align>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </focusedlayout>
+      <content target="videos" limit="16" browse="never">plugin://plugin.video.cumination/</content>
+      <onclick condition="Container(7500).ListItem.IsFolder">ActivateWindow(videos,"$INFO[Container(7500).ListItem.FolderPath]",return)</onclick>
+      <onclick condition="!Container(7500).ListItem.IsFolder">PlayMedia($INFO[Container(7500).ListItem.FileNameAndPath])</onclick>
     </control>
     <control type="label">
       <left>100</left>
       <top>420</top>
       <width>1720</width>
-      <height>60</height>
-      <font>font32</font>
+      <height>80</height>
+      <font>font27</font>
       <textcolor>grey</textcolor>
-      <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Adult video add-on. You must be 18 or older.</label>
+      <align>center</align>
+      <label>Loading the Cumination menu…</label>
+      <visible>System.HasAddon(plugin.video.cumination) + Integer.IsEqual(Container(7500).NumItems,0)</visible>
     </control>
     <control type="button" id="304">
       <left>60</left>
@@ -78,7 +151,8 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>306</onleft>
       <onright>305</onright>
-      <onup>304</onup>
+      <onup condition="!Integer.IsGreater(Container(7500).NumItems,0)">304</onup>
+      <onup condition="Integer.IsGreater(Container(7500).NumItems,0)">7500</onup>
       <ondown>307</ondown>
       <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://plugin.video.cumination/",return)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
@@ -98,7 +172,8 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>304</onleft>
       <onright>306</onright>
-      <onup>305</onup>
+      <onup condition="!Integer.IsGreater(Container(7500).NumItems,0)">305</onup>
+      <onup condition="Integer.IsGreater(Container(7500).NumItems,0)">7500</onup>
       <ondown>308</ondown>
       <onclick condition="System.HasAddon(plugin.video.cumination)">Addon.OpenSettings(plugin.video.cumination)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
@@ -118,7 +193,8 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>305</onleft>
       <onright>304</onright>
-      <onup>306</onup>
+      <onup condition="!Integer.IsGreater(Container(7500).NumItems,0)">306</onup>
+      <onup condition="Integer.IsGreater(Container(7500).NumItems,0)">7500</onup>
       <ondown>309</ondown>
       <onclick>ActivateWindow(home)</onclick>
     </control>
