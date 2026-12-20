@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="1161">
+  <defaultcontrol>304</defaultcontrol>
+  <backgroundcolor>background</backgroundcolor>
+  <previouswindow>home</previouswindow>
+  <controls>
+    <include>MHNStadiumBackground</include>
+    <control type="image">
+      <left>60</left>
+      <top>51</top>
+      <width>7</width>
+      <height>42</height>
+      <texture colordiffuse="button_focus">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>85</left>
+      <top>43</top>
+      <width>1420</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>ADULT</label>
+    </control>
+    <control type="label">
+      <left>64</left>
+      <top>120</top>
+      <width>1790</width>
+      <height>60</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Adults only · Powered by Cumination</label>
+    </control>
+    <control type="image">
+      <left>60</left>
+      <top>240</top>
+      <width>1800</width>
+      <height>390</height>
+      <texture colordiffuse="mhn_navy">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>100</left>
+      <top>300</top>
+      <width>1720</width>
+      <height>100</height>
+      <font>font60</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Cumination</label>
+    </control>
+    <control type="label">
+      <left>100</left>
+      <top>420</top>
+      <width>1720</width>
+      <height>60</height>
+      <font>font32</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Adult video add-on. You must be 18 or older.</label>
+    </control>
+    <control type="button" id="304">
+      <left>60</left>
+      <top>705</top>
+      <width>560</width>
+      <height>64</height>
+      <label>Open Cumination</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>306</onleft>
+      <onright>305</onright>
+      <onup>304</onup>
+      <ondown>304</ondown>
+      <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://plugin.video.cumination/",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
+    </control>
+    <control type="button" id="305">
+      <left>680</left>
+      <top>705</top>
+      <width>560</width>
+      <height>64</height>
+      <label>Cumination settings</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>304</onleft>
+      <onright>306</onright>
+      <onup>305</onup>
+      <ondown>305</ondown>
+      <onclick condition="System.HasAddon(plugin.video.cumination)">Addon.OpenSettings(plugin.video.cumination)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
+    </control>
+    <control type="button" id="306">
+      <left>1300</left>
+      <top>705</top>
+      <width>560</width>
+      <height>64</height>
+      <label>Home</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>305</onleft>
+      <onright>304</onright>
+      <onup>306</onup>
+      <ondown>306</ondown>
+      <onclick>ActivateWindow(home)</onclick>
+    </control>
+    <control type="label">
+      <left>60</left>
+      <top>935</top>
+      <width>1780</width>
+      <height>70</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Cumination is not installed. Open Kodi Add-ons to install it.</label>
+      <visible>!System.HasAddon(plugin.video.cumination)</visible>
+    </control>
+  </controls>
+</window>

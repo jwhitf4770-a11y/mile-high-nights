@@ -58,7 +58,7 @@
     <control type="button" id="100">
       <left>60</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>My progress</label>
       <font>font13</font>
@@ -78,9 +78,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="101">
-      <left>285</left>
+      <left>261</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>Movies</label>
       <font>font13</font>
@@ -99,9 +99,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="102">
-      <left>510</left>
+      <left>462</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>TV Shows</label>
       <font>font13</font>
@@ -120,9 +120,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="103">
-      <left>735</left>
+      <left>663</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>Sports</label>
       <font>font13</font>
@@ -133,17 +133,38 @@
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>102</onleft>
-      <onright>104</onright>
+      <onright>109</onright>
       <onup>107</onup>
       <onclick>ActivateWindow(1155)</onclick>
       <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
-    <control type="button" id="104">
-      <left>960</left>
+    <control type="button" id="109">
+      <left>864</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
+      <height>64</height>
+      <label>Adult</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>103</onleft>
+      <onright>104</onright>
+      <onup>107</onup>
+      <onclick>ActivateWindow(1161)</onclick>
+      <ondown condition="$EXP[MHNNextHasItems]">5100</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + $EXP[MHNContinueHasItems]">5200</ondown>
+      <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
+    </control>
+    <control type="button" id="104">
+      <left>1065</left>
+      <top>127</top>
+      <width>188</width>
       <height>64</height>
       <label>Favorites</label>
       <font>font13</font>
@@ -153,7 +174,7 @@
       <aligny>center</aligny>
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
-      <onleft>103</onleft>
+      <onleft>109</onleft>
       <onright>108</onright>
       <onup>107</onup>
       <onclick>ActivateWindow(favouritesbrowser)</onclick>
@@ -162,9 +183,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="108">
-      <left>1185</left>
+      <left>1266</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>$VAR[MHNCustomShortcutLabel]</label>
       <font>font13</font>
@@ -185,9 +206,9 @@
       <scroll>true</scroll>
     </control>
     <control type="button" id="105">
-      <left>1410</left>
+      <left>1467</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>Settings</label>
       <font>font13</font>
@@ -206,9 +227,9 @@
       <ondown condition="!$EXP[MHNNextHasItems] + !$EXP[MHNContinueHasItems]">201</ondown>
     </control>
     <control type="button" id="106">
-      <left>1635</left>
+      <left>1668</left>
       <top>127</top>
-      <width>212</width>
+      <width>188</width>
       <height>64</height>
       <label>Reload skin</label>
       <font>font13</font>

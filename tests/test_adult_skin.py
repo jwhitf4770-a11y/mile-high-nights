@@ -1,0 +1,49 @@
+"""Adult category: Home entry plus a window that launches Cumination."""
+import unittest
+
+from test_progress_skin import skin_documents
+
+ADDON = 'plugin.video.cumination'
+
+
+class AdultSkinTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.documents = skin_documents()
+        cls.home = cls.documents['xml/Home.xml']
+        cls.adult = cls.documents['xml/Custom_1161_Adult.xml']
+
+    def test_home_has_adult_button_to_window(self):
+        node = self.home.find(".//control[@id='109']")
+        self.assertEqual(node.findtext('label'), 'Adult')
+        self.assertEqual(node.findtext('onclick'), 'ActivateWindow(1161)')
+
+    def test_home_top_row_navigation_is_a_closed_loop(self):
+        row = [100, 101, 102, 103, 109, 104, 108, 105, 106]
+        for i, ident in enumerate(row):
+            node = self.home.find(".//control[@id='%d']" % ident)
+            self.assertEqual(int(node.findtext('onleft')), row[i - 1], ident)
+            self.assertEqual(int(node.findtext('onright')), row[(i + 1) % len(row)], ident)
+            left, width = int(node.findtext('left')), int(node.findtext('width'))
+            self.assertLessEqual(left + width, 1860, ident)
+
+    def test_launch_and_settings_are_guarded_by_addon_presence(self):
+        for ident, action in (
+            (304, 'ActivateWindow(videos,"plugin://%s/",return)' % ADDON),
+            (305, 'Addon.OpenSettings(%s)' % ADDON),
+        ):
+            node = self.adult.find(".//control[@id='%d']" % ident)
+            actions = node.findall('onclick')
+            self.assertEqual(actions[0].text, action)
+            self.assertEqual(actions[0].get('condition'), 'System.HasAddon(%s)' % ADDON)
+            self.assertEqual(actions[1].get('condition'), '![System.HasAddon(%s)]' % ADDON)
+
+    def test_adult_window_navigation(self):
+        self.assertEqual(self.adult.findtext('defaultcontrol'), '304')
+        self.assertEqual(self.adult.findtext('previouswindow'), 'home')
+        buttons = self.adult.findall("controls/control[@type='button']")
+        self.assertEqual([b.get('id') for b in buttons], ['304', '305', '306'])
+
+
+if __name__ == '__main__':
+    unittest.main()
