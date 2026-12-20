@@ -1,14 +1,14 @@
-# Integration notes — Mile High Nights 0.4.0
+# Integration notes — Mile High Nights 0.4.1
 
 ## Scope
 
-Kodi GUI engine 5.17.0 minimum; 16:9 layout for Kodi 21.x. The skin opens existing The Crew and ResolveURL installations. Required dependencies are official `script.trakt` version 3.9.0 or later and `service.milehighnights` version 1.0.0 or later. The companion provides selected-title Trakt ratings and an explicit scrobbling setup action. No account credentials are bundled or migrated. Skin authorization actions are button-only; the official Trakt service can independently show its first-run authorization prompt.
+Kodi GUI engine 5.17.0 minimum; 16:9 layout for Kodi 21.x. The skin opens existing The Crew and ResolveURL installations. Required dependencies are official `script.trakt` version 3.9.0 or later and `service.milehighnights` version 1.1.0 or later. The companion provides selected-title Trakt ratings and an explicit scrobbling setup action. No account credentials are bundled or migrated. Skin authorization actions are button-only; the official Trakt service can independently show its first-run authorization prompt.
 
 ## Brand and upgrade identity
 
-Display name: **Mile High Nights**. Version: **0.4.0**. Package: `Mile_High_Nights-0.4.0.zip`. Setup guide: `Mile_High_Nights_Setup.md`.
+Display name: **Mile High Nights**. Version: **0.4.1**. Package: `skin.whitfieldcinema-0.4.1.zip`. Setup guide: `Mile_High_Nights_Setup.md`.
 
-The add-on ID remains `skin.whitfieldcinema` for upgrade compatibility. Version 0.4.0 adds selected-title details on Home, Movies, and TV; selected episode descriptions; named Trakt community ratings; and official Trakt scrobbling setup. Movies' unfinished-title access moves to a header shortcut. The Crew provider routes and TV row order are retained. The target remains Kodi 21.x; Shield runtime validation is still pending.
+The add-on ID remains `skin.whitfieldcinema` for upgrade compatibility. Version 0.4.0 added selected-title details on Home, Movies, and TV; selected episode descriptions; named Trakt community ratings; and official Trakt scrobbling setup. Movies' unfinished-title access moves to a header shortcut. The Crew provider routes and TV row order are retained. Version 0.4.1 adds Home refresh and explicit Trakt progress-sync actions plus placeholder handling. The target remains Kodi 21.x. Skin rendering and a populated native All my shows list have been confirmed by the user; the repair awaits an on-device check.
 
 | Palette role | RGB hex |
 | --- | --- |
@@ -57,7 +57,7 @@ Dynamic URLs explicitly include `widget=true`, which Crew recognizes on Android,
 
 The progress display uses `ListItem.PercentPlayed` from native resume metadata. Crew writes that metadata for movies and episodes. Do not use the previous provider's custom WatchedProgress property.
 
-Crew's movie progress list uses its local Trakt progress database; unfinished episodes use Trakt playback entries. The selected tracking service must be Trakt. Widget refresh depends on provider sync and signals, with manual ReloadSkin available. Multiple content elements join Home's episode and movie rows without implying a cross-source chronological sort.
+Crew's movie progress list uses its local Trakt progress database; unfinished episodes use Trakt playback entries. The selected tracking service must be Trakt. The Home **Refresh progress** action changes all four provider refresh properties directly. The separate **Sync progress from Trakt** action requests fresh data using the installed Crew module. Neither action changes account settings or calls a fake library scan. **Reload skin** remains an interface reload only. Multiple content elements join Home's episode and movie rows without implying a cross-source chronological sort.
 
 ## Trakt community ratings
 
@@ -70,6 +70,8 @@ For current Crew episode items, the fallback lookup uses the show's IMDb identif
 | Control | Action |
 | --- | --- |
 | Open Trakt panel | `ActivateWindow(1157)` |
+| Refresh progress / Refresh home rows | `RunScript(service.milehighnights,action=refresh_progress)` |
+| Sync progress from Trakt | `RunScript(service.milehighnights,action=sync_progress)` |
 | Connect / reconnect Trakt add-on | `RunScript(script.trakt,action=auth_info)` |
 | Use Trakt add-on for scrobbling | `RunScript(service.milehighnights,action=configure_scrobbling)` |
 | Trakt add-on settings | `Addon.OpenSettings(script.trakt)` |
@@ -83,7 +85,7 @@ For current Crew episode items, the fallback lookup uses the show's IMDb identif
 
 The Trakt category index is verified in Crew's settings definition and its authorization return path. ResolveURL generates categories from its resolver list, so no fixed Real-Debrid tab index is assumed. Crew's `urlResolver` invokes ResolveURL's settings generation and display function. Its native Real-Debrid authorization entry uses the exact `mode=auth_rd` URL shown above.
 
-Account panels and settings are reachable from Home and MILE HIGH NIGHTS SETTINGS. The Trakt panel has six buttons: official authorization, explicit scrobbling setup, official settings, Crew authorization, Crew progress settings, and Back to settings. Skin authorization actions are only on buttons, not window load or focus. Official `script.trakt` can request authorization when its service starts without a saved authorization. Account credentials remain in the relevant add-ons.
+Account panels and settings are reachable from Home and MILE HIGH NIGHTS SETTINGS. The Trakt panel retains official authorization, scrobbling setup, official settings, Crew authorization and Crew settings, and adds row refresh and explicit progress sync above Back to settings. Skin authorization actions are only on buttons, not window load or focus. Official `script.trakt` can request authorization when its service starts without a saved authorization. Account credentials remain in the relevant add-ons.
 
 The explicit companion setup action applies the following settings; it does not execute on installation, service startup, or focus:
 
@@ -107,7 +109,7 @@ Project: https://github.com/jwhitf4770-a11y/mile-high-nights
 
 Add `https://jwhitf4770-a11y.github.io/mile-high-nights/` as a Kodi File manager source named **Mile High Nights**. Install `repository.milehighnights-1.0.0.zip` from that source through Kodi's **Install from zip file**, then choose **Install from repository → Mile High Nights Repository → Look and feel → Skin → Mile High Nights**. This bootstrap step is performed on each Shield; later updates follow that device's Kodi add-on update setting.
 
-The manual download is `Mile_High_Nights-0.4.0.zip`. Kodi's repository package uses the canonical ID/version filename `skin.whitfieldcinema-0.4.0.zip`. The Mile High Nights repository also supplies `service.milehighnights-1.0.0.zip`; official `script.trakt` is resolved from the official Kodi repository. Install the repository before the standalone skin ZIP so Kodi can resolve dependencies. Without the repository, install official Trakt first, then the companion ZIP, then the skin ZIP. The repository does not transfer account credentials or install The Crew/ResolveURL.
+The manual download is `skin.whitfieldcinema-0.4.1.zip`. Kodi's repository package uses the canonical ID/version filename `skin.whitfieldcinema-0.4.1.zip`. The Mile High Nights repository also supplies `service.milehighnights-1.1.0.zip`; official `script.trakt` is resolved from the official Kodi repository. Install the repository before the standalone skin ZIP so Kodi can resolve dependencies. Without the repository, install official Trakt first, then the companion ZIP, then the skin ZIP. The repository does not transfer account credentials or install The Crew/ResolveURL.
 
 ## Provenance
 
@@ -128,4 +130,4 @@ Inspected distributed versions: The Crew plugin 3.2.2, module 3.2.29. Source fil
 - https://github.com/razzeee/script.trakt/blob/main/resources/lib/service.py
 - https://github.com/razzeee/script.trakt/blob/main/resources/lib/kodiUtilities.py
 
-Source verification is distinct from runtime testing. No account or playback requests were executed during development; the actual Shield setup still needs its first run.
+Source verification is distinct from runtime testing. No account or playback requests were executed during development. The user has confirmed the native series list; new progress actions need an on-device check.

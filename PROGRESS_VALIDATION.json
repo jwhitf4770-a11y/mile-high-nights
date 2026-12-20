@@ -1,0 +1,76 @@
+{
+  "release_date": "2026-12-20",
+  "skin_version": "0.4.1",
+  "companion_version": "1.1.0",
+  "source_commit": "6b415ed7d0f8d04ef825a06a6800717ed7dfd389",
+  "package_commit": "1c975ae5ce1debc05a03943c637751cc07c6073d",
+  "github_actions_run_id": 50646286537,
+  "github_actions_conclusion": "success",
+  "tests": {
+    "companion": 30,
+    "wizard": 31,
+    "skin_contracts": 7,
+    "total": 68,
+    "result": "passed",
+    "runtime": "injected provider responses and Kodi doubles; skin XML from packaged ZIP"
+  },
+  "live_raw_downloads": [
+    {
+      "path": "addons.xml",
+      "status": 200,
+      "bytes": 8536,
+      "sha256": "da894bafeb1954497699dd07a2e3d8f0a1fbf62602b1a8d21400d20ca38cd74b",
+      "exact_match": true,
+      "versions": {
+        "repository.milehighnights": "1.0.0",
+        "skin.whitfieldcinema": "0.4.1",
+        "service.milehighnights": "1.1.0",
+        "script.milehighnights.setup": "1.0.0",
+        "repository.thecrew": "0.3.8"
+      }
+    },
+    {
+      "path": "addons.xml.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "bd2e4f9a7e4b842b2ea22adc88b7e6c6578f1306fa5123faa4e14e992ffea946",
+      "exact_match": true
+    },
+    {
+      "path": "skin.whitfieldcinema/skin.whitfieldcinema-0.4.1.zip",
+      "status": 200,
+      "bytes": 7877684,
+      "sha256": "ec7ebd679f23aadccc8272a07ff26d08a5d7faf20daec9abf4fe247fe8c93514",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "skin.whitfieldcinema/skin.whitfieldcinema-0.4.1.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "caef820cb0c39fc77b920231643cb6bd56f4edae4c0181383dff705592749dc9",
+      "exact_match": true
+    },
+    {
+      "path": "service.milehighnights/service.milehighnights-1.1.0.zip",
+      "status": 200,
+      "bytes": 101807,
+      "sha256": "ec28390b333fdca3bc839223f462a303e24635f0b51f43dd208ce66c73e07788",
+      "exact_match": true,
+      "zip_integrity": true
+    },
+    {
+      "path": "service.milehighnights/service.milehighnights-1.1.0.zip.sha256",
+      "status": 200,
+      "bytes": 64,
+      "sha256": "0ce35528017f1ce9af73b047a49c53bac17079371194382b59851adf4b1ed660",
+      "exact_match": true
+    }
+  ],
+  "shield_progress_repair_runtime_verified": false,
+  "observations_before_repair": [
+    "User photo shows custom Home rendering.",
+    "User reports Crew Trakt connected.",
+    "User reports All my shows displays series."
+  ]
+}

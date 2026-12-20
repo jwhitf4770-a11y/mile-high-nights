@@ -50,6 +50,18 @@ From Home, choose **Trakt settings**:
 
 Open **Real-Debrid** on Home to connect ResolveURL if it is not already configured. Account authorization happens on each Shield; no credentials are included in these downloads.
 
+### Progress rows that stay on Loading or No results found
+
+Skin **0.4.1** with Companion **1.1.0** adds a **Refresh progress** button on Home. It immediately changes the refresh signals bound to the episode and movie rows. It does not reconnect accounts or run a Kodi library scan.
+
+If The Crew's **All my shows** already displays your series, choose **Refresh progress** after installing this update. The native show list and the Next episode widget have different work to do: next episodes also require episode filtering and metadata. An available series list does not prove that the next-episode request finished.
+
+For stale progress that remains after a row refresh, open **Trakt settings → Sync progress from Trakt**. This is a separate, explicit request through The Crew's existing connection. Its status distinguishes returned data, empty responses, unavailable data and cancellation. It does not change your account settings or remote watched history. A successful data response still needs The Crew to render the episode metadata.
+
+Whole rows of Crew placeholder cards are replaced by useful status text. Empty rows remain active so they can recover after a refresh, and the remote skips their placeholder items. Mixed rows containing real media remain usable.
+
+To update an existing Shield, open Kodi's **Add-ons**, use the sidebar's **Check for updates**, then select **Mile High Nights 0.4.1** and **Mile High Nights Companion 1.1.0** from available updates. Keep the existing repository and account connections. Home should then show the new **Refresh progress** button.
+
 ### Updates
 
 Install the repository once on each Shield. Later releases are delivered through Kodi's normal add-on update process, according to your update preferences. Trakt supplies shared account progress; other per-device settings are not automatically copied between Shields.
@@ -73,11 +85,17 @@ Run from this directory:
 ```bash
 python3 validate_repository.py
 python3 -m unittest discover -s script.milehighnights.setup/tests -v
+python3 -m unittest discover -s service.milehighnights/tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 This verifies the index and package hashes, ZIP integrity, add-on IDs and versions, repository URLs and Kodi version range, matching metadata, preserved source/license files, and Kodi-compatible local download links. The wizard tests exercise missing and disabled add-ons, incomplete installs, catalogue timeouts, unsupported Kodi versions, update handling and skin confirmation/reversion using mocked Kodi calls. These checks do not install or authorize add-ons.
 
-`build_setup_release.py` creates deterministic setup ZIPs, verifies the pinned original Crew repository download and updates the feed. The **Publish setup wizard** GitHub Actions workflow tests, builds and validates a release before committing generated packages. Source changes need a new wizard version once that version has been published. `--rebuild-development` is for local pre-publication work only.
+`build_setup_release.py` creates deterministic setup ZIPs, verifies the pinned original Crew repository download and updates the feed. The **Publish Mile High Nights packages** GitHub Actions workflow tests, builds and validates a release before committing generated packages. Source changes need a new wizard version once that version has been published. `--rebuild-development` is for local pre-publication work only.
+
+`build_progress_release.py` applies the text overrides in `skin-source/` to the immutable, checksum-pinned baseline package named in `progress-release.json`. It builds the complete skin and companion deterministically, updates the repository feed and preserves earlier releases. The complete XML, source, assets and license notices remain in each skin ZIP. For an unpublished draft, use `--stage-dir /path/to/empty-directory`; this does not change repository metadata. Published versions cannot be overwritten with different bytes.
+
+The progress repair passed **68 checks**: 30 companion tests, 31 wizard tests and seven packaged-skin contracts. The release workflow succeeded, and the live raw feed, both new ZIPs and their checksum sidecars match the locally validated bytes. These are build and download checks; the 0.4.1 repair still needs an on-Shield confirmation. See [PROGRESS_VALIDATION.json](PROGRESS_VALIDATION.json).
 
 The current skin ZIP SHA-256 is:
 

@@ -1,6 +1,6 @@
 # Mile High Nights — The Crew edition
 
-Custom Kodi skin for Justin's NVIDIA Shield. Skin 0.4.0 with Setup Wizard 1.0.0; setup guide updated December 20, 2026.
+Custom Kodi skin for Justin's NVIDIA Shield. Skin 0.4.1 with Setup Wizard 1.0.0; setup guide updated December 20, 2026.
 
 ## Your layout
 
@@ -35,9 +35,19 @@ The project is hosted at [Mile High Nights on GitHub](https://github.com/jwhitf4
 7. Choose the wizard's scrobbling setup action. This explicit action enables official Trakt movie and episode tracking, permits the playback sources used here, selects Trakt in The Crew, and turns off The Crew's separate scrobbler.
 8. Use the wizard's Real-Debrid connection button if needed. Complete its normal device-code flow on your own device, then reopen the wizard.
 9. Choose **Activate Mile High Nights**. When Kodi asks whether to keep the skin, choose **Yes** before its countdown ends. The wizard checks the selection after the confirmation period; restarting Kodi alone does not select the skin.
-10. Return Home and allow The Crew's lists and artwork to load. The skin's **Refresh** button reloads the interface if needed.
+10. Return Home and allow The Crew's lists and artwork to load. Use **Refresh progress** on Home to request the episode and movie rows again.
 
 If the repository is already installed, start at step 4. If **Program add-ons** does not appear, open the add-on browser's sidebar and select **Check for updates**, wait for the refresh, then reopen the repository. The repository information page's **Run** button does not run this wizard.
+
+### If All my shows works but Home stays on Loading
+
+1. Update **Mile High Nights to 0.4.1** and **Mile High Nights Companion to 1.1.0** using Kodi's add-on update screen. Use **Check for updates** in the add-on browser sidebar if these versions have not appeared.
+2. Return Home and select the new **Refresh progress** button at the bottom right. This changes the signals used by the episode and movie rows, without reloading the entire skin.
+3. If the rows still have no usable results, open **Trakt settings → Sync progress from Trakt**. Read its result, then return Home. This uses The Crew's existing Trakt connection; it is separate from the official Trakt scrobbler.
+
+The normal **All my shows** list confirms series are available in The Crew. Next episodes need additional episode filtering and metadata, and Continue watching needs actual paused playback. An empty Continue watching row can be valid when no titles are paused. A watched-show count is not a next-episode count.
+
+**Reload skin** remains available for reloading the interface. It has a different purpose from **Refresh progress**. Keep your existing account connections while checking these controls.
 
 ### Repair and status
 
@@ -51,9 +61,9 @@ If the online source is unavailable, download `repository.milehighnights-1.0.0.z
 
 ### Manual ZIP installation
 
-For a direct skin update, copy `Mile_High_Nights-0.4.0.zip` to an accessible location and select it using Kodi's **Install from zip file** command. Install the Mile High Nights repository first so Kodi can resolve the companion dependency. If installing without that repository, install **Trakt 3.9.0 or later** from the official Kodi repository, then `service.milehighnights-1.0.0.zip`, and finally the skin ZIP. The skin ZIP alone does not contain either dependency. Repository installation is the recommended route on multiple Shields.
+For a direct skin update, copy `skin.whitfieldcinema-0.4.1.zip` to an accessible location and select it using Kodi's **Install from zip file** command. Install the Mile High Nights repository first so Kodi can resolve the companion dependency. If installing without that repository, install **Trakt 3.9.0 or later** from the official Kodi repository, then `service.milehighnights-1.1.0.zip`, and finally the skin ZIP. The skin ZIP alone does not contain either dependency. Repository installation is the recommended route on multiple Shields.
 
-The skin keeps the `skin.whitfieldcinema` add-on ID used by earlier versions, so version 0.4.0 installs as an update. The displayed skin name is **Mile High Nights**. This version adds poster and description details for highlighted movies, shows, and episodes; Trakt community ratings; and the official Trakt scrobbling setup. It retains The Crew for browsing/playback and ResolveURL for Real-Debrid.
+The skin keeps the `skin.whitfieldcinema` add-on ID used by earlier versions, so version 0.4.1 installs as an update. The displayed skin name is **Mile High Nights**. This version adds poster and description details for highlighted movies, shows, and episodes; Trakt community ratings; and the official Trakt scrobbling setup. It retains The Crew for browsing/playback and ResolveURL for Real-Debrid.
 
 If you need the default interface, use **Settings → Interface · choose a skin**, then select **Estuary**.
 
@@ -81,7 +91,7 @@ The companion retrieves **Trakt community ratings** through The Crew's existing 
 - Movie and TV trending feeds are verified to use Trakt endpoints. The Crew caches and orders the returned items, so the skin does not promise an identical live Trakt ranking. In the inspected source, movie trending is cached for six hours and TV trending for four; movie results are reordered by release year.
 - The combined Home Continue watching row joins the episode and movie feeds; it does not promise one global chronological order.
 
-The Crew exposes widget refresh properties used by the skin. Updates still depend on the provider's sync and caching. If a row is stale, check the corresponding list inside The Crew and use Refresh. Reloading the skin cannot repair a failed login or failed provider sync.
+The Crew exposes widget refresh properties used by the skin. Updates still depend on the provider's sync and caching. If a row is stale, check the corresponding list inside The Crew and choose **Refresh progress**. The separate Trakt sync action can request fresh progress data through Crew. Reloading the skin cannot repair a failed login or failed provider sync.
 
 NFL, UFC, and MLB open their existing The Crew directories. The add-on supplies actual event listings, source availability, and playback. This build does not include a schedule, content, subscriptions, or source lists.
 
@@ -89,7 +99,7 @@ NFL, UFC, and MLB open their existing The Crew directories. The add-on supplies 
 
 The base is Team Kodi's Estuary at tag **21.3-Omega**, commit `a3a448d26b8d560a65655dab2cd122994dc4e146`. It targets **Kodi 21.x**, a 16:9 TV, and remote navigation. Kodi's official Android download page listed **21.3 Omega** when checked.
 
-The Shield itself was not inspected; its version was described as “Latest.” Check **Settings → System information** before installation. A different major version, including a Kodi 22 prerelease, needs a separate compatibility check.
+The user's photo confirms that the custom Home screen renders on the Shield, and the user reports that All my shows displays series. Its exact Kodi version was described as “Latest.” Check **Settings → System information** before installation. A different major version, including a Kodi 22 prerelease, needs a separate compatibility check.
 
 Integration source checks used **The Crew 3.2.2**, **script.module.thecrew 3.2.29**, **ResolveURL 5.1.215**, and the official **Trakt 3.9.0** add-on. The user's installed add-on versions were not inspected. The wizard uses these as required minimum versions and installs missing packages. A displayed minimum-version check is not a claim that no newer release exists.
 
@@ -107,7 +117,7 @@ Integration source checks used **The Crew 3.2.2**, **script.module.thecrew 3.2.2
 
 ## Validation and source
 
-Offline checks cover XML parsing, authored screen bounds, referenced assets, navigation targets, empty-feed navigation, account action routes, and package integrity. The wizard adds mocked regression checks for missing/disabled packages, incomplete installs, repository timeouts, updates, unsupported Kodi versions and skin confirmation/reversion. These checks do not establish successful on-device installation, rendering, account synchronization, source availability, or playback. No running Kodi instance or NVIDIA Shield is connected to this workspace; runtime testing remains pending.
+Offline checks cover XML parsing, authored screen bounds, referenced assets, navigation targets, empty-feed navigation, account action routes, and package integrity. The wizard adds mocked regression checks for missing/disabled packages, incomplete installs, repository timeouts, updates, unsupported Kodi versions and skin confirmation/reversion. These checks do not establish end-to-end account synchronization, source availability, or playback. The user has confirmed skin rendering and a working All my shows list; the 0.4.1 progress repair still needs confirmation on the Shield. No running Kodi instance or NVIDIA Shield is connected to this workspace.
 
 The ZIP contains the complete skin XML and assets, integration notes, validation results, development scripts, and upstream license notices. Estuary is credited to phil65 and Ichabod Fletchman. Its code and artwork retain their original GPL v2 and CC BY-SA 4.0 licenses, and font licenses remain included. Custom code is GPL-2.0-only.
 
