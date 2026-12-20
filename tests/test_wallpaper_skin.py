@@ -107,7 +107,7 @@ class WallpaperSkinTests(unittest.TestCase):
         # still match the working progress-screen baseline.
         header_changes = {
             'Home.xml': (('107', '109'), (100, 101, 102, 103, 104, 105), ('onup', 'onleft', 'onright')),
-            'Custom_1156_CinemaSettings.xml': (('409', '410', '411', '412'), range(401, 409), ('onup', 'ondown')),
+            'Custom_1156_CinemaSettings.xml': (('409', '410', '411', '412', '413'), range(401, 409), ('onup', 'ondown')),
         }
         # The user's Seren replacement intentionally changes these provider
         # actions. Exact new routes and guards are checked in test_seren_skin;

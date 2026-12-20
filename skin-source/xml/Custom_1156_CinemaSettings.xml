@@ -38,7 +38,7 @@
       <left>60</left>
       <top>215</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Trakt settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -55,9 +55,9 @@
     </control>
     <control type="button" id="402">
       <left>60</left>
-      <top>275</top>
+      <top>271</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Real-Debrid settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -74,9 +74,9 @@
     </control>
     <control type="button" id="403">
       <left>60</left>
-      <top>335</top>
+      <top>327</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Change home-screen name</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -93,9 +93,9 @@
     </control>
     <control type="button" id="404">
       <left>60</left>
-      <top>395</top>
+      <top>383</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Seren settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -113,9 +113,9 @@
     </control>
     <control type="button" id="412">
       <left>60</left>
-      <top>455</top>
+      <top>439</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Open custom add-on</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -133,9 +133,9 @@
     </control>
     <control type="button" id="409">
       <left>60</left>
-      <top>515</top>
+      <top>495</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Choose custom add-on</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -152,9 +152,9 @@
     </control>
     <control type="button" id="410">
       <left>60</left>
-      <top>575</top>
+      <top>551</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Clear custom shortcut</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -171,9 +171,9 @@
     </control>
     <control type="button" id="405">
       <left>60</left>
-      <top>635</top>
+      <top>607</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Kodi settings</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -190,9 +190,9 @@
     </control>
     <control type="button" id="406">
       <left>60</left>
-      <top>695</top>
+      <top>663</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Interface · choose a skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -209,9 +209,9 @@
     </control>
     <control type="button" id="407">
       <left>60</left>
-      <top>755</top>
+      <top>719</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Reload skin</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -228,9 +228,9 @@
     </control>
     <control type="button" id="411">
       <left>60</left>
-      <top>815</top>
+      <top>775</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Update add-ons</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -242,15 +242,35 @@
       <onleft>411</onleft>
       <onright>411</onright>
       <onup>407</onup>
-      <ondown>408</ondown>
+      <ondown>413</ondown>
       <onclick>UpdateAddonRepos</onclick>
       <onclick>ActivateWindow(addonbrowser,addons://outdated/,return)</onclick>
     </control>
+    <control type="button" id="413">
+      <left>60</left>
+      <top>831</top>
+      <width>1800</width>
+      <height>50</height>
+      <label>Setup wizard · updates, accounts, providers</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>411</onleft>
+      <onright>411</onright>
+      <onup>411</onup>
+      <ondown>408</ondown>
+      <onclick condition="System.HasAddon(script.milehighnights.setup)">RunAddon(script.milehighnights.setup)</onclick>
+      <onclick condition="!System.HasAddon(script.milehighnights.setup)">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
+    </control>
     <control type="button" id="408">
       <left>60</left>
-      <top>875</top>
+      <top>887</top>
       <width>1800</width>
-      <height>54</height>
+      <height>50</height>
       <label>Back to home</label>
       <font>font13</font>
       <textcolor>white</textcolor>
@@ -261,7 +281,7 @@
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>408</onleft>
       <onright>408</onright>
-      <onup>411</onup>
+      <onup>413</onup>
       <ondown>401</ondown>
       <onclick>ActivateWindow(home)</onclick>
     </control>

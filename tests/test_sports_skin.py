@@ -76,7 +76,7 @@ class SportsSkinTests(unittest.TestCase):
         self.assertEqual([a.text for a in node.findall('onclick')],
                          ['UpdateAddonRepos', 'ActivateWindow(addonbrowser,addons://outdated/,return)'])
         self.assertEqual(settings.find(".//control[@id='407']/ondown").text, '411')
-        self.assertEqual(settings.find(".//control[@id='408']/onup").text, '411')
+        self.assertEqual(settings.find(".//control[@id='408']/onup").text, '413')
 
     def test_runtime_skin_has_no_remaining_crew_routes_or_labels(self):
         for filename, root in self.documents.items():
