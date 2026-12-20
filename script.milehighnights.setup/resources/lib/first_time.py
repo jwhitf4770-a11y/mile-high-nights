@@ -35,7 +35,7 @@ STEPS = (
          "The next screen shows an address and a code. Open the address on your phone or computer and enter the code.",
          "Did Real-Debrid say it is authorized?"),
     Step("providers", "Install Seren providers",
-         "Seren needs a provider package to find streams. This installs the official a4kOfficial package "
+         "Seren needs a provider package to find streams. This installs the maintained a4kScrapers package "
          "from its GitHub page, and it works with Real-Debrid. Kodi will show a short prompt to confirm: choose Install, then OK.",
          "Did Seren say the providers were installed?"),
     Step("scrobbling", "Choose one Trakt scrobbler",

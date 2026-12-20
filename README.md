@@ -37,7 +37,7 @@ accounts/update preferences, and hands off to native add-on prompts.
 Use the wizard to connect **Seren to Trakt** and **Real-Debrid in Seren**. Connect
 the **official Trakt add-on** separately, then choose **Configure official Trakt
 scrobbling** to keep one remote scrobbler. The wizard's **Install Seren providers** step
-installs the official a4kOfficial provider package into Seren from its GitHub page
+installs the maintained a4kScrapers provider package into Seren from its GitHub page
 (Seren does the download and asks you to confirm); the skin does not bundle one or verify
 playback sources. Existing Crew/ResolveURL installations are not removed and
 their account tokens are not copied into Seren.

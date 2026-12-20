@@ -209,7 +209,7 @@ def open_settings(backend, dialog):
     return False
 
 
-PROVIDER_PACKAGE_URL = "https://github.com/a4k-openproject/a4kOfficial/zipball/master"
+PROVIDER_PACKAGE_URL = "https://api.github.com/repos/Goldenfreddy0703/a4kScrapers/zipball"
 PROVIDER_INSTALL_COMMAND = "RunPlugin(plugin://plugin.video.seren/?action=installProviders&action_args=1)"
 
 
@@ -355,7 +355,7 @@ def main():
                "Connect Trakt: official add-on", "Connect Trakt: Seren",
                "Connect Real-Debrid: Seren", "Configure official Trakt scrobbling",
                "Activate Mile High Nights skin", "Check for add-on updates",
-               "Open add-on settings", "Check skin files", "Install Seren providers (a4kOfficial)", "Reset first-time setup", "Exit"]
+               "Open add-on settings", "Check skin files", "Install Seren providers (a4kScrapers)", "Reset first-time setup", "Exit"]
     resume = "Finish the add-on's prompts, then reopen Mile High Nights Setup. Account authorization is not verified by this wizard."
     if not backend.native_dialog_open() and auto_first_time(backend, controller, dialog):
         return
@@ -401,7 +401,7 @@ def main():
                 dialog.textviewer("Mile High Nights — Skin file check", backend.skin_files_report())
             elif selected == 11:
                 if launch_account_action(backend, dialog, (SEREN,),
-                        "Install the official a4kOfficial provider package into Seren from its GitHub page? Seren will show an install prompt: choose Install, then OK.",
+                        "Install the maintained a4kScrapers provider package into Seren from its GitHub page? Seren will show an install prompt: choose Install, then OK.",
                         PROVIDER_INSTALL_COMMAND, confirm=True, fill_text=PROVIDER_PACKAGE_URL):
                     return
             elif selected == 12:

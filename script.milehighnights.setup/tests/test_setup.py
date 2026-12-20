@@ -529,10 +529,10 @@ class NativeUiTests(unittest.TestCase):
                 patch.object(self.module, "fill_keyboard", side_effect=lambda b, text, limit=20: typed.append(text) or True), \
                 patch.object(self.module.xbmcgui, "Dialog", return_value=self.dialog, create=True):
             self.module.main()
-        self.assertIn("a4kOfficial", self.dialog.yesno.call_args.args[1])
+        self.assertIn("a4kScrapers", self.dialog.yesno.call_args.args[1])
         self.xbmc.executebuiltin.assert_called_once_with(
             "RunPlugin(plugin://plugin.video.seren/?action=installProviders&action_args=1)")
-        self.assertEqual(typed, ["https://github.com/a4k-openproject/a4kOfficial/zipball/master"])
+        self.assertEqual(typed, ["https://api.github.com/repos/Goldenfreddy0703/a4kScrapers/zipball"])
         self.assertEqual(backend.installs, [])
         controller.run.assert_not_called()
 
@@ -734,7 +734,7 @@ class FirstTimeTests(unittest.TestCase):
         ])
         self.assertEqual(store.data["done"], ["install", "trakt", "trakt_seren", "realdebrid", "providers", "scrobbling"])
         self.assertEqual(self.dialog.select.call_count, 4)
-        self.assertEqual(self.typed, ["https://github.com/a4k-openproject/a4kOfficial/zipball/master"])
+        self.assertEqual(self.typed, ["https://api.github.com/repos/Goldenfreddy0703/a4kScrapers/zipball"])
 
     def test_scrobbling_is_applied_without_any_prompt(self):
         store = MemoryStore({"done": ["install", "trakt", "trakt_seren", "realdebrid", "providers"]})
