@@ -1,6 +1,6 @@
 # Mile High Nights — The Crew edition
 
-Custom Kodi skin for Justin's NVIDIA Shield. Version 0.4.0, prepared December 19, 2026.
+Custom Kodi skin for Justin's NVIDIA Shield. Skin 0.4.0 with Setup Wizard 1.0.0; setup guide updated December 20, 2026.
 
 ## Your layout
 
@@ -22,19 +22,28 @@ The settings screen is titled **MILE HIGH NIGHTS SETTINGS**. Account panels use 
 
 ## Install or update
 
-The project is hosted at [Mile High Nights on GitHub](https://github.com/jwhitf4770-a11y/mile-high-nights). Use the repository installation below so Kodi can resolve the skin's required add-ons: **Trakt 3.9.0 or later** (`script.trakt`, from the official Kodi repository) and **Mile High Nights Companion 1.0.0 or later** (`service.milehighnights`, from the Mile High Nights repository). The Crew and ResolveURL remain your existing playback providers.
+The project is hosted at [Mile High Nights on GitHub](https://github.com/jwhitf4770-a11y/mile-high-nights). Use **Mile High Nights Setup Wizard** for a fresh Shield or to repair a missing provider. The skin by itself requires Trakt and the companion, but does not install The Crew. The wizard adds that installation step and verifies the required packages before reporting success.
 
 ### Repository installation
 
 1. In Kodi, open **Settings → File manager → Add source**. Enter `https://jwhitf4770-a11y.github.io/mile-high-nights/` and name the source **Mile High Nights**.
 2. Enable **Settings → System → Add-ons → Unknown sources** if needed for ZIP installation.
 3. Open **Settings → Add-ons → Install from zip file → Mile High Nights** and select `repository.milehighnights-1.0.0.zip`.
-4. Open **Install from repository → Mile High Nights Repository → Look and feel → Skin → Mile High Nights → Install**. Accept Kodi's offer to switch skins, or select **Mile High Nights** under **Settings → Interface → Skin**.
-5. Open the **Trakt** panel and choose **Connect / reconnect Trakt add-on**. Authorize the official Trakt add-on with your Trakt account. Its own service may also show its authorization prompt on first startup.
-6. Choose **Use Trakt add-on for scrobbling**. This explicit setup action enables the official add-on's movie and episode watch tracking, permits the playback sources used here, selects Trakt in The Crew, and turns off The Crew's own scrobbling.
-7. Choose **Connect / reconnect The Crew to Trakt** if The Crew is not already connected to that same Trakt account. This separate connection supplies your personal shows, watchlists, and progress rows. **The Crew Trakt and progress settings** and **Trakt add-on settings** remain available in this panel.
-8. From Home, open **Real-Debrid**. Use **Connect / reconnect Real-Debrid** if needed. Complete the normal device-code flow on your own device.
-9. Return Home and allow The Crew's lists and artwork to load. The **Refresh** button reloads the skin if needed.
+4. Open **Install from repository → Mile High Nights Repository → Program add-ons → Mile High Nights Setup Wizard → Install**. Choose **Run**, then **Start / Repair setup**.
+5. Accept Kodi's native installation confirmations. The wizard installs and enables The Crew repository, waits for its catalogue, installs The Crew, verifies its module and ResolveURL, and installs Trakt, the companion and the skin if missing. Kodi resolves each add-on's dependencies from its own repository.
+6. Use the wizard's Trakt authorization buttons for the official add-on and The Crew. Connect both to the same account. Each button closes the wizard to keep the account prompt visible; reopen the wizard afterward. The official Trakt service may also prompt when first installed.
+7. Choose the wizard's scrobbling setup action. This explicit action enables official Trakt movie and episode tracking, permits the playback sources used here, selects Trakt in The Crew, and turns off The Crew's separate scrobbler.
+8. Use the wizard's Real-Debrid connection button if needed. Complete its normal device-code flow on your own device, then reopen the wizard.
+9. Choose **Activate Mile High Nights**. When Kodi asks whether to keep the skin, choose **Yes** before its countdown ends. The wizard checks the selection after the confirmation period; restarting Kodi alone does not select the skin.
+10. Return Home and allow The Crew's lists and artwork to load. The skin's **Refresh** button reloads the interface if needed.
+
+If the repository is already installed, start at step 4. If **Program add-ons** does not appear, open the add-on browser's sidebar and select **Check for updates**, wait for the refresh, then reopen the repository. The repository information page's **Run** button does not run this wizard.
+
+### Repair and status
+
+The wizard skips enabled packages that meet its required minimum, enables required disabled packages, and verifies the installed version after each native installation. It reports a cancelled or incomplete install without calling it successful. It also stops if a required repository catalogue cannot be loaded. The status screen shows installed versions, enabled state and the current skin; account connections remain unverified until checked in their own add-ons.
+
+An already-installed package below the required version needs Kodi's update process. The wizard opens **Available updates** for this case and preserves global and per-add-on update settings. Kodi's **InstallAddon** action cannot update an installed add-on, so the wizard does not retry it as an update. After completing a native update, reopen the wizard and choose **Start / Repair setup**.
 
 Repeat the repository installation on each Shield. Later skin updates follow Kodi's **Settings → System → Add-ons → Updates** setting; choose **Install updates automatically** or use Kodi's **Check for updates** command to check manually.
 
@@ -82,7 +91,7 @@ The base is Team Kodi's Estuary at tag **21.3-Omega**, commit `a3a448d26b8d560a6
 
 The Shield itself was not inspected; its version was described as “Latest.” Check **Settings → System information** before installation. A different major version, including a Kodi 22 prerelease, needs a separate compatibility check.
 
-Integration source checks used **The Crew 3.2.2**, **script.module.thecrew 3.2.29**, **ResolveURL 5.1.215**, and the official **Trakt 3.9.0** add-on. The user's installed add-on versions were not inspected. The skin requires official Trakt and the companion, but it does not install or update The Crew or ResolveURL.
+Integration source checks used **The Crew 3.2.2**, **script.module.thecrew 3.2.29**, **ResolveURL 5.1.215**, and the official **Trakt 3.9.0** add-on. The user's installed add-on versions were not inspected. The wizard uses these as required minimum versions and installs missing packages. A displayed minimum-version check is not a claim that no newer release exists.
 
 ## First Shield check
 
@@ -98,7 +107,7 @@ Integration source checks used **The Crew 3.2.2**, **script.module.thecrew 3.2.2
 
 ## Validation and source
 
-Offline checks cover XML parsing, authored screen bounds, referenced assets, navigation targets, empty-feed navigation, account action routes, and package integrity. These checks do not establish successful on-device rendering, account synchronization, source availability, or playback. No running Kodi instance or NVIDIA Shield is connected to this workspace; runtime testing remains pending.
+Offline checks cover XML parsing, authored screen bounds, referenced assets, navigation targets, empty-feed navigation, account action routes, and package integrity. The wizard adds mocked regression checks for missing/disabled packages, incomplete installs, repository timeouts, updates, unsupported Kodi versions and skin confirmation/reversion. These checks do not establish successful on-device installation, rendering, account synchronization, source availability, or playback. No running Kodi instance or NVIDIA Shield is connected to this workspace; runtime testing remains pending.
 
 The ZIP contains the complete skin XML and assets, integration notes, validation results, development scripts, and upstream license notices. Estuary is credited to phil65 and Ichabod Fletchman. Its code and artwork retain their original GPL v2 and CC BY-SA 4.0 licenses, and font licenses remain included. Custom code is GPL-2.0-only.
 

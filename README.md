@@ -2,7 +2,7 @@
 
 Kodi repository for **Mile High Nights 0.4.0**, a custom skin for **Kodi 21.x on NVIDIA Shield**. It uses Broncos navy, orange and white, puts personal watching progress first, and provides Movies, TV Shows, Sports, Trakt and Real-Debrid settings.
 
-This repository distributes the Mile High Nights skin and its Kodi update feed. File integrity and repository structure have been checked. Installation and playback on an NVIDIA Shield still need runtime validation.
+**Mile High Nights Setup Wizard 1.0.0** installs missing add-ons in the correct order and checks their actual installed/enabled status. It supplies the missing Crew installation step that the skin alone did not perform. Package integrity, repository structure and mocked installer behavior are checked; installation, account authorization and playback on an NVIDIA Shield still need runtime validation.
 
 ## Downloads
 
@@ -27,12 +27,18 @@ Rating labels use actual Trakt community scores and vote counts. The companion c
 
 1. In Kodi, open **Settings → File manager → Add source**. Enter `https://jwhitf4770-a11y.github.io/mile-high-nights/` and name it **Mile High Nights**.
 2. Open **Settings → Add-ons → Install from zip file → Mile High Nights**, and select **repository.milehighnights-1.0.0.zip**. If Kodi prompts for the setting, allow installation from unknown sources for this installation.
-3. Open **Install from repository → Mile High Nights Repository → Look and feel → Skin → Mile High Nights → Install**.
-4. Select **Mile High Nights** when Kodi offers to switch skins, or select it through **Settings → Interface → Skin**.
+3. Open **Install from repository → Mile High Nights Repository → Program add-ons → Mile High Nights Setup Wizard → Install**.
+4. Choose **Run**, then **Start / Repair setup**. Accept Kodi's native installation confirmations. The wizard installs The Crew repository, refreshes its catalogue, installs The Crew and checks its module and ResolveURL. It also installs the official Trakt add-on, Mile High Nights Companion and the skin if missing.
+5. Use the wizard's account buttons to open Trakt, The Crew's separate Trakt connection, and Real-Debrid authorization as needed. Each account action closes the wizard so the sign-in screen stays visible; reopen the wizard afterward.
+6. Choose the scrobbling setup action, then **Activate Mile High Nights**. When Kodi asks whether to keep the skin, choose **Yes** before the countdown ends.
 
-Kodi also installs **Mile High Nights Companion** from this repository and the **Trakt add-on** from Kodi's official repository as required dependencies. The skin uses your existing The Crew and ResolveURL installations.
+If this repository is already installed, start at step 3. If Program add-ons is missing, use Kodi's add-on browser sidebar **Check for updates**, allow the refresh to finish, then reopen this repository. The repository's own **Run** button is not the setup wizard.
 
-If you prefer a local file, download the bootstrap ZIP above, copy it to a USB drive or network location Kodi can browse, and install it from that location. Use the repository for the skin installation so its dependencies can be resolved.
+**Start / Repair setup** preserves account settings and skips add-ons that already meet the minimum version and are enabled. It enables required disabled add-ons, verifies every installation, and stops with a specific message if a repository has not loaded or an install did not complete. An installed add-on that is below the required version is directed to Kodi's update screen; the wizard does not mistake an install command for an update. Global and per-add-on update preferences are preserved.
+
+The status screen reports package versions, enabled state and the active skin. It does not treat opening an authorization screen as proof that an account is connected. The official Trakt service may independently show its own sign-in prompt when first installed.
+
+If you prefer local files, install the repository bootstrap first, then install [script.milehighnights.setup-1.0.0.zip](https://raw.githubusercontent.com/jwhitf4770-a11y/mile-high-nights/main/script.milehighnights.setup-1.0.0.zip) through Kodi's **Install from zip file**. Keep the ZIP intact. The repository must be installed and enabled so the wizard can find its packages.
 
 ### Connect Trakt and enable scrobbling
 
@@ -55,6 +61,8 @@ Install the repository once on each Shield. Later releases are delivered through
 | `repository.milehighnights` | `1.0.0` | `repository.milehighnights/repository.milehighnights-1.0.0.zip` |
 | `skin.whitfieldcinema` | `0.4.0` | `skin.whitfieldcinema/skin.whitfieldcinema-0.4.0.zip` |
 | `service.milehighnights` | `1.0.0` | `service.milehighnights/service.milehighnights-1.0.0.zip` |
+| `script.milehighnights.setup` | `1.0.0` | `script.milehighnights.setup/script.milehighnights.setup-1.0.0.zip` |
+| `repository.thecrew` | `0.3.8` | `repository.thecrew/repository.thecrew-0.3.8.zip` (unmodified upstream bootstrap) |
 
 The skin retains its add-on ID so updates install over earlier custom builds. `addons.xml` advertises the current packages. Its `.sha256` checksum and each ZIP's `.sha256` sidecar contain a plain SHA-256 digest. The root bootstrap ZIP is byte-for-byte identical to the canonical repository package.
 
@@ -64,9 +72,12 @@ Run from this directory:
 
 ```bash
 python3 validate_repository.py
+python3 -m unittest discover -s script.milehighnights.setup/tests -v
 ```
 
-This verifies the index and package hashes, ZIP integrity, add-on IDs and versions, repository URLs and Kodi version range, matching metadata, preserved skin source/license files, and local download links. It performs no network requests and does not install or authorize add-ons.
+This verifies the index and package hashes, ZIP integrity, add-on IDs and versions, repository URLs and Kodi version range, matching metadata, preserved source/license files, and Kodi-compatible local download links. The wizard tests exercise missing and disabled add-ons, incomplete installs, catalogue timeouts, unsupported Kodi versions, update handling and skin confirmation/reversion using mocked Kodi calls. These checks do not install or authorize add-ons.
+
+`build_setup_release.py` creates deterministic setup ZIPs, verifies the pinned original Crew repository download and updates the feed. The **Publish setup wizard** GitHub Actions workflow tests, builds and validates a release before committing generated packages. Source changes need a new wizard version once that version has been published. `--rebuild-development` is for local pre-publication work only.
 
 The current skin ZIP SHA-256 is:
 
@@ -76,6 +87,6 @@ c710ab9fb096691432056699c7f13e60bd31fc832e6eb6e12a382dcf521bc6b0
 
 ## Source and licenses
 
-The skin ZIP contains its XML source and development scripts. Estuary is credited to **phil65 and Ichabod Fletchman**. Original GPL v2 code notices, CC BY-SA 4.0 artwork notices, font licenses and modification notices are preserved inside the ZIP. The separate companion includes its Python source and GPL v3 license. It calls the existing Crew module for rating lookups; no Crew code, API keys or account tokens are copied into this repository. Repository metadata and the validator use GPL v2; see `repository.milehighnights/LICENSE.txt` and `COPYING-GPL-2.0.txt` in that directory.
+The skin ZIP contains its XML source and development scripts. Estuary is credited to **phil65 and Ichabod Fletchman**. Original GPL v2 code notices, CC BY-SA 4.0 artwork notices, font licenses and modification notices are preserved inside the ZIP. The companion and setup wizard include their Python source, tests and GPL v3 license. The companion calls the installed Crew module for rating lookups. The original Crew repository bootstrap is redistributed byte-for-byte with its upstream attribution; Crew and ResolveURL packages are installed by Kodi from the upstream feeds. See [UPSTREAM_SETUP.md](UPSTREAM_SETUP.md) for provenance. No account credentials are bundled or uploaded by the wizard. Repository metadata and the validator use GPL v2; see `repository.milehighnights/LICENSE.txt` and `COPYING-GPL-2.0.txt` in that directory.
 
 The repository format follows [Kodi 21.3's repository extension](https://github.com/xbmc/xbmc/blob/21.3-Omega/addons/repository.xbmc.org/addon.xml). The validator checks the local distribution files. Shield rendering, playback and account sync require a separate on-device check.
