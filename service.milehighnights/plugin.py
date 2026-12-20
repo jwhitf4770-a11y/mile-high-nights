@@ -11,8 +11,8 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from mhn_views import (SPORTHD_ROOT, SPORTS, cumination_favourites, filter_sport_events,
-                       find_live_events, sport_title)
+from mhn_views import (ADULT_ENTRIES, CUMINATION_ROOT, SPORTHD_ROOT, SPORTS, cumination_favourites,
+                       filter_sport_events, find_live_events, find_root_entry, sport_title)
 
 HANDLE = int(sys.argv[1])
 BASE = 'plugin://service.milehighnights/'
@@ -52,6 +52,8 @@ def root_view():
     for key in SPORTS:
         add(sport_title(key) + ' events', BASE + '?view=sport&sport=' + key)
     add('Cumination favourites', BASE + '?view=adult_favourites')
+    for key, title in ADULT_ENTRIES.items():
+        add('Cumination ' + title.lower(), BASE + '?view=adult_entry&entry=' + key)
     finish()
 
 
@@ -97,6 +99,33 @@ def adult_favourites_view():
     finish()
 
 
+def adult_entry_view(key):
+    label = ADULT_ENTRIES.get(key)
+    if not label:
+        note('Unknown Cumination list')
+        return finish()
+    try:
+        if not xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.cumination)'):
+            note('Cumination is not enabled. Check Kodi Add-ons.')
+            return finish()
+        route = find_root_entry(directory(CUMINATION_ROOT), label)
+        if not route:
+            note('Cumination has no "%s" list right now.' % label)
+            return finish()
+        entries = directory(route)
+    except Exception as error:
+        xbmc.log('Mile High Nights: Cumination list failed: %r' % (error,), xbmc.LOGWARNING)
+        note('Could not load that Cumination list. Try again in a moment.')
+        return finish()
+    if not entries:
+        note('Nothing in "%s" yet.' % label)
+    for entry in entries:
+        if entry.get('file'):
+            add(entry.get('label') or entry['file'], entry['file'],
+                folder=entry.get('filetype') != 'file', thumb=entry.get('thumbnail') or '')
+    finish()
+
+
 def main():
     params = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else ''))
     view = params.get('view')
@@ -104,6 +133,8 @@ def main():
         sport_view(params.get('sport', ''))
     elif view == 'adult_favourites':
         adult_favourites_view()
+    elif view == 'adult_entry':
+        adult_entry_view(params.get('entry', ''))
     elif view == 'none':
         finish()
     else:

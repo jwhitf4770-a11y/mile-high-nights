@@ -99,7 +99,7 @@
       <onleft>304</onleft>
       <onright>306</onright>
       <onup>305</onup>
-      <ondown>307</ondown>
+      <ondown>308</ondown>
       <onclick condition="System.HasAddon(plugin.video.cumination)">Addon.OpenSettings(plugin.video.cumination)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
     </control>
@@ -119,7 +119,7 @@
       <onleft>305</onleft>
       <onright>304</onright>
       <onup>306</onup>
-      <ondown>307</ondown>
+      <ondown>309</ondown>
       <onclick>ActivateWindow(home)</onclick>
     </control>
     <control type="button" id="307">
@@ -127,7 +127,27 @@
       <top>790</top>
       <width>560</width>
       <height>64</height>
-      <label>Favourites</label>
+      <label>My favourites</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>309</onleft>
+      <onright>308</onright>
+      <onup>304</onup>
+      <ondown>307</ondown>
+      <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_favourites",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
+    </control>
+    <control type="button" id="308">
+      <left>680</left>
+      <top>790</top>
+      <width>560</width>
+      <height>64</height>
+      <label>Cumination sites</label>
       <font>font13</font>
       <textcolor>white</textcolor>
       <focusedcolor>mhn_focus_text</focusedcolor>
@@ -136,10 +156,30 @@
       <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
       <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
       <onleft>307</onleft>
+      <onright>309</onright>
+      <onup>305</onup>
+      <ondown>308</ondown>
+      <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_entry&amp;entry=sites",return)</onclick>
+      <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
+    </control>
+    <control type="button" id="309">
+      <left>1300</left>
+      <top>790</top>
+      <width>560</width>
+      <height>64</height>
+      <label>Cumination favourite videos</label>
+      <font>font13</font>
+      <textcolor>white</textcolor>
+      <focusedcolor>mhn_focus_text</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+      <texturenofocus colordiffuse="mhn_surface">colors/white.png</texturenofocus>
+      <onleft>308</onleft>
       <onright>307</onright>
-      <onup>304</onup>
-      <ondown>307</ondown>
-      <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_favourites",return)</onclick>
+      <onup>306</onup>
+      <ondown>309</ondown>
+      <onclick condition="System.HasAddon(plugin.video.cumination)">ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_entry&amp;entry=favourites",return)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.cumination)]">Notification(Mile High Nights,Cumination is not installed. Install it from Kodi Add-ons,5000)</onclick>
     </control>
     <control type="label">

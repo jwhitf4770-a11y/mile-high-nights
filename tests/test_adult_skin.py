@@ -38,11 +38,18 @@ class AdultSkinTests(unittest.TestCase):
             self.assertEqual(actions[0].get('condition'), 'System.HasAddon(%s)' % ADDON)
             self.assertEqual(actions[1].get('condition'), '![System.HasAddon(%s)]' % ADDON)
 
+    def test_adult_exposes_cumination_sites_and_favourite_videos(self):
+        for ident, label, entry in ((308, 'Cumination sites', 'sites'), (309, 'Cumination favourite videos', 'favourites')):
+            node = self.adult.find(".//control[@id='%d']" % ident)
+            self.assertEqual(node.findtext('label'), label)
+            click = node.findall('onclick')[0]
+            self.assertEqual(click.text, 'ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_entry&entry=%s",return)' % entry)
+
     def test_adult_window_navigation(self):
         self.assertEqual(self.adult.findtext('defaultcontrol'), '304')
         self.assertEqual(self.adult.findtext('previouswindow'), 'home')
         buttons = self.adult.findall("controls/control[@type='button']")
-        self.assertEqual([b.get('id') for b in buttons], ['304', '305', '306', '307'])
+        self.assertEqual([b.get('id') for b in buttons], ['304', '305', '306', '307', '308', '309'])
 
 
 if __name__ == '__main__':

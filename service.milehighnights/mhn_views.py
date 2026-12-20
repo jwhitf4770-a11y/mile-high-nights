@@ -9,6 +9,9 @@ import re
 
 SPORTHD_ROOT = 'plugin://plugin.video.sporthdme/'
 CUMINATION_PREFIX = 'plugin://plugin.video.cumination/'
+CUMINATION_ROOT = CUMINATION_PREFIX
+# Cumination's own top-level folders that the Adult page exposes, by the label Cumination shows.
+ADULT_ENTRIES = {'sites': 'Sites', 'favourites': 'Favourite videos'}
 
 # Matched against the league name Sport HD appends to each event label
 # ("21:00 Team vs Team - NFL"), never against team names.
@@ -60,6 +63,15 @@ def find_live_events(root_items):
     """Find Sport HD's own Live Events entry in its root listing."""
     for item in root_items or []:
         if clean_label(item.get('label')).lower() == 'live events' and item.get('file'):
+            return item['file']
+    return None
+
+
+def find_root_entry(root_items, label):
+    """Find one of Cumination's own top-level folders by the label it shows."""
+    wanted = clean_label(label).lower()
+    for item in root_items or []:
+        if item.get('file') and clean_label(item.get('label')).lower() == wanted:
             return item['file']
     return None
 

@@ -82,6 +82,16 @@ class LogicTests(unittest.TestCase):
         self.assertEqual([f['folder'] for f in found], [True, False])
         self.assertEqual(v.cumination_favourites(None), [])
 
+    def test_cumination_root_entries_are_found_by_the_label_it_shows(self):
+        root = [{'label': '[B]Sites[/B]', 'file': 'plugin://plugin.video.cumination/?mode=sites'},
+                {'label': 'Favourite videos', 'file': 'plugin://plugin.video.cumination/?mode=favs'},
+                {'label': 'Broken', 'file': ''}]
+        self.assertEqual(v.find_root_entry(root, 'sites'), 'plugin://plugin.video.cumination/?mode=sites')
+        self.assertEqual(v.find_root_entry(root, 'Favourite videos'), 'plugin://plugin.video.cumination/?mode=favs')
+        self.assertIsNone(v.find_root_entry(root, 'Broken'))
+        self.assertIsNone(v.find_root_entry(None, 'Sites'))
+        self.assertEqual(v.ADULT_ENTRIES, {'sites': 'Sites', 'favourites': 'Favourite videos'})
+
 
 class PluginTests(unittest.TestCase):
     """Run plugin.py against a fake Kodi."""
@@ -167,7 +177,26 @@ class PluginTests(unittest.TestCase):
     def test_root_view_offers_every_sport_and_favourites(self):
         added, _ = self.run_plugin('', {})
         self.assertEqual([a[0] for a in added],
-                         ['NFL events', 'UFC events', 'MLB events', 'Auto racing events', 'Cumination favourites'])
+                         ['NFL events', 'UFC events', 'MLB events', 'Auto racing events', 'Cumination favourites',
+                          'Cumination sites', 'Cumination favourite videos'])
+
+
+    def test_adult_entry_view_lists_cumination_folder_with_its_own_links(self):
+        root = v.CUMINATION_ROOT
+        replies = {root: {'files': [{'label': 'Sites', 'file': 'plugin://plugin.video.cumination/?mode=s', 'filetype': 'directory'}]},
+                   'plugin://plugin.video.cumination/?mode=s': {'files': [
+                       {'label': 'Site A', 'file': 'plugin://plugin.video.cumination/?mode=a', 'filetype': 'directory'}]}}
+        added, finished = self.run_plugin('view=adult_entry&entry=sites', replies)
+        self.assertEqual(added, [('Site A', 'plugin://plugin.video.cumination/?mode=a', True)])
+        self.assertEqual(finished, [7])
+
+    def test_adult_entry_view_explains_missing_lists_and_unknown_names(self):
+        added, _ = self.run_plugin('view=adult_entry&entry=sites', {v.CUMINATION_ROOT: {'files': []}})
+        self.assertIn('no "Sites" list', added[0][0])
+        added, _ = self.run_plugin('view=adult_entry&entry=nope', {})
+        self.assertEqual(added[0][0], 'Unknown Cumination list')
+        added, _ = self.run_plugin('view=adult_entry&entry=sites', {}, enabled=False)
+        self.assertIn('not enabled', added[0][0])
 
 
 if __name__ == '__main__':

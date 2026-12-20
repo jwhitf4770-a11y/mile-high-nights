@@ -62,11 +62,11 @@ class SportsSkinTests(unittest.TestCase):
     def test_adult_favourites_button_opens_companion_list(self):
         adult = self.documents['xml/Custom_1161_Adult.xml']
         node = adult.find(".//control[@id='307']")
-        self.assertEqual(node.findtext('label'), 'Favourites')
+        self.assertEqual(node.findtext('label'), 'My favourites')
         self.assertEqual(node.findall('onclick')[0].text,
                          'ActivateWindow(videos,"plugin://service.milehighnights/?view=adult_favourites",return)')
-        for ident in ('304', '305', '306'):
-            self.assertEqual(adult.find(".//control[@id='%s']/ondown" % ident).text, '307')
+        for ident, below in (('304', '307'), ('305', '308'), ('306', '309')):
+            self.assertEqual(adult.find(".//control[@id='%s']/ondown" % ident).text, below)
         self.assertEqual(node.findtext('onup'), '304')
 
     def test_settings_update_addons_button(self):
