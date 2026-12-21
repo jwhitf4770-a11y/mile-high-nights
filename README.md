@@ -8,9 +8,9 @@ search, a configurable Custom shortcut and Exit Kodi.
 
 | Package | Version |
 | --- | --- |
-| Mile High Nights skin | 0.5.2 |
-| Mile High Nights Companion | 1.3.0 |
-| Mile High Nights Setup Wizard | 1.2.1 |
+| Mile High Nights skin | 0.5.11 |
+| Mile High Nights Companion | 1.4.3 |
+| Mile High Nights Setup Wizard | 1.4.2 |
 
 The source, packages and installation source are public. The repository bootstrap
 stays at 1.0.0; its version does not represent the current skin version.

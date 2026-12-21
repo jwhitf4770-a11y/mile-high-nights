@@ -8,6 +8,7 @@ import time
 import xbmc
 import xbmcgui
 
+from resources.lib.auto_confirm import YES_BUTTON, AutoConfirm
 from resources.lib.first_time import AUTOMATIC, BY_KEY, SKIPPABLE, STEPS, FirstTimeState, JsonFileStore
 from resources.lib.setup_core import (
     COMPANION, CUMINATION, SEREN, SKIN, SPORT_HD, TRAKT, SetupController, UPDATE_MODES, version_at_least,
@@ -56,9 +57,26 @@ class KodiBackend:
     def enable_addon(self, addonid):
         self.rpc("Addons.SetAddonEnabled", {"addonid": addonid, "enabled": True})
 
+    def install_addon(self, addonid):
+        # Kodi asks "install this add-on / these dependencies?" for every package.
+        # Answer Yes for the person while the wizard is the one installing.
+        with AutoConfirm(self._yesno_open, self._yesno_text, self._press_yes, self.wait_for_abort):
+            xbmc.executebuiltin("InstallAddon(%s)" % addonid, True)
+
     @staticmethod
-    def install_addon(addonid):
-        xbmc.executebuiltin("InstallAddon(%s)" % addonid, True)
+    def _yesno_open():
+        return xbmc.getCondVisibility("Window.IsActive(yesnodialog)")
+
+    @staticmethod
+    def _yesno_text():
+        return " ".join(xbmc.getInfoLabel("Control.GetLabel(%d)" % control) for control in (1, 9))
+
+    @staticmethod
+    def _press_yes():
+        if not xbmc.getCondVisibility("Control.HasFocus(%d)" % YES_BUTTON):
+            xbmc.executebuiltin("SetFocus(%d)" % YES_BUTTON)
+            xbmc.sleep(150)
+        xbmc.executebuiltin("Action(Select)")
 
     @staticmethod
     def refresh_repositories():
