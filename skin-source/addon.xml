@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="skin.whitfieldcinema" version="0.5.11" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
+<addon id="skin.whitfieldcinema" version="0.5.12" name="Mile High Nights" provider-name="Mile High Nights; Estuary by phil65 and Ichabod Fletchman">
   <requires>
     <import addon="xbmc.gui" version="5.17.0" />
     <import addon="script.trakt" version="3.9.0" />
-    <import addon="service.milehighnights" version="1.4.3" />
+    <import addon="service.milehighnights" version="1.4.4" />
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -13,7 +13,8 @@
     <license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
     <summary lang="en_GB">Mile High Nights: Broncos colors, Trakt discovery, personal TV progress, and sports.</summary>
     <description lang="en_GB">An Estuary-derived skin for Kodi 21.x. Seren supplies Movies, TV shows, Trakt discovery and personal progress. Selected titles show posters, descriptions and genuine Trakt metadata. Real-Debrid authorization opens inside Seren. Includes movie and TV search, watched badges, a custom add-on shortcut and Exit Kodi. The official Trakt add-on and Mile High Nights Companion provide explicit scrobbling setup. Account authorization and Shield runtime validation remain per-device steps.</description>
-    <news>0.5.11: The Adult page shows Cumination's own home menu (Sites, Favourite videos, custom lists and any sites you added) as a row on the page.
+    <news>0.5.12: Uses companion 1.4.4, which makes Seren auto-play and skip failed links.
+0.5.11: The Adult page shows Cumination's own home menu (Sites, Favourite videos, custom lists and any sites you added) as a row on the page.
 0.5.10: Adult has Cumination sites and Cumination favourite videos buttons; the Kodi favourites button is now My favourites. Requires Companion 1.4.3.
 0.5.9: Requires Companion 1.4.2, which checks for add-on updates at launch.
 0.5.8: Movies shows Trending on Trakt first. At the end of any Movies or TV row, pressing right opens that full list in Seren.

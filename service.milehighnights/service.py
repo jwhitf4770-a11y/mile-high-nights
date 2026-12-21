@@ -13,6 +13,7 @@ import time
 from uuid import uuid4
 
 from mhn_ratings import Rating, RatingController, Selection
+from mhn_seren import apply_seren_playback
 from mhn_updates import run_launch_update
 from mhn_warmup import (DEFAULT_INTERVAL_MIN, WarmupScheduler, get_directory_request,
                         playback_refresh_properties)
@@ -137,6 +138,25 @@ def run():
 
     threading.Thread(target=run_launch_update, args=(xbmc, monitor, notify_update),
                      kwargs={'enabled': updates_enabled}, daemon=True).start()
+    def seren_flag():
+        import xbmcvfs
+        folder = xbmcvfs.translatePath('special://profile/addon_data/service.milehighnights/')
+        return folder, folder + 'seren_playback.done'
+
+    def seren_done():
+        import xbmcvfs
+        return xbmcvfs.exists(seren_flag()[1])
+
+    def seren_mark():
+        import xbmcvfs
+        folder, path = seren_flag()
+        xbmcvfs.mkdirs(folder)
+        handle = xbmcvfs.File(path, 'w')
+        handle.write('1')
+        handle.close()
+
+    threading.Thread(target=apply_seren_playback, args=(xbmcaddon.Addon, monitor, seren_done, seren_mark),
+                     daemon=True).start()
     threading.Thread(target=run_warmup, args=(xbmc, xbmcaddon, monitor), daemon=True).start()
 
     def publish(prop, value):
