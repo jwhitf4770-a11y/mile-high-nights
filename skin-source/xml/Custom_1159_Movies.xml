@@ -181,7 +181,7 @@
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Trending on Trakt · end of row opens the full list</label>
+      <label>Trending new releases on Trakt · end of row opens the full list</label>
     </control>
     <control type="list" id="6100">
       <left>600</left>
@@ -349,7 +349,7 @@
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
       <onup>100</onup>
       <onleft>6100</onleft>
-      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=genericEndpoint&amp;mediatype=movies&amp;endpoint=trending",return)</onright>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=movieTrendingRecent",return)</onright>
       <onright condition="!System.HasAddon(plugin.video.seren)">6100</onright>
     </control>
     <control type="label">
@@ -373,7 +373,7 @@
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>No trending movies to show right now.</label>
+      <label>No trending new releases to show right now.</label>
       <visible>System.HasAddon(plugin.video.seren) + !Container(6100).IsUpdating + Integer.IsEqual(Container(6100).NumItems,0)</visible>
     </control>
     <control type="label">

@@ -15,7 +15,7 @@ opens a provider database.
 Supported selection contexts:
 
 - Home: Next episode and Continue watching (5100, 5200).
-- Movies: Trending (6100).
+- Movies: Trending new releases (6100).
 - TV: My Shows, My Progress and Trending (7100, 7200, 7300).
 - Native video browsing/search: views 50–55 and 500–502.
 

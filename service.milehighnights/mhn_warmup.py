@@ -16,7 +16,7 @@ WARM_ROUTES = (
     SEREN_BASE + 'showsNextUp',
     SEREN_BASE + 'onDeckShows',
     SEREN_BASE + 'onDeckMovies',
-    SEREN_BASE + 'genericEndpoint&mediatype=movies&endpoint=trending',
+    SEREN_BASE + 'movieTrendingRecent',
     SEREN_BASE + 'genericEndpoint&mediatype=shows&endpoint=trending',
     SEREN_BASE + 'showsRecentlyWatched',
     SEREN_BASE + 'moviesMyWatchlist',

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <includes>
   <variable name="WCDiscoveryMovieTrending">
-    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=genericEndpoint&amp;mediatype=movies&amp;endpoint=trending&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
+    <value condition="System.HasAddon(plugin.video.seren)">plugin://plugin.video.seren/?action=movieTrendingRecent&amp;reload=$INFO[Window(Home).Property(widgetreload-movies)]</value>
     <value />
   </variable>
   <variable name="WCDiscoveryMovieContinue">
