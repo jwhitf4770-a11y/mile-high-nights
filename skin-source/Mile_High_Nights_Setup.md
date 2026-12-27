@@ -48,7 +48,7 @@ wizard. If Program add-ons is missing, refresh Kodi's repository catalog first.
 
 ## Screens and controls
 
-- **Movies:** Trakt trending new releases, selected poster/plot/rating, Search, watchlist and unfinished movies.
+- **Movies:** Trakt trending new releases, Trakt recommendations, selected poster/plot/rating, Search, watchlist and unfinished movies.
 - **TV Shows:** My Shows, My Progress / Next Up, then Trakt trending. Episode selections use episode descriptions.
 - **Home:** Next episodes and unfinished episodes/movies. Refresh progress reloads these rows.
 - **Adult:** Opens Cumination (installed by the wizard from the Dobbelina repository). Adults only; site listings and playback come from the add-on.

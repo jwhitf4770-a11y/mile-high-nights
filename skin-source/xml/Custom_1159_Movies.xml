@@ -53,9 +53,10 @@
       <onup>100</onup>
       <onclick>ActivateWindow(home)</onclick>
       <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]">6400</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
     </control>
     <control type="button" id="105">
       <left>424</left>
@@ -76,9 +77,10 @@
       <onclick condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=moviesSearch",return)</onclick>
       <onclick condition="![System.HasAddon(plugin.video.seren)]">Notification(Mile High Nights,Check the required add-ons in Kodi,5000)</onclick>
       <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">105</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]">6400</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">105</ondown>
     </control>
     <control type="image">
       <left>560</left>
@@ -102,7 +104,7 @@
       <texture background="true" fallback="DefaultVideo.png">$VAR[WCDiscoveryMoviesHeroPoster]</texture>
       <aspectratio>keep</aspectratio>
       <fadetime>180</fadetime>
-      <visible>[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]]</visible>
+      <visible>[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]] | [Control.HasFocus(6400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]]</visible>
     </control>
     <control type="label">
       <left>70</left>
@@ -114,7 +116,7 @@
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>No selection</label>
-      <visible>![[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]]]</visible>
+      <visible>![[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]] | [Control.HasFocus(6400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]]]</visible>
       <align>center</align>
     </control>
     <control type="textbox">
@@ -147,7 +149,7 @@
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
       <label>$VAR[MHNTraktMovieRating]</label>
-      <visible>[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]]</visible>
+      <visible>[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]] | [Control.HasFocus(6400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]]</visible>
       <scroll>true</scroll>
     </control>
     <control type="label">
@@ -170,14 +172,14 @@
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <label>$VAR[WCDiscoveryMoviesHeroPlot]</label>
-      <autoscroll delay="5000" time="2000" repeat="7000">[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]]</autoscroll>
+      <autoscroll delay="5000" time="2000" repeat="7000">[Control.HasFocus(6200) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]] | [Control.HasFocus(6300) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]] | [Control.HasFocus(6100) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]] | [Control.HasFocus(6400) + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]]</autoscroll>
     </control>
     <control type="label">
       <left>600</left>
       <top>209</top>
       <width>1260</width>
-      <height>40</height>
-      <font>font32</font>
+      <height>32</height>
+      <font>font27</font>
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
@@ -185,58 +187,58 @@
     </control>
     <control type="list" id="6100">
       <left>600</left>
-      <top>254</top>
+      <top>245</top>
       <width>1260</width>
-      <height>210</height>
+      <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
-      <itemlayout width="315" height="210">
+      <itemlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Label]</label>
           <scroll>false</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Year]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -246,10 +248,10 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -260,66 +262,66 @@
           <description>Seren paused-item progress fallback</description>
         </control>
       </itemlayout>
-      <focusedlayout width="315" height="210">
+      <focusedlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="button_focus">colors/white.png</texture>
           <visible>Control.HasFocus(6100)</visible>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>194</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>155</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Label]</label>
           <scroll>true</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Year]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -329,10 +331,10 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -344,9 +346,10 @@
         </control>
       </focusedlayout>
       <content target="videos" limit="24" browse="never">$VAR[WCDiscoveryMovieTrending]</content>
-      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
-      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]">6400</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
       <onup>100</onup>
       <onleft>6100</onleft>
       <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=movieTrendingRecent",return)</onright>
@@ -354,9 +357,9 @@
     </control>
     <control type="label">
       <left>604</left>
-      <top>299</top>
+      <top>285</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
@@ -366,9 +369,9 @@
     </control>
     <control type="label">
       <left>604</left>
-      <top>299</top>
+      <top>285</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
@@ -378,69 +381,69 @@
     </control>
     <control type="label">
       <left>600</left>
-      <top>484</top>
+      <top>421</top>
       <width>1260</width>
-      <height>40</height>
-      <font>font32</font>
+      <height>32</height>
+      <font>font27</font>
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
-      <label>Continue watching · end of row opens the full list</label>
+      <label>Recommended for you on Trakt · end of row opens the full list</label>
     </control>
-    <control type="list" id="6200">
+    <control type="list" id="6400">
       <left>600</left>
-      <top>529</top>
+      <top>457</top>
       <width>1260</width>
-      <height>210</height>
+      <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
-      <itemlayout width="315" height="210">
+      <itemlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Label]</label>
           <scroll>false</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
-          <label>$VAR[WCDiscoveryShowDetail]</label>
+          <label>$INFO[ListItem.Year]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -450,10 +453,10 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -464,66 +467,66 @@
           <description>Seren paused-item progress fallback</description>
         </control>
       </itemlayout>
-      <focusedlayout width="315" height="210">
+      <focusedlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="button_focus">colors/white.png</texture>
-          <visible>Control.HasFocus(6200)</visible>
+          <visible>Control.HasFocus(6400)</visible>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>194</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>155</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$INFO[ListItem.Label]</label>
           <scroll>true</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
-          <label>$VAR[WCDiscoveryShowDetail]</label>
+          <label>$INFO[ListItem.Year]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -533,10 +536,215 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
+          <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+          <lefttexture />
+          <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+          <righttexture />
+          <overlaytexture />
+          <info>ListItem.Property(percentplayed)</info>
+          <visible>!String.IsEmpty(ListItem.Property(percentplayed)) + !Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(percentplayed),0)</visible>
+          <description>Seren paused-item progress fallback</description>
+        </control>
+      </focusedlayout>
+      <content target="videos" limit="24" browse="never">$VAR[WCDiscoveryMovieRecommended]</content>
+      <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
+      <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
+      <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</onup>
+      <onleft>6400</onleft>
+      <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=moviesRecommended",return)</onright>
+      <onright condition="!System.HasAddon(plugin.video.seren)">6400</onright>
+    </control>
+    <control type="label">
+      <left>604</left>
+      <top>497</top>
+      <width>1256</width>
+      <height>50</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Loading…</label>
+      <visible>System.HasAddon(plugin.video.seren) + Container(6400).IsUpdating + Integer.IsEqual(Container(6400).NumItems,0)</visible>
+    </control>
+    <control type="label">
+      <left>604</left>
+      <top>497</top>
+      <width>1256</width>
+      <height>50</height>
+      <font>font27</font>
+      <textcolor>grey</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>No recommendations yet, or Trakt is not connected in Seren.</label>
+      <visible>System.HasAddon(plugin.video.seren) + !Container(6400).IsUpdating + Integer.IsEqual(Container(6400).NumItems,0)</visible>
+    </control>
+    <control type="label">
+      <left>600</left>
+      <top>633</top>
+      <width>1260</width>
+      <height>32</height>
+      <font>font27</font>
+      <textcolor>white</textcolor>
+      <shadowcolor>FF000000</shadowcolor>
+      <aligny>center</aligny>
+      <label>Continue watching · end of row opens the full list</label>
+    </control>
+    <control type="list" id="6200">
+      <left>600</left>
+      <top>669</top>
+      <width>1260</width>
+      <height>168</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>180</scrolltime>
+      <onback>SetFocus(100)</onback>
+      <visible>System.HasAddon(plugin.video.seren)</visible>
+      <itemlayout width="252" height="168">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>242</width>
+          <height>162</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
+          <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <include content="MHNWatchedBadge">
+          <param name="left" value="190" />
+        </include>
+        <control type="label">
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
+          <textcolor>white</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label]</label>
+          <scroll>false</scroll>
+        </control>
+        <control type="label">
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
+          <font>font10</font>
+          <textcolor>grey</textcolor>
+          <aligny>center</aligny>
+          <label>$VAR[WCDiscoveryShowDetail]</label>
+        </control>
+        <control type="progress">
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
+          <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+          <lefttexture />
+          <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+          <righttexture />
+          <overlaytexture />
+          <info>ListItem.PercentPlayed</info>
+          <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        </control>
+        <control type="progress">
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
+          <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+          <lefttexture />
+          <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+          <righttexture />
+          <overlaytexture />
+          <info>ListItem.Property(percentplayed)</info>
+          <visible>!String.IsEmpty(ListItem.Property(percentplayed)) + !Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(percentplayed),0)</visible>
+          <description>Seren paused-item progress fallback</description>
+        </control>
+      </itemlayout>
+      <focusedlayout width="252" height="168">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>242</width>
+          <height>162</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>242</width>
+          <height>162</height>
+          <texture colordiffuse="button_focus">colors/white.png</texture>
+          <visible>Control.HasFocus(6200)</visible>
+        </control>
+        <control type="image">
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>155</height>
+          <texture colordiffuse="mhn_surface">colors/white.png</texture>
+        </control>
+        <control type="image">
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
+          <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <include content="MHNWatchedBadge">
+          <param name="left" value="190" />
+        </include>
+        <control type="label">
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
+          <textcolor>white</textcolor>
+          <aligny>center</aligny>
+          <label>$INFO[ListItem.Label]</label>
+          <scroll>true</scroll>
+        </control>
+        <control type="label">
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
+          <font>font10</font>
+          <textcolor>grey</textcolor>
+          <aligny>center</aligny>
+          <label>$VAR[WCDiscoveryShowDetail]</label>
+        </control>
+        <control type="progress">
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
+          <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
+          <lefttexture />
+          <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
+          <righttexture />
+          <overlaytexture />
+          <info>ListItem.PercentPlayed</info>
+          <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        </control>
+        <control type="progress">
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -550,17 +758,18 @@
       <content target="videos" limit="24" browse="never">$VAR[WCDiscoveryMovieContinue]</content>
       <ondown condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">6300</ondown>
       <ondown condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6300).NumItems,0)]">100</ondown>
-      <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</onup>
+      <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]">6400</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</onup>
       <onleft>6200</onleft>
       <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=onDeckMovies",return)</onright>
       <onright condition="!System.HasAddon(plugin.video.seren)">6200</onright>
     </control>
     <control type="label">
       <left>604</left>
-      <top>574</top>
+      <top>709</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
@@ -570,9 +779,9 @@
     </control>
     <control type="label">
       <left>604</left>
-      <top>574</top>
+      <top>709</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
@@ -582,10 +791,10 @@
     </control>
     <control type="label">
       <left>600</left>
-      <top>759</top>
+      <top>845</top>
       <width>1260</width>
-      <height>40</height>
-      <font>font32</font>
+      <height>32</height>
+      <font>font27</font>
       <textcolor>white</textcolor>
       <shadowcolor>FF000000</shadowcolor>
       <aligny>center</aligny>
@@ -593,58 +802,58 @@
     </control>
     <control type="list" id="6300">
       <left>600</left>
-      <top>804</top>
+      <top>881</top>
       <width>1260</width>
-      <height>210</height>
+      <height>168</height>
       <orientation>horizontal</orientation>
       <scrolltime>180</scrolltime>
       <onback>SetFocus(100)</onback>
       <visible>System.HasAddon(plugin.video.seren)</visible>
-      <itemlayout width="315" height="210">
+      <itemlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$VAR[WCDiscoveryEpisodeTitle]</label>
           <scroll>false</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
           <label>$VAR[WCDiscoveryEpisodeDetail]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -654,10 +863,10 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -668,66 +877,66 @@
           <description>Seren paused-item progress fallback</description>
         </control>
       </itemlayout>
-      <focusedlayout width="315" height="210">
+      <focusedlayout width="252" height="168">
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>303</width>
-          <height>202</height>
+          <width>242</width>
+          <height>162</height>
           <texture colordiffuse="button_focus">colors/white.png</texture>
           <visible>Control.HasFocus(6300)</visible>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>194</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>155</height>
           <texture colordiffuse="mhn_surface">colors/white.png</texture>
         </control>
         <control type="image">
-          <left>4</left>
-          <top>4</top>
-          <width>295</width>
-          <height>136</height>
+          <left>3</left>
+          <top>3</top>
+          <width>236</width>
+          <height>109</height>
           <texture background="true" fallback="DefaultVideo.png">$VAR[WCCardImage]</texture>
           <aspectratio>scale</aspectratio>
         </control>
         <include content="MHNWatchedBadge">
-          <param name="left" value="251" />
+          <param name="left" value="190" />
         </include>
         <control type="label">
-          <left>12</left>
-          <top>144</top>
-          <width>279</width>
-          <height>31</height>
-          <font>font27</font>
+          <left>10</left>
+          <top>115</top>
+          <width>223</width>
+          <height>25</height>
+          <font>font10</font>
           <textcolor>white</textcolor>
           <aligny>center</aligny>
           <label>$VAR[WCDiscoveryEpisodeTitle]</label>
           <scroll>true</scroll>
         </control>
         <control type="label">
-          <left>12</left>
-          <top>174</top>
-          <width>279</width>
-          <height>25</height>
+          <left>10</left>
+          <top>139</top>
+          <width>223</width>
+          <height>20</height>
           <font>font10</font>
           <textcolor>grey</textcolor>
           <aligny>center</aligny>
           <label>$VAR[WCDiscoveryEpisodeDetail]</label>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -737,10 +946,10 @@
           <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
         </control>
         <control type="progress">
-          <left>4</left>
-          <top>134</top>
-          <width>295</width>
-          <height>6</height>
+          <left>3</left>
+          <top>107</top>
+          <width>236</width>
+          <height>5</height>
           <texturebg colordiffuse="mhn_track">colors/white.png</texturebg>
           <lefttexture />
           <midtexture colordiffuse="button_focus">colors/white.png</midtexture>
@@ -754,17 +963,18 @@
       <content target="videos" limit="24" browse="never">$VAR[WCDiscoveryMovieWatchlist]</content>
       <ondown>100</ondown>
       <onup condition="[System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)]">6200</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</onup>
-      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)]">6400</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + [System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">6100</onup>
+      <onup condition="![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6200).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6400).NumItems,0)] + ![System.HasAddon(plugin.video.seren) + Integer.IsGreater(Container(6100).NumItems,0)]">100</onup>
       <onleft>6300</onleft>
       <onright condition="System.HasAddon(plugin.video.seren)">ActivateWindow(videos,"plugin://plugin.video.seren/?action=moviesMyWatchlist",return)</onright>
       <onright condition="!System.HasAddon(plugin.video.seren)">6300</onright>
     </control>
     <control type="label">
       <left>604</left>
-      <top>849</top>
+      <top>921</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>
@@ -774,9 +984,9 @@
     </control>
     <control type="label">
       <left>604</left>
-      <top>849</top>
+      <top>921</top>
       <width>1256</width>
-      <height>65</height>
+      <height>50</height>
       <font>font27</font>
       <textcolor>grey</textcolor>
       <shadowcolor>FF000000</shadowcolor>

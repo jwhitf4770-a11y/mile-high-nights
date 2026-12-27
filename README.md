@@ -64,7 +64,7 @@ proof of successful rendering.
 
 ## Your screens
 
-- **Movies:** Trakt trending new releases (this year and last) first; highlight a title for its poster, synopsis and Trakt score. Search, unfinished movies and watchlist have direct buttons.
+- **Movies:** Trakt trending new releases (this year and last) first, then Recommended for you from your Trakt account; highlight a title for its poster, synopsis and Trakt score. Search, unfinished movies and watchlist have direct buttons.
 - **TV Shows:** My Shows, My Progress / Next Up, then Trakt trending. Highlighting an episode shows its episode description.
 - **Home:** Next episodes and unfinished movies/episodes, plus explicit refresh and account buttons.
 - **Sports:** Open Sport HD and choose its native Live Events menu. NFL, UFC and MLB remain the requested focus; actual coverage comes from Sport HD. Unsupported league routes are not invented.
@@ -130,7 +130,7 @@ and licenses are included in its archive.
 The current skin ZIP SHA-256 is:
 
 ```text
-b41ce26238032f4fea06a10559dff8f5c2e50d1f8ed17ffbc5255ca94d7d4c68
+f9dcbf9b4ccf555f2cdf00bc133a554f6f8683434d615880fd12d962c25fbaff
 ```
 
 Estuary remains credited to **phil65 and Ichabod Fletchman**. Original GPL v2,

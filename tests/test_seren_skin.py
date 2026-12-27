@@ -37,6 +37,7 @@ class SerenSkinTests(unittest.TestCase):
             'WCContinueEpisodes': ('onDeckShows', {}, 'episodes'),
             'WCContinueMovies': ('onDeckMovies', {}, 'movies'),
             'WCDiscoveryMovieTrending': ('movieTrendingRecent', {}, 'movies'),
+            'WCDiscoveryMovieRecommended': ('moviesRecommended', {}, 'movies'),
             'WCDiscoveryMovieContinue': ('onDeckMovies', {}, 'movies'),
             'WCDiscoveryMyShows': ('showsRecentlyWatched', {}, 'episodes'),
             'WCDiscoveryNextEpisodes': ('showsNextUp', {}, 'episodes'),
@@ -77,6 +78,7 @@ class SerenSkinTests(unittest.TestCase):
     def test_end_of_every_discovery_row_opens_its_full_seren_list(self):
         routes = {
             ('Custom_1159_Movies.xml', 6100): 'movieTrendingRecent',
+            ('Custom_1159_Movies.xml', 6400): 'moviesRecommended',
             ('Custom_1159_Movies.xml', 6200): 'onDeckMovies',
             ('Custom_1159_Movies.xml', 6300): 'moviesMyWatchlist',
             ('Custom_1160_TV.xml', 7100): 'myShows',
