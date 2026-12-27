@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="service.milehighnights" name="Mile High Nights Companion" version="1.4.4" provider-name="Mile High Nights contributors">
+<addon id="service.milehighnights" name="Mile High Nights Companion" version="1.4.5" provider-name="Mile High Nights contributors">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
   </requires>
@@ -14,7 +14,8 @@
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <source>https://github.com/jwhitf4770-a11y/mile-high-nights</source>
-    <news>1.4.4: Sets Seren to Auto Play and to skip a link that fails to resolve, once, so it cycles through links by itself.
+    <news>1.4.5: Reads Trakt ratings for the new Recommended row and keeps it and Trending new releases ready in the background.
+1.4.4: Sets Seren to Auto Play and to skip a link that fails to resolve, once, so it cycles through links by itself.
 1.4.3: Adds views that open Cumination's own Sites and Favourite videos lists from the Adult page.
 1.4.2: Checks for add-on updates about 45 seconds after Kodi starts and turns on Kodi's automatic update installs, so skin, companion and Seren updates arrive without visiting the add-on browser.
 1.4.1: Reads Trakt ratings for the new Movies and TV rows and keeps both watchlists ready in the background.

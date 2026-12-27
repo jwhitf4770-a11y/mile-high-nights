@@ -14,14 +14,16 @@ from test_progress_skin import ScreenState
 from test_wallpaper_skin import REPOSITORY, SKIN_ID, current_files
 
 
-ROWS = (('Home.xml', (5100, 5200)), ('Custom_1159_Movies.xml', (6200, 6300, 6100)),
+ROWS = (('Home.xml', (5100, 5200)), ('Custom_1159_Movies.xml', (6200, 6300, 6100, 6400)),
         ('Custom_1160_TV.xml', (7100, 7200, 7400, 7300)))
 
 # 0.5.5 builds the Movies rows from the original TV card layouts and the four TV rows
-# from the same layouts scaled to 80% so they fit. Each new row and its original row:
+# from the same layouts scaled to 80% so they fit. 0.5.13 adds a fourth Movies row,
+# so Movies uses the same 80% cards. Each new row and its original row:
 ORIGINAL_ROW = {('Custom_1159_Movies.xml', 6200): ('Custom_1160_TV.xml', 7100),
                 ('Custom_1159_Movies.xml', 6300): ('Custom_1160_TV.xml', 7200),
                 ('Custom_1159_Movies.xml', 6100): ('Custom_1160_TV.xml', 7300),
+                ('Custom_1159_Movies.xml', 6400): ('Custom_1160_TV.xml', 7300),
                 ('Custom_1160_TV.xml', 7100): ('Custom_1160_TV.xml', 7100),
                 ('Custom_1160_TV.xml', 7200): ('Custom_1160_TV.xml', 7200),
                 ('Custom_1160_TV.xml', 7400): ('Custom_1160_TV.xml', 7100),
@@ -142,7 +144,8 @@ class WatchedSkinTests(unittest.TestCase):
                                 for node in expected.iter():
                                     if node.text:
                                         node.text = node.text.replace('(%d)' % source_id, '(%d)' % ident)
-                                if filename == 'Custom_1160_TV.xml':
+                                # Both screens now carry four rows of compact cards.
+                                if filename in ('Custom_1160_TV.xml', 'Custom_1159_Movies.xml'):
                                     expected = compact(expected)
                             else:
                                 original = ET.fromstring(archive.read(SKIN_ID + '/xml/' + filename))
